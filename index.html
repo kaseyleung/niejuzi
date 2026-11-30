@@ -843,6 +843,11 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .step-copy b { display: block; font-size: max(11px, 3.3cqw); font-weight: 400; line-height: 1.4; }
 .step-copy p { margin-top: .7cqw; color: var(--muted); font-size: max(9px, 2.4cqw); line-height: 1.55; }
 .gesture-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.gesture-screen { display: none; }
+.tutorial-steps[data-mode="screen"] .gesture-camera { display: none; }
+.tutorial-steps[data-mode="screen"] .gesture-screen { display: block; }
+.gesture-cursor { fill: var(--cream); stroke: #8c4826; stroke-width: 3; stroke-linejoin: round; }
+.gesture-click { fill: none; stroke: var(--deep); stroke-width: 2.3; stroke-dasharray: 3 4; opacity: .62; }
 .gesture-ring { fill: none; stroke: var(--deep); stroke-width: 1.4; stroke-dasharray: 2 5; opacity: .45; }
 .gesture-hand { fill: var(--orange-soft); stroke: #8c4826; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .gesture-dot { fill: var(--deep); stroke: var(--cream); stroke-width: 1.4; }
@@ -1894,10 +1899,10 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
               <button class="close-btn" type="button" data-close="tutorial" aria-label="关闭教程"><svg><use href="#i-close"></use></svg></button>
             </header>
             <p class="screen-lede" id="tutorial-lede">手掌进入画面，张开再握拳，就能抓住橘子。</p>
-            <ol class="tutorial-steps">
+            <ol class="tutorial-steps" data-mode="camera">
               <li>
                 <div class="step-figure" aria-hidden="true">
-                  <svg class="gesture-svg" viewBox="0 0 100 100">
+                  <svg class="gesture-svg gesture-camera" viewBox="0 0 100 100">
                     <ellipse class="gesture-ring" cx="50" cy="50" rx="39" ry="39"/>
                     <g class="gesture-hand">
                       <rect x="27" y="46" width="42" height="32" rx="9"/>
@@ -1910,12 +1915,18 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
                     <rect x="30" y="74" width="36" height="6" fill="#e2873d" stroke="#8c4826" stroke-width="2"/>
                     <circle class="gesture-dot" cx="36" cy="52" r="2.6"/>
                   </svg>
+                  <svg class="gesture-svg gesture-screen" viewBox="0 0 100 100">
+                    <ellipse class="gesture-ring" cx="43" cy="54" rx="27" ry="27"/>
+                    <circle class="gesture-fruit" cx="43" cy="54" r="8"/>
+                    <path class="gesture-cursor" d="M63 19 L63 51 L71 44 L77 60 L84 57 L73 41 L83 38 Z"/>
+                    <path class="gesture-spark" d="M29 32 L23 26 M72 25 L78 19 M35 76 L27 82"/>
+                  </svg>
                 </div>
-                <div class="step-copy"><span class="step-no">01</span><b>把手掌放进画面</b><p id="tutorial-step1">手部光标跟着掌心移动，不用去对准指尖。</p></div>
+                <div class="step-copy"><span class="step-no">01</span><b id="tutorial-step1-title">把手掌放进画面</b><p id="tutorial-step1">手部光标跟着掌心移动，不用去对准指尖。</p></div>
               </li>
               <li>
                 <div class="step-figure" aria-hidden="true">
-                  <svg class="gesture-svg" viewBox="0 0 100 100">
+                  <svg class="gesture-svg gesture-camera" viewBox="0 0 100 100">
                     <ellipse class="gesture-ring" cx="50" cy="49" rx="35" ry="35"/>
                     <g class="gesture-hand">
                       <rect x="27" y="43" width="46" height="35" rx="12"/>
@@ -1924,8 +1935,15 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
                     </g>
                     <path class="gesture-spark" d="M25 27 L25 19 M21 23 L29 23 M74 17 L74 9 M70 13 L78 13"/>
                   </svg>
+                  <svg class="gesture-svg gesture-screen" viewBox="0 0 100 100">
+                    <ellipse class="gesture-ring" cx="47" cy="54" rx="32" ry="32"/>
+                    <circle class="gesture-fruit" cx="47" cy="56" r="10"/>
+                    <circle class="gesture-click" cx="47" cy="56" r="17"/>
+                    <path class="gesture-cursor" d="M64 23 L64 54 L72 47 L78 63 L85 60 L74 44 L84 41 Z"/>
+                    <path class="gesture-spark" d="M30 29 L30 21 M26 25 L34 25 M77 22 L77 14 M73 18 L81 18"/>
+                  </svg>
                 </div>
-                <div class="step-copy"><span class="step-no">02</span><b>张开，再握拳</b><p id="tutorial-step2">手掌张开后握拳，抓取判定会在拳头闭合的一瞬间触发。</p></div>
+                <div class="step-copy"><span class="step-no">02</span><b id="tutorial-step2-title">张开，再握拳</b><p id="tutorial-step2">手掌张开后握拳，抓取判定会在拳头闭合的一瞬间触发。</p></div>
               </li>
               <li>
                 <div class="step-figure fruit-figure" aria-hidden="true">
@@ -2763,6 +2781,9 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
     mobileBest: $('#mobile-best'),
     nicknameInput: $('#nickname-input'),
     tutorialLede: $('#tutorial-lede'),
+    tutorialStep1Title: $('#tutorial-step1-title'),
+    tutorialStep2Title: $('#tutorial-step2-title'),
+    tutorialSteps: $('.tutorial-steps'),
     tutorialStep1: $('#tutorial-step1'),
     tutorialStep2: $('#tutorial-step2'),
     tutorialSkip: $('#btn-tutorial-skip'),
@@ -3123,9 +3144,12 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
   function configureTutorial(pendingStart) {
     app.tutorialPendingStart = Boolean(pendingStart);
     const cameraMode = app.mode === 'camera';
+    if (els.tutorialSteps) els.tutorialSteps.dataset.mode = cameraMode ? 'camera' : 'screen';
     els.tutorialLede.textContent = cameraMode
       ? '手掌进入画面，张开再握拳，就能抓住橘子。'
       : '这次用鼠标或触控。光标就是你的手，点击即抓取。';
+    if (els.tutorialStep1Title) els.tutorialStep1Title.textContent = cameraMode ? '把手掌放进画面' : '把光标对准橘子';
+    if (els.tutorialStep2Title) els.tutorialStep2Title.textContent = cameraMode ? '张开，再握拳' : '点击，抓取';
     els.tutorialStep1.textContent = cameraMode
       ? '手部光标跟着掌心移动，不用去对准指尖。把手掌完整放进取景框。'
       : '移动鼠标或手指，让光标对准橘子。不需要拖动，也不需要长按。';

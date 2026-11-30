@@ -14,3 +14,9 @@
 游戏本体是单文件页面 `index.html`（使用仓库根目录的 index.html），图片、字体与代码全部内嵌。
 
 素材来自《捏橘子》项目文档与参考图；字体 Fusion Pixel 12px (SIL OFL 1.1)；音效由 Web Audio 实时合成。
+
+## 音频
+
+- 背景乐、失败音效：项目提供。
+- 胜利欢呼：Mixkit “Male crowd cheering short”（Mixkit License）。
+- 按压、爆汁与胜利号角：Web Audio API 实时合成。

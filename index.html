@@ -1774,7 +1774,7 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
       <aside class="rail rail-left" aria-label="玩法简介">
         <div class="rail-index">01 / 反应</div>
         <h2 class="rail-title">抓住橘子，<br>避开榴莲。</h2>
-        <p class="rail-copy">橘子从水面抛来，榴莲也会从下方弹起。60 秒一局，热身之后逐步加速。</p>
+        <p class="rail-copy">橘子从水面抛来，榴莲也会从下方弹起。60 秒一局，热身之后水果随机成波涌出。</p>
         <ol class="rule-list">
           <li><span>01</span><b>橘子 +1</b><em>每次有效抓取，所有碰到的橘子都算数。</em></li>
           <li><span>02</span><b>榴莲出局</b><em>碰一下就结束，并按难度扣分。先看清，再握拳。</em></li>
@@ -2072,7 +2072,7 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
               </div>
               <button class="close-btn" type="button" data-close="difficulty" aria-label="关闭难度选择"><svg><use href="#i-close"></use></svg></button>
             </header>
-            <p class="screen-lede">每局 60 秒，前 10 秒慢速热身。难度会改变生成速度、间隔、连击压力、榴莲比例和失误扣分。</p>
+            <p class="screen-lede">每局 60 秒，前 10 秒只出橘子的慢速热身。之后每波随机 3–5 颗，水果种类与出现时机完全随机，可能同时出现全橘子、混合或全榴莲。难度决定速度、随机波次间隔、榴莲概率、连击压力和失误扣分。</p>
             <div class="difficulty-list" id="difficulty-list"></div>
             <p class="difficulty-note">橘子始终 +1 · 榴莲会按难度扣分并结束本局 · 本机排行榜</p>
           </section>
@@ -2198,8 +2198,13 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
   const CV = { width: W, height: H };
   const ROUND_SECONDS = 60;
   const INTRO_SECONDS = 10;
-  const INTRO_SPAWN_TIMES = [0.55, 1.8, 3.05, 4.3, 5.55, 6.8, 8.05];
   const INTRO_SPEED = 0.78;
+  const INTRO_FIRST_WAVE_MIN = 0.35;
+  const INTRO_FIRST_WAVE_MAX = 0.85;
+  const INTRO_WAVE_MIN = 1.9;
+  const INTRO_WAVE_MAX = 2.8;
+  const WAVE_COUNT_MIN = 3;
+  const WAVE_COUNT_MAX = 5;
   const LAST_WARNING = 10;
   const COOLDOWN_MS = 180;
   const HAND_LOST_MS = 280;
@@ -2213,36 +2218,36 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
     beginner: {
       id: 'beginner', name: '初级', en: 'EASY', tagline: '先抓住节奏',
       description: '橘子更慢、榴莲更少，失误只扣 1 分。',
-      interval: 1.08, speedStart: 0.92, speedEnd: 1.12, maxActive: 4,
+      waveMin: 1.35, waveMax: 2.25,
+      speedStart: 0.92, speedEnd: 1.12,
       durianRatio: 20,
-      sequence: ['orange', 'orange', 'durian', 'orange', 'orange'],
       comboWindow: 4.4, comboBoost: 0.012, comboMax: 0.06,
       penalty: 1, cameraAssist: 1.7
     },
     intermediate: {
       id: 'intermediate', name: '中级', en: 'NORMAL', tagline: '保持手感',
       description: '标准节奏，榴莲约三成，失误扣 3 分。',
-      interval: 0.9, speedStart: 1.0, speedEnd: 1.3, maxActive: 5,
+      waveMin: 1.05, waveMax: 1.75,
+      speedStart: 1.0, speedEnd: 1.3,
       durianRatio: 30,
-      sequence: ['orange', 'durian', 'orange', 'orange', 'durian', 'orange', 'orange', 'durian', 'orange', 'orange'],
       comboWindow: 3.2, comboBoost: 0.022, comboMax: 0.12,
       penalty: 3, cameraAssist: 1.52
     },
     advanced: {
       id: 'advanced', name: '高级', en: 'HARD', tagline: '手眼拉满',
       description: '水果更快，榴莲约四成，失误扣 5 分。',
-      interval: 0.74, speedStart: 1.06, speedEnd: 1.45, maxActive: 6,
+      waveMin: 0.9, waveMax: 1.5,
+      speedStart: 1.06, speedEnd: 1.45,
       durianRatio: 40,
-      sequence: ['orange', 'durian', 'orange', 'durian', 'orange', 'orange', 'durian', 'orange', 'durian', 'orange'],
       comboWindow: 2.4, comboBoost: 0.032, comboMax: 0.18,
       penalty: 5, cameraAssist: 1.32
     },
     hell: {
       id: 'hell', name: '地狱级', en: 'HELL', tagline: '一直抓，别停',
-      description: '快速交替，榴莲一半，失误扣 8 分。',
-      interval: 0.6, speedStart: 1.15, speedEnd: 1.56, maxActive: 7,
+      description: '快速随机成波，榴莲一半，失误扣 8 分。',
+      waveMin: 0.75, waveMax: 1.25,
+      speedStart: 1.15, speedEnd: 1.56,
       durianRatio: 50,
-      sequence: ['orange', 'durian', 'orange', 'durian', 'orange', 'durian', 'orange', 'durian', 'orange', 'durian'],
       comboWindow: 1.7, comboBoost: 0.045, comboMax: 0.24,
       penalty: 8, cameraAssist: 1.12
     }
@@ -3080,15 +3085,12 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
     newRecord: false,
     previousBest: null,
     bag: [],
-    spawnQueue: [],
-    spawnQueueIndex: 0,
-    introSpawnIndex: 0,
     introDone: false,
+    waveTimer: 0,
     combo: 0,
     comboLeft: 0,
     maxCombo: 0,
     penaltyTaken: 0,
-    normalClock: 0,
     fruits: [],
     particles: [],
     floaters: [],
@@ -3272,8 +3274,9 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
       stats.className = 'dc-stats';
       const statValues = [
         [`${cfg.speedStart.toFixed(2)}–${cfg.speedEnd.toFixed(2)}×`, '速度'],
-        [`${cfg.interval.toFixed(2)}s`, '间隔'],
-        [`${cfg.durianRatio}%`, '榴莲'],
+        [`${cfg.waveMin.toFixed(2)}–${cfg.waveMax.toFixed(2)}s`, '随机波次'],
+        [`${WAVE_COUNT_MIN}–${WAVE_COUNT_MAX} 颗`, '每波'],
+        [`${cfg.durianRatio}%`, '榴莲概率'],
         [`${cfg.comboWindow.toFixed(1)}s`, '连击压力'],
         [`−${cfg.penalty} 分`, '失误']
       ];
@@ -3476,12 +3479,14 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
         return {
           phase: run.phase, score: run.score, elapsed: run.elapsed,
           difficulty: app.difficulty, combo: run.combo, maxCombo: run.maxCombo,
-          fruits: run.fruits.map((f) => ({ id: f.id, type: f.type, x: Math.round(f.x), y: Math.round(f.y), hittable: f.hittable }))
+          waveTimer: Math.round(run.waveTimer * 1000) / 1000,
+          fruits: run.fruits.map((f) => ({ id: f.id, type: f.type, x: Math.round(f.x), y: Math.round(f.y), age: Math.round(f.age * 1000) / 1000, hittable: f.hittable }))
         };
       },
       addScore(n) { run.score = Math.max(0, run.score + Number(n || 0)); updateHud(true); },
       setElapsed(seconds) { run.elapsed = clamp(Number(seconds || 0), 0, ROUND_SECONDS); run.timeLeft = Math.max(0, ROUND_SECONDS - run.elapsed); updateHud(true); },
       grab(x, y) { resolveGrab(Number(x), Number(y), 'screen'); },
+      spawnWave(count = 4, durianChance = 0.5, intro = false) { return spawnWave({ count, durianChance, intro: Boolean(intro) }); },
       feedHands(hands) { processHands(hands || []); },
       handOpenness(hands) { return hands && hands.length ? handOpenness(hands[0]) : 0; },
       spawnOrange() { spawnFruit('orange'); },
@@ -3790,15 +3795,12 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
     run.recordSaved = false;
     run.newRecord = false;
     run.previousBest = store.best ? store.best.score : null;
-    run.spawnQueue = currentConfig().sequence.slice();
-    run.spawnQueueIndex = 0;
-    run.introSpawnIndex = 0;
     run.introDone = false;
+    run.waveTimer = rand(INTRO_FIRST_WAVE_MIN, INTRO_FIRST_WAVE_MAX);
     run.combo = 0;
     run.comboLeft = 0;
     run.maxCombo = 0;
     run.penaltyTaken = 0;
-    run.normalClock = 0;
     run.fruits = [];
     run.particles = [];
     run.floaters = [];
@@ -4485,36 +4487,42 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
     return difficultyConfig(app.difficulty);
   }
 
-  function scheduleIntroSpawns() {
+  function spawnWave(options = {}) {
     const cfg = currentConfig();
-    while (run.introSpawnIndex < INTRO_SPAWN_TIMES.length && run.elapsed >= INTRO_SPAWN_TIMES[run.introSpawnIndex]) {
-      if (run.fruits.length < Math.min(3, cfg.maxActive)) {
-        spawnFruit('orange', { intro: true, first: run.introSpawnIndex === 0 });
-      }
-      run.introSpawnIndex += 1;
+    const intro = Boolean(options.intro);
+    const wanted = Number.isFinite(options.count) ? options.count : randInt(WAVE_COUNT_MIN, WAVE_COUNT_MAX);
+    const count = clamp(Math.round(wanted), WAVE_COUNT_MIN, WAVE_COUNT_MAX);
+    const durianChance = intro ? 0 : clamp(Number.isFinite(options.durianChance) ? options.durianChance : cfg.durianRatio / 100, 0, 1);
+    // Every wave is independent: 3-5 fruits, each fruit's type rolled separately.
+    for (let i = 0; i < count; i += 1) {
+      const type = Math.random() < durianChance ? 'durian' : 'orange';
+      spawnFruit(type, { intro });
     }
+    return count;
   }
 
   function updateSpawns(dt) {
     const cfg = currentConfig();
     if (run.elapsed < INTRO_SECONDS) {
-      scheduleIntroSpawns();
+      // The first ten seconds remain the safe, slow orange-only warm-up, but
+      // its waves, counts and positions are now random instead of scheduled.
+      run.waveTimer -= dt;
+      if (run.waveTimer <= 0) {
+        spawnWave({ intro: true, count: randInt(WAVE_COUNT_MIN, WAVE_COUNT_MAX) });
+        run.waveTimer = rand(INTRO_WAVE_MIN, INTRO_WAVE_MAX);
+      }
       return;
     }
     if (!run.introDone) {
       run.introDone = true;
-      run.normalClock = 0;
-      toast('热身结束 · 榴莲开始从下方出现', 1700);
+      run.waveTimer = rand(0.05, 0.35);
+      toast('热身结束 · 水果随机成波出现', 1700);
       audio.warn(10);
     }
-    run.normalClock += dt;
-    if (run.normalClock >= cfg.interval) {
-      if (run.fruits.length < cfg.maxActive) {
-        spawnNextFromSequence();
-        run.normalClock = 0;
-      } else {
-        run.normalClock = cfg.interval;
-      }
+    run.waveTimer -= dt;
+    if (run.waveTimer <= 0) {
+      spawnWave({ intro: false, count: randInt(WAVE_COUNT_MIN, WAVE_COUNT_MAX), durianChance: cfg.durianRatio / 100 });
+      run.waveTimer = rand(cfg.waveMin, cfg.waveMax);
     }
   }
 
@@ -4532,15 +4540,12 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
   }
 
   function spawnFruit(type, options = {}) {
-    const cfg = currentConfig();
-    if (run.fruits.length >= (options.intro ? Math.min(3, cfg.maxActive) : cfg.maxActive)) return false;
     const intro = Boolean(options.intro);
-    const first = Boolean(options.first);
     const S = currentSpeedMultiplier();
     const { min, max } = spanSafeX();
-    const startX = first ? rand(380, 700) : rand(min, max);
+    const startX = rand(min, max);
     let dir = Math.random() < 0.5 ? -1 : 1;
-    const driftAmount = intro ? rand(90, first ? 150 : 240) : rand(130, type === 'durian' ? 300 : 380);
+    const driftAmount = intro ? rand(90, 240) : rand(130, type === 'durian' ? 300 : 380);
     let drift = driftAmount * dir;
     let endX = clamp(startX + drift, min, max);
     if (Math.abs(endX - startX) < (intro ? 80 : 130)) {
@@ -4574,18 +4579,6 @@ body.reduce-motion .stage-splatter.is-active { animation: none; }
     };
     run.fruits.push(fruit);
     return true;
-  }
-
-  function spawnNextFromSequence() {
-    const cfg = currentConfig();
-    if (!run.spawnQueue.length) run.spawnQueue = cfg.sequence.slice();
-    if (run.spawnQueueIndex >= run.spawnQueue.length) {
-      run.spawnQueue = cfg.sequence.slice();
-      run.spawnQueueIndex = 0;
-    }
-    const type = run.spawnQueue[run.spawnQueueIndex];
-    run.spawnQueueIndex += 1;
-    spawnFruit(type === 'durian' ? 'durian' : 'orange');
   }
 
   function updateFruits(dt) {

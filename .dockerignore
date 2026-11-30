@@ -1,0 +1,12 @@
+.git
+.github
+src
+docs
+README.md
+THIRD_PARTY_NOTICES.md
+netlify.toml
+vercel.json
+Makefile
+.gitignore
+.DS_Store
+GITIGNORE

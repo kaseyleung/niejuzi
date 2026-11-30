@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f3e8">
+  <meta name="description" content="捏橘子：60 秒握拳抓橘子反应小游戏。抓住橘子，避开榴莲。">
+  <title>捏橘子 · NIE JUZI</title>
+  <link rel="preload" href="assets/fonts/fusion-pixel-12px-proportional-zh_hans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/orange.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/><path d="M18 10.5h.01"/></symbol>
+      <symbol id="i-screen" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M10 18h4"/><path d="M9 8l3 3 3-3"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V5a1.5 1.5 0 0 1 3 0v5.5"/><path d="M14 10V6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 10.5a1.5 1.5 0 0 1 3 0V15c0 3.5-2.5 6-6 6h-2.2a6 6 0 0 1-4.8-2.4L4 14.5a1.7 1.7 0 0 1 2.7-2l1.3 1.5"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 13v5M8 21h8M9 18h6"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5Z"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4l11 8-11 8z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.4-5.7"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8a6 6 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+      <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 22 21H2z"/><path d="M12 9v5M12 17h.01"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 6 4 4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" aria-label="捏橘子">
+        <span class="brand-mark">捏橘子</span>
+        <span class="brand-sub">NIE JUZI</span>
+      </div>
+      <p class="topbar-note">体感反应 · 单局 60 秒 · 四档难度 · 本机排行榜</p>
+      <p class="topbar-edition">毕业设计试玩版 <span>V1.0</span></p>
+    </header>
+
+    <main class="layout">
+      <aside class="rail rail-left" aria-label="玩法简介">
+        <div class="rail-index">01 / 反应</div>
+        <h2 class="rail-title">抓住橘子，<br>避开榴莲。</h2>
+        <p class="rail-copy">橘子从水面抛来，榴莲也会从下方弹起。60 秒一局，热身之后水果随机成波涌出。</p>
+        <ol class="rule-list">
+          <li><span>01</span><b>橘子 +1</b><em>每次有效抓取，所有碰到的橘子都算数。</em></li>
+          <li><span>02</span><b>榴莲出局</b><em>碰一下就结束，并按难度扣分。先看清，再握拳。</em></li>
+          <li><span>03</span><b>只比本机</b><em>成绩留在浏览器里，前 20 名，不上传。</em></li>
+        </ol>
+        <div class="rail-foot"><span class="status-dot"></span> 摄像头 / 鼠标 / 触控均可游玩</div>
+      </aside>
+
+      <section class="cabinet" aria-label="捏橘子游戏机">
+        <div class="stage" id="stage">
+          <div class="stage-texture" aria-hidden="true"></div>
+          <div class="cam-bg-layer" id="cam-bg-layer" aria-hidden="true" hidden>
+            <video id="cam-background" playsinline muted autoplay></video>
+            <span class="cam-bg-tint"></span>
+          </div>
+          <canvas id="game-canvas" width="1080" height="1920" aria-label="游戏舞台"></canvas>
+          <div class="waterline" aria-hidden="true"></div>
+          <img class="stage-splatter" id="stage-splatter" src="assets/splat-red.png" alt="" aria-hidden="true" hidden>
+
+          <header class="hud" id="hud" hidden>
+            <div class="hud-panel score-panel">
+              <span class="hud-label">得分</span>
+              <strong class="hud-score" id="hud-score">0</strong>
+            </div>
+            <div class="hud-panel time-panel" id="time-panel">
+              <span class="hud-label">时间</span>
+              <strong class="hud-time" id="hud-time">01:30</strong>
+            </div>
+            <div class="hud-actions">
+              <button class="icon-btn" id="btn-sound" type="button" aria-label="关闭声音" title="声音">
+                <svg><use href="#i-sound"></use></svg>
+              </button>
+              <button class="icon-btn" id="btn-restart" type="button" aria-label="重新开始" title="重新开始">
+                <svg><use href="#i-refresh"></use></svg>
+              </button>
+              <button class="icon-btn" id="btn-pause" type="button" aria-label="暂停" title="暂停">
+                <svg><use href="#i-pause"></use></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="play-status" id="play-status" hidden>
+            <span class="mode-badge"><span class="status-dot"></span><span id="mode-label">屏幕 · 初级</span></span>
+            <span class="combo-badge" id="combo-badge" hidden>连击 <b id="combo-count">0</b></span>
+            <span class="input-state" id="input-state">指针就绪</span>
+          </div>
+
+          <!-- 首页 -->
+          <section class="screen screen-home is-active" data-screen="home" aria-label="首页">
+            <div class="home-meta">
+              <button class="player-chip" type="button" data-open="settings" aria-label="修改玩家昵称">
+                <span class="player-chip-label">玩家</span>
+                <span class="player-chip-name" id="home-nickname">橘子玩家</span>
+                <svg class="player-chip-edit" aria-hidden="true"><use href="#i-edit"></use></svg>
+                <span class="player-chip-action">改</span>
+              </button>
+              <div class="home-meta-right">
+                <button class="difficulty-chip" type="button" data-open="difficulty" aria-label="选择难度">
+                  <span>难度</span><b id="home-difficulty">初级</b>
+                </button>
+                <span class="round-chip">60 SEC</span>
+              </div>
+            </div>
+
+            <div class="home-brand">
+              <p class="en-line">A QUIET FRUIT ARCADE</p>
+              <h1 class="game-title" aria-label="捏橘子">捏橘子</h1>
+              <p class="tagline">抓住橘子，避开榴莲。</p>
+            </div>
+
+            <div class="home-still" aria-hidden="true">
+              <span class="still-sun"></span>
+              <span class="still-ring ring-a"></span>
+              <span class="still-ring ring-b"></span>
+              <div class="hero-fruit">
+                <img src="assets/orange.png" alt="" class="hero-orange">
+                <span class="pinch-target"><span></span></span>
+                <span class="plus-one">+1</span>
+              </div>
+              <div class="hero-durian">
+                <span class="danger-tape">别碰</span>
+                <img src="assets/durian.png" alt="">
+              </div>
+              <span class="shadow-oval"></span>
+            </div>
+
+            <div class="home-controls">
+              <div class="mode-select" role="group" aria-label="选择操作模式">
+                <button class="mode-card" type="button" data-mode="camera" aria-pressed="false">
+                  <span class="mode-icon"><svg><use href="#i-camera"></use></svg></span>
+                  <span class="mode-copy"><b>摄像头模式</b><small>张开手，再握拳抓</small></span>
+                  <span class="mode-check" aria-hidden="true"><svg><use href="#i-check"></use></svg></span>
+                </button>
+                <button class="mode-card is-selected" type="button" data-mode="screen" aria-pressed="true">
+                  <span class="mode-icon"><svg><use href="#i-hand"></use></svg></span>
+                  <span class="mode-copy"><b>屏幕模式</b><small>鼠标或触控，点击抓取</small></span>
+                  <span class="mode-check" aria-hidden="true"><svg><use href="#i-check"></use></svg></span>
+                </button>
+              </div>
+
+              <button class="btn btn-primary start-btn" id="btn-start" type="button">
+                <span class="start-copy"><span>开始游戏</span><small>START</small></span>
+                <svg class="btn-arrow"><use href="#i-arrow"></use></svg>
+              </button>
+
+              <nav class="home-nav" aria-label="更多">
+                <button type="button" data-open="leaderboard"><svg><use href="#i-trophy"></use></svg>排行榜</button>
+                <button type="button" data-open="tutorial"><svg><use href="#i-info"></use></svg>玩法</button>
+                <button type="button" data-open="settings"><svg><use href="#i-settings"></use></svg>设置</button>
+              </nav>
+              <p class="micro-copy" id="home-rules">初级 · 60 秒 · 榴莲结束并 -1 分</p>
+            </div>
+          </section>
+
+          <!-- 教程 -->
+          <section class="screen screen-tutorial" data-screen="tutorial" aria-label="三步上手" hidden>
+            <header class="screen-header">
+              <div>
+                <p class="kicker">HOW TO PLAY</p>
+                <h2 class="screen-title">三步上手</h2>
+              </div>
+              <button class="close-btn" type="button" data-close="tutorial" aria-label="关闭教程"><svg><use href="#i-close"></use></svg></button>
+            </header>
+            <p class="screen-lede" id="tutorial-lede">手掌进入画面，张开再握拳，就能抓住橘子。</p>
+            <ol class="tutorial-steps" data-mode="camera">
+              <li>
+                <div class="step-figure" aria-hidden="true">
+                  <svg class="gesture-svg gesture-camera" viewBox="0 0 100 100">
+                    <ellipse class="gesture-ring" cx="50" cy="50" rx="39" ry="39"/>
+                    <g class="gesture-hand">
+                      <rect x="27" y="46" width="42" height="32" rx="9"/>
+                      <rect x="30" y="31" width="8" height="24" rx="4"/>
+                      <rect x="40" y="24" width="8" height="31" rx="4"/>
+                      <rect x="50" y="27" width="8" height="28" rx="4"/>
+                      <rect x="60" y="35" width="8" height="21" rx="4"/>
+                      <path d="M28 59 C21 56 16 55 15 60 C14 65 19 68 29 71"/>
+                    </g>
+                    <rect x="30" y="74" width="36" height="6" fill="#e2873d" stroke="#8c4826" stroke-width="2"/>
+                    <circle class="gesture-dot" cx="36" cy="52" r="2.6"/>
+                  </svg>
+                  <svg class="gesture-svg gesture-screen" viewBox="0 0 100 100">
+                    <ellipse class="gesture-ring" cx="43" cy="54" rx="27" ry="27"/>
+                    <circle class="gesture-fruit" cx="43" cy="54" r="8"/>
+                    <path class="gesture-cursor" d="M63 19 L63 51 L71 44 L77 60 L84 57 L73 41 L83 38 Z"/>
+                    <path class="gesture-spark" d="M29 32 L23 26 M72 25 L78 19 M35 76 L27 82"/>
+                  </svg>
+                </div>
+                <div class="step-copy"><span class="step-no">01</span><b id="tutorial-step1-title">把手掌放进画面</b><p id="tutorial-step1">手部光标跟着掌心移动，不用去对准指尖。</p></div>
+              </li>
+              <li>
+                <div class="step-figure" aria-hidden="true">
+                  <svg class="gesture-svg gesture-camera" viewBox="0 0 100 100">
+                    <ellipse class="gesture-ring" cx="50" cy="49" rx="35" ry="35"/>
+                    <g class="gesture-hand">
+                      <rect x="27" y="43" width="46" height="35" rx="12"/>
+                      <path d="M31 52h38M31 59h38M34 66h32" fill="none" opacity=".55"/>
+                      <path d="M30 55 C23 52 19 53 18 58 C17 64 24 68 34 69"/>
+                    </g>
+                    <path class="gesture-spark" d="M25 27 L25 19 M21 23 L29 23 M74 17 L74 9 M70 13 L78 13"/>
+                  </svg>
+                  <svg class="gesture-svg gesture-screen" viewBox="0 0 100 100">
+                    <ellipse class="gesture-ring" cx="47" cy="54" rx="32" ry="32"/>
+                    <circle class="gesture-fruit" cx="47" cy="56" r="10"/>
+                    <circle class="gesture-click" cx="47" cy="56" r="17"/>
+                    <path class="gesture-cursor" d="M64 23 L64 54 L72 47 L78 63 L85 60 L74 44 L84 41 Z"/>
+                    <path class="gesture-spark" d="M30 29 L30 21 M26 25 L34 25 M77 22 L77 14 M73 18 L81 18"/>
+                  </svg>
+                </div>
+                <div class="step-copy"><span class="step-no">02</span><b id="tutorial-step2-title">张开，再握拳</b><p id="tutorial-step2">手掌张开后握拳，抓取判定会在拳头闭合的一瞬间触发。</p></div>
+              </li>
+              <li>
+                <div class="step-figure fruit-figure" aria-hidden="true">
+                  <img src="assets/orange.png" alt=""><span class="vs">+1</span><img src="assets/durian.png" alt=""><span class="cross">×</span>
+                </div>
+                <div class="step-copy"><span class="step-no">03</span><b>避开榴莲</b><p>榴莲也从下方弹出。抓到榴莲会结束本局，并按难度扣分。</p></div>
+              </li>
+            </ol>
+            <div class="tutorial-rule-strip" aria-label="本局规则">
+              <span><b>60</b> 秒一局</span>
+              <span><b>+1</b> 每颗橘子</span>
+              <span><b>10s</b> 慢速热身</span>
+              <span><b>4</b> 档难度</span>
+            </div>
+            <div class="tutorial-actions">
+              <button class="btn btn-secondary" id="btn-tutorial-skip" type="button">跳过</button>
+              <button class="btn btn-primary" id="btn-tutorial-start" type="button">开始游戏 <svg><use href="#i-arrow"></use></svg></button>
+            </div>
+          </section>
+
+          <!-- 结算 -->
+          <section class="screen screen-result" data-screen="result" aria-label="本局结算" hidden>
+            <img class="result-art result-art-burst" id="result-art-burst" src="assets/orange-burst.png" alt="" aria-hidden="true">
+            <img class="result-art result-art-durian" id="result-art-durian" src="assets/durian-darts.png" alt="" aria-hidden="true">
+            <img class="result-blood" id="result-blood" src="assets/splat-red.png" alt="" aria-hidden="true" hidden>
+            <div class="result-top">
+              <span class="result-mode" id="result-mode">屏幕模式</span>
+              <span class="result-reason-label" id="result-reason-label">60 秒完成</span>
+            </div>
+            <div class="stamp-wrap">
+              <div class="result-stamp" id="result-stamp">TIME UP</div>
+            </div>
+            <h2 class="result-headline" id="result-headline">时间到！</h2>
+            <p class="result-desc" id="result-desc">你坚持完了 60 秒。</p>
+            <div class="result-scoreblock">
+              <span class="result-label">本局得分</span>
+              <strong class="result-score" id="result-score">0</strong>
+              <span class="new-record" id="result-new-record" hidden>新纪录</span>
+            </div>
+            <div class="result-best"><span>个人最佳</span><b id="result-best">0</b><span class="best-rule">严格超过才会刷新</span></div>
+            <div class="result-recordline">
+              <span>玩家 <b id="result-player">橘子玩家</b><em id="result-combo">最高连击 ×0</em></span>
+              <span class="result-rank" id="result-rank">本机第 1 名</span>
+            </div>
+            <div class="save-error" id="result-save-error" hidden>
+              <span>成绩没有保存上，本局分数还在。</span>
+              <button type="button" id="result-save-retry">重试</button>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="btn-again" type="button">再来一次 <svg><use href="#i-arrow"></use></svg></button>
+              <button class="btn btn-secondary" type="button" data-open="leaderboard" data-from="result"><svg><use href="#i-trophy"></use></svg>查看排行榜</button>
+            </div>
+            <button class="text-btn" type="button" data-go="home">返回主页</button>
+          </section>
+
+          <!-- 排行榜 -->
+          <section class="screen screen-leaderboard" data-screen="leaderboard" aria-label="排行榜" hidden>
+            <header class="screen-header">
+              <div>
+                <p class="kicker">LOCAL TOP 20</p>
+                <h2 class="screen-title">排行榜</h2>
+              </div>
+              <button class="close-btn" type="button" data-close="leaderboard" aria-label="关闭排行榜"><svg><use href="#i-close"></use></svg></button>
+            </header>
+            <p class="screen-lede">本机前 20 名。成绩只存在这台设备，不会上传。同分时，先达成者排前。</p>
+            <div class="board-head" aria-hidden="true"><span>名次</span><span>玩家</span><span>得分</span></div>
+            <ol class="board-list" id="board-list"></ol>
+            <div class="board-empty" id="board-empty" hidden>
+              <img src="assets/orange.png" alt="" aria-hidden="true">
+              <b>还没有记录</b>
+              <p>第一颗橘子，等你来捏。</p>
+            </div>
+            <div class="board-foot">
+              <span>记录上限 20 条 · 按分数降序</span>
+              <button class="text-btn board-clear" type="button" id="btn-clear-board">清空本机记录</button>
+            </div>
+          </section>
+
+          <!-- 设置 -->
+          <section class="screen screen-settings" data-screen="settings" aria-label="设置" hidden>
+            <header class="screen-header">
+              <div>
+                <p class="kicker">SETTINGS</p>
+                <h2 class="screen-title">设置</h2>
+              </div>
+              <button class="close-btn" type="button" data-close="settings" aria-label="关闭设置"><svg><use href="#i-close"></use></svg></button>
+            </header>
+            <label class="nickname-field" for="nickname-input">
+              <span>玩家昵称</span>
+              <input id="nickname-input" type="text" maxlength="12" autocomplete="nickname" spellcheck="false" placeholder="橘子玩家">
+              <small>1–12 个字符，会出现在本机排行榜中。</small>
+            </label>
+            <div class="setting-list">
+              <div class="setting-row">
+                <div><b>音乐</b><span>游戏进行中的轻快背景乐</span></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="音乐" data-setting="music"><span></span></button>
+              </div>
+              <div class="setting-row">
+                <div><b>音效</b><span>按压、爆汁、欢呼和失败的即时反馈</span></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="音效" data-setting="sfx"><span></span></button>
+              </div>
+              <div class="setting-row">
+                <div><b>减少动态效果</b><span>关闭震动、纸屑和多余粒子</span></div>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-label="减少动态效果" data-setting="reduceMotion"><span></span></button>
+              </div>
+              <div class="setting-row">
+                <div><b>摄像头预览</b><span>只在摄像头模式显示。画面不上传、不保存。</span></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="摄像头预览" data-setting="cameraPreview"><span></span></button>
+              </div>
+              <div class="setting-row">
+                <div><b>背景半透明</b><span>摄像头模式下，把实时画面铺在游戏背后。只在本机显示。</span></div>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-label="背景半透明" data-setting="cameraBackground"><span></span></button>
+              </div>
+            </div>
+            <div class="privacy-note"><svg><use href="#i-lock"></use></svg><p>摄像头只在本机内存中处理，关键点不写入磁盘。关闭页面即释放。</p></div>
+            <button class="btn btn-primary settings-done" id="btn-settings-done" type="button">完成</button>
+            <p class="settings-credit">素材来自项目参考图 · 字体 Fusion Pixel 12px (OFL) · 欢呼音效 Mixkit</p>
+          </section>
+
+          <!-- 难度选择 -->
+          <section class="screen screen-difficulty" data-screen="difficulty" aria-label="选择难度" hidden>
+            <header class="screen-header">
+              <div>
+                <p class="kicker">DIFFICULTY</p>
+                <h2 class="screen-title">选择难度</h2>
+              </div>
+              <button class="close-btn" type="button" data-close="difficulty" aria-label="关闭难度选择"><svg><use href="#i-close"></use></svg></button>
+            </header>
+            <p class="screen-lede">每局 60 秒，前 10 秒只出橘子的慢速热身。之后每波随机 3–5 颗，水果种类与出现时机完全随机，可能同时出现全橘子、混合或全榴莲。难度决定速度、随机波次间隔、榴莲概率、连击压力和失误扣分。</p>
+            <div class="difficulty-list" id="difficulty-list"></div>
+            <p class="difficulty-note">橘子始终 +1 · 榴莲会按难度扣分并结束本局 · 本机排行榜</p>
+          </section>
+
+          <!-- 开局倒计时 -->
+          <div class="countdown" id="countdown" hidden aria-live="polite">
+            <span class="countdown-ready" id="countdown-ready">准备</span>
+            <strong class="countdown-number" id="countdown-number">3</strong>
+            <span class="countdown-hint" id="countdown-hint">摊开手掌，等橘子靠近</span>
+          </div>
+
+          <!-- 暂停 -->
+          <div class="overlay" id="overlay-pause" hidden>
+            <div class="modal-card modal-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+              <p class="kicker">PAUSED</p>
+              <h2 class="modal-title" id="pause-title">已暂停</h2>
+              <p class="modal-lede" id="pause-reason">你暂停了游戏。</p>
+              <div class="modal-actions">
+                <button class="btn btn-primary" id="btn-resume" type="button"><svg><use href="#i-play"></use></svg>继续游戏</button>
+                <button class="btn btn-secondary" id="btn-pause-restart" type="button"><svg><use href="#i-refresh"></use></svg>重新开始</button>
+                <button class="btn btn-ghost" id="btn-exit" type="button">退出本局</button>
+              </div>
+              <p class="modal-meta">暂停不消耗时间。退出本局不会写入排行榜。</p>
+            </div>
+          </div>
+
+          <!-- 二次确认 -->
+          <div class="overlay" id="overlay-confirm" hidden>
+            <div class="modal-card modal-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+              <p class="kicker">ARE YOU SURE</p>
+              <h2 class="modal-title" id="confirm-title">重新开始？</h2>
+              <p class="modal-lede" id="confirm-body">当前得分和场上水果会被清空。</p>
+              <div class="modal-actions modal-actions-row">
+                <button class="btn btn-secondary" id="btn-confirm-cancel" type="button">取消</button>
+                <button class="btn btn-danger" id="btn-confirm-ok" type="button">确认</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 摄像头授权 -->
+          <div class="overlay" id="overlay-camera" hidden>
+            <div class="modal-card modal-camera" role="dialog" aria-modal="true" aria-labelledby="camera-title">
+              <div class="camera-emblem"><svg><use href="#i-camera"></use></svg><span class="camera-rec"></span></div>
+              <p class="kicker">CAMERA MODE</p>
+              <h2 class="modal-title" id="camera-title">摊开手，再握拳抓</h2>
+              <p class="modal-lede" id="camera-body">摄像头会跟踪你的掌心，张开手后握拳就能抓取。画面只在本地处理，不会上传、不会录制。</p>
+              <p class="camera-status" id="camera-status">尚未开启摄像头</p>
+              <p class="camera-hint">背景画面可在「设置 → 背景半透明」中开启。</p>
+              <div class="modal-actions">
+                <button class="btn btn-primary" id="btn-camera-enable" type="button"><svg><use href="#i-camera"></use></svg><span id="btn-camera-enable-label">开启摄像头</span></button>
+                <button class="btn btn-secondary" id="btn-camera-screen" type="button">改用屏幕模式</button>
+              </div>
+              <button class="text-btn" type="button" data-close="camera">先不了</button>
+            </div>
+          </div>
+
+          <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+          <div class="confetti" id="confetti" aria-hidden="true"></div>
+          <div class="pointer-cursor" id="pointer-cursor" aria-hidden="true"><span></span></div>
+          <div class="hands-layer" id="hands-layer" aria-hidden="true"></div>
+          <div class="stage-flash" id="stage-flash" aria-hidden="true"></div>
+        </div>
+
+        <div class="stage-caption">
+          <span>LOCAL PLAY · V1.0</span>
+          <span>声音由 Web Audio 实时生成</span>
+        </div>
+      </section>
+
+      <aside class="mobile-dock" aria-label="游戏信息">
+        <div class="dock-head">
+          <span class="dock-wordmark">捏橘子</span>
+          <span class="dock-en">NIE JUZI · 60 SEC</span>
+        </div>
+        <div class="dock-best-row">
+          <span>本机最佳</span>
+          <strong id="mobile-best">暂无</strong>
+        </div>
+        <p class="dock-note"><span class="status-dot"></span>成绩只存在这台设备 · 摄像头画面不上传</p>
+      </aside>
+
+      <aside class="rail rail-right" aria-label="本机排行">
+        <div class="cam-preview" id="cam-preview" hidden>
+          <video id="cam-video" playsinline muted></video>
+          <div class="cam-label"><span class="status-dot"></span> CAM · 本地处理</div>
+        </div>
+        <section class="side-board">
+          <header class="side-board-head">
+            <div><span class="kicker">LEADERBOARD</span><h2>本机记录</h2></div>
+            <svg class="trophy-mark"><use href="#i-trophy"></use></svg>
+          </header>
+          <ol class="side-list" id="side-list"></ol>
+          <p class="side-empty" id="side-empty">还没有成绩，第一颗橘子等你来捏。</p>
+          <button class="side-link" type="button" data-open="leaderboard">查看完整排行榜 <svg><use href="#i-arrow"></use></svg></button>
+        </section>
+        <div class="side-best">
+          <span>个人最佳</span>
+          <strong id="side-best">—</strong>
+        </div>
+        <div class="side-note">
+          <span class="status-dot"></span>
+          <p>成绩保存在本机浏览器。<br>刷新不会丢失。</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="page-foot">
+      <span>《捏橘子》· 60 秒握拳抓橘子小游戏</span>
+      <span>10 秒热身 · 四档难度 · 摄像头画面不上传</span>
+    </footer>
+  </div>
+
+  <noscript><div class="noscript">这个游戏需要开启 JavaScript 才能游玩。</div></noscript>
+  <script src="game.js"></script>
+</body>
+</html>

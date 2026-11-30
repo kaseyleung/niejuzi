@@ -1,0 +1,27 @@
+name: Build check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        run: node --check src/game.js
+
+      - name: Rebuild single-file page
+        run: python3 src/build_single.py
+
+      - name: Confirm committed index.html is reproducible
+        run: git diff --exit-code -- index.html
+
+      - name: Confirm artifact is non-empty
+        run: test -s index.html

@@ -1519,7 +1519,7 @@
   // App state
   // ---------------------------------------------------------------------------
   const app = {
-    mode: 'screen',
+    mode: 'camera',
     screen: 'home',
     difficulty: settings.difficulty,
     returnFromLeaderboard: 'home',
@@ -2076,7 +2076,7 @@
     app.costumeTab = kingdom;
     const first = COSTUME_LIST.find((costume) => costume.kingdom === kingdom);
     if (!app.costumeSelected || COSTUMES[app.costumeSelected].kingdom !== kingdom) {
-      app.costumeSelected = first ? first.id : currentCostume().id;
+      app.costumeSelected = lastCostumeForKingdom(kingdom) || (first ? first.id : currentCostume().id);
     }
     renderCostumeScreen();
   }
@@ -2771,7 +2771,7 @@
     return {
       app: 'niejuzi',
       saveVersion: 1,
-      gameVersion: '1.5.0',
+      gameVersion: '1.5.1',
       exportedAt: new Date().toISOString(),
       data
     };

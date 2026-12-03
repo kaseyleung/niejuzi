@@ -1,5 +1,5 @@
 /* 捏橘子 PWA — offline first for the single-file game. */
-const CACHE = 'niejuzi-pwa-v1.4.0-1';
+const CACHE = 'niejuzi-pwa-v1.4.1-1';
 const SCOPE = new URL('./', self.registration.scope).href;
 const INDEX = new URL('./index.html', SCOPE).href;
 const CORE = [

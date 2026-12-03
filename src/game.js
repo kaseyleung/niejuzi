@@ -1393,6 +1393,8 @@
     syncFile: $('#sync-file'),
     installButton: $('#btn-install'),
     installStatus: $('#install-status'),
+    rotateHint: $('#rotate-hint'),
+    rotateDismiss: $('#btn-rotate-dismiss'),
     cameraTitle: $('#camera-title'),
     cameraBody: $('#camera-body'),
     cameraStatus: $('#camera-status'),
@@ -2572,7 +2574,7 @@
     return {
       app: 'niejuzi',
       saveVersion: 1,
-      gameVersion: '1.4.0',
+      gameVersion: '1.4.1',
       exportedAt: new Date().toISOString(),
       data
     };
@@ -5311,6 +5313,12 @@
       button.addEventListener('click', () => toggleSetting(button.dataset.setting));
     });
     if (els.installButton) els.installButton.addEventListener('click', installApp);
+    if (els.rotateDismiss) {
+      els.rotateDismiss.addEventListener('click', () => {
+        if (els.rotateHint) els.rotateHint.classList.add('is-dismissed');
+        audio.button();
+      });
+    }
     if (els.syncGenerate) els.syncGenerate.addEventListener('click', generateSaveCode);
     if (els.syncImport) els.syncImport.addEventListener('click', importSaveCode);
     if (els.syncDownload) els.syncDownload.addEventListener('click', downloadSaveFile);

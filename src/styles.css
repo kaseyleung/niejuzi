@@ -3275,3 +3275,11 @@ body.is-durian-home .stage::before { box-shadow: inset 0 0 0 5px rgba(247, 251, 
   .costume-detail { grid-template-columns: minmax(0, 44cqw) minmax(0, 1fr); gap: 1.8cqw; }
   .costume-detail-art { width: 100%; aspect-ratio: 4 / 5; align-self: start; }
 }
+
+/* Wardrobe uses the supplied 1080×1920 (9:16) reference art, full-bleed without crop. */
+.costume-card img { aspect-ratio: 9 / 16; object-fit: contain; }
+.costume-detail-art { aspect-ratio: 9 / 16; }
+.costume-detail-art img { object-fit: contain; }
+@media (max-width: 760px) {
+  .costume-detail-art { aspect-ratio: 9 / 16; }
+}

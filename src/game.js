@@ -89,6 +89,7 @@
       image: 'assets/costumes/orange_cape.webp',
 
       heroImage: 'assets/hero/orange_cape.webp',
+      wardrobeImage: 'assets/wardrobe/orange_cape.webp',
     },
     {
       id: 'orange_01', kingdom: 'orange', kingName: '橘子大王',
@@ -98,6 +99,7 @@
       image: 'assets/costumes/orange_01.webp',
 
       heroImage: 'assets/hero/orange_01.webp',
+      wardrobeImage: 'assets/wardrobe/orange_01.webp',
     },
     {
       id: 'orange_02', kingdom: 'orange', kingName: '橘子大王',
@@ -107,6 +109,7 @@
       image: 'assets/costumes/orange_02.webp',
 
       heroImage: 'assets/hero/orange_02.webp',
+      wardrobeImage: 'assets/wardrobe/orange_02.webp',
     },
     {
       id: 'orange_03', kingdom: 'orange', kingName: '橘子大王',
@@ -116,6 +119,7 @@
       image: 'assets/costumes/orange_03.webp',
 
       heroImage: 'assets/hero/orange_03.webp',
+      wardrobeImage: 'assets/wardrobe/orange_03.webp',
     },
     {
       id: 'orange_04', kingdom: 'orange', kingName: '橘子大王',
@@ -125,6 +129,7 @@
       image: 'assets/costumes/orange_04.webp',
 
       heroImage: 'assets/hero/orange_04.webp',
+      wardrobeImage: 'assets/wardrobe/orange_04.webp',
     },
     {
       id: 'orange_05', kingdom: 'orange', kingName: '橘子大王',
@@ -134,6 +139,7 @@
       image: 'assets/costumes/orange_05.webp',
 
       heroImage: 'assets/hero/orange_05.webp',
+      wardrobeImage: 'assets/wardrobe/orange_05.webp',
     },
     {
       id: 'orange_06', kingdom: 'orange', kingName: '橘子大王',
@@ -143,6 +149,7 @@
       image: 'assets/costumes/orange_06.webp',
 
       heroImage: 'assets/hero/orange_06.webp',
+      wardrobeImage: 'assets/wardrobe/orange_06.webp',
     },
     {
       id: 'orange_07', kingdom: 'orange', kingName: '橘子大王',
@@ -152,6 +159,7 @@
       image: 'assets/costumes/orange_07.webp',
 
       heroImage: 'assets/hero/orange_07.webp',
+      wardrobeImage: 'assets/wardrobe/orange_07.webp',
     },
     {
       id: 'orange_08', kingdom: 'orange', kingName: '橘子大王',
@@ -161,6 +169,7 @@
       image: 'assets/costumes/orange_08.webp',
 
       heroImage: 'assets/hero/orange_08.webp',
+      wardrobeImage: 'assets/wardrobe/orange_08.webp',
     },
     {
       id: 'durian_cape', kingdom: 'durian', kingName: '榴莲大王',
@@ -170,6 +179,7 @@
       image: 'assets/costumes/durian_cape.webp',
 
       heroImage: 'assets/hero/durian_cape.webp',
+      wardrobeImage: 'assets/wardrobe/durian_cape.webp',
     },
     {
       id: 'durian_01', kingdom: 'durian', kingName: '榴莲大王',
@@ -179,6 +189,7 @@
       image: 'assets/costumes/durian_01.webp',
 
       heroImage: 'assets/hero/durian_01.webp',
+      wardrobeImage: 'assets/wardrobe/durian_01.webp',
     },
     {
       id: 'durian_02', kingdom: 'durian', kingName: '榴莲大王',
@@ -188,6 +199,7 @@
       image: 'assets/costumes/durian_02.webp',
 
       heroImage: 'assets/hero/durian_02.webp',
+      wardrobeImage: 'assets/wardrobe/durian_02.webp',
     },
     {
       id: 'durian_03', kingdom: 'durian', kingName: '榴莲大王',
@@ -197,6 +209,7 @@
       image: 'assets/costumes/durian_03.webp',
 
       heroImage: 'assets/hero/durian_03.webp',
+      wardrobeImage: 'assets/wardrobe/durian_03.webp',
     },
     {
       id: 'durian_04', kingdom: 'durian', kingName: '榴莲大王',
@@ -206,6 +219,7 @@
       image: 'assets/costumes/durian_04.webp',
 
       heroImage: 'assets/hero/durian_04.webp',
+      wardrobeImage: 'assets/wardrobe/durian_04.webp',
     },
     {
       id: 'durian_05', kingdom: 'durian', kingName: '榴莲大王',
@@ -215,6 +229,7 @@
       image: 'assets/costumes/durian_05.webp',
 
       heroImage: 'assets/hero/durian_05.webp',
+      wardrobeImage: 'assets/wardrobe/durian_05.webp',
     },
     {
       id: 'durian_06', kingdom: 'durian', kingName: '榴莲大王',
@@ -224,6 +239,7 @@
       image: 'assets/costumes/durian_06.webp',
 
       heroImage: 'assets/hero/durian_06.webp',
+      wardrobeImage: 'assets/wardrobe/durian_06.webp',
     },
     {
       id: 'durian_07', kingdom: 'durian', kingName: '榴莲大王',
@@ -233,6 +249,7 @@
       image: 'assets/costumes/durian_07.webp',
 
       heroImage: 'assets/hero/durian_07.webp',
+      wardrobeImage: 'assets/wardrobe/durian_07.webp',
     },
     {
       id: 'durian_08', kingdom: 'durian', kingName: '榴莲大王',
@@ -242,6 +259,7 @@
       image: 'assets/costumes/durian_08.webp',
 
       heroImage: 'assets/hero/durian_08.webp',
+      wardrobeImage: 'assets/wardrobe/durian_08.webp',
     }
   ];
   const COSTUMES = Object.fromEntries(COSTUME_LIST.map((costume) => [costume.id, costume]));
@@ -535,6 +553,9 @@
   }
   function costumeHeroImage(costume) {
     return (costume && costume.heroImage) || 'assets/hero/orange_cape.webp';
+  }
+  function costumeWardrobeImage(costume) {
+    return (costume && costume.wardrobeImage) || (costume && costume.image) || '';
   }
 
 
@@ -1406,6 +1427,7 @@
     modeLabel: $('#mode-label'),
     inputState: $('#input-state'),
     homeScreen: $('#screen-home'),
+    homeSound: $('#home-sound'),
     homeKicker: $('#home-kicker'),
     homeTitleButton: $('#btn-home-kingdom'),
     homeTitleText: $('#home-title-text'),
@@ -1659,6 +1681,8 @@
     target.hidden = false;
     target.scrollTop = 0;
     app.screen = name;
+    if (name === 'home') syncHomeSound();
+    else pauseHomeSound();
     setHudVisible(false);
     hidePointer();
     hideHandCursors();
@@ -1803,6 +1827,25 @@
       els.homeOutfitApply.textContent = pending ? '穿上这套' : '已穿上';
       els.homeOutfitApply.setAttribute('aria-label', pending ? `穿上${display.name}` : `当前穿着${display.name}`);
     }
+  }
+
+  function syncHomeSound() {
+    if (!els.homeSound) return;
+    els.homeSound.loop = true;
+    els.homeSound.volume = 0.36;
+    const shouldPlay = app.screen === 'home' && settings.music && !audio.muted;
+    if (!shouldPlay) {
+      els.homeSound.pause();
+      return;
+    }
+    const attempt = els.homeSound.play();
+    if (attempt && typeof attempt.catch === 'function') {
+      attempt.catch(() => { /* first user gesture will retry */ });
+    }
+  }
+
+  function pauseHomeSound() {
+    if (els.homeSound) els.homeSound.pause();
   }
 
   function triggerHeroDuang() {
@@ -2112,7 +2155,7 @@
       });
     }
     if (els.costumeDetailImg) {
-      els.costumeDetailImg.src = selected.image;
+      els.costumeDetailImg.src = costumeWardrobeImage(selected);
       els.costumeDetailImg.alt = `${selected.kingName} ${selected.name}`;
     }
     const owned = isCostumeOwned(selected.id);
@@ -2142,7 +2185,7 @@
       if (mascots.selected === costume.id) card.classList.add('is-current');
       card.title = `${costume.name} · ${costume.skillName}：${costume.desc}`;
       const img = document.createElement('img');
-      img.src = costume.image;
+      img.src = costumeWardrobeImage(costume);
       img.alt = `${costume.kingName} ${costume.name}`;
       img.loading = 'lazy';
       const name = document.createElement('span');
@@ -2771,7 +2814,7 @@
     return {
       app: 'niejuzi',
       saveVersion: 1,
-      gameVersion: '1.5.1',
+      gameVersion: '1.6.0',
       exportedAt: new Date().toISOString(),
       data
     };
@@ -3046,7 +3089,10 @@
     settings[key] = !settings[key];
     saveSettings();
     applySettingsUI();
-    if (key === 'music') audio.setMusicEnabled(settings.music);
+    if (key === 'music') {
+      audio.setMusicEnabled(settings.music);
+      syncHomeSound();
+    }
     if (key === 'sfx') audio.setSfxEnabled(settings.sfx);
     if (key === 'reduceMotion') document.body.classList.toggle('reduce-motion', settings.reduceMotion);
     if (key === 'cameraPreview') {
@@ -3073,6 +3119,7 @@
   function toggleMuted() {
     audio.ensure();
     audio.setMuted(!audio.muted);
+    syncHomeSound();
     syncSoundUI();
     if (!audio.muted) {
       audio.button();
@@ -3264,6 +3311,7 @@
   }
 
   function beginRound() {
+    pauseHomeSound();
     hideAllOverlays();
     hideAllScreens();
     app.screen = null;
@@ -5427,6 +5475,11 @@
   // Events
   // ---------------------------------------------------------------------------
   function bindEvents() {
+    ['pointerdown', 'keydown'].forEach((type) => {
+      document.addEventListener(type, () => {
+        if (app.screen === 'home') syncHomeSound();
+      }, { passive: true });
+    });
     $$('.mode-card').forEach((card) => {
       card.addEventListener('click', () => selectMode(card.dataset.mode));
     });

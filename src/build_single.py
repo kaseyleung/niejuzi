@@ -34,6 +34,8 @@ asset_files = [
 ]
 asset_files += [f'costumes/{p.name}' for p in sorted((ROOT / 'assets' / 'costumes').glob('*.webp'))]
 asset_files += [f'hero/{p.name}' for p in sorted((ROOT / 'assets' / 'hero').glob('*.webp'))]
+asset_files += [f'wardrobe/{p.name}' for p in sorted((ROOT / 'assets' / 'wardrobe').glob('*.webp'))]
+asset_files.append('audio/home.mp3')
 for rel in asset_files:
     path = ROOT / 'assets' / rel
     uri = data_uri(path)

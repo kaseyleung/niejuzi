@@ -33,6 +33,7 @@ asset_files = [
     'fonts/fusion-pixel-12px-proportional-zh_hans.woff2'
 ]
 asset_files += [f'costumes/{p.name}' for p in sorted((ROOT / 'assets' / 'costumes').glob('*.webp'))]
+asset_files += [f'hero/{p.name}' for p in sorted((ROOT / 'assets' / 'hero').glob('*.webp'))]
 for rel in asset_files:
     path = ROOT / 'assets' / rel
     uri = data_uri(path)

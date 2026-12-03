@@ -2572,7 +2572,7 @@
     return {
       app: 'niejuzi',
       saveVersion: 1,
-      gameVersion: '1.3.0',
+      gameVersion: '1.4.0',
       exportedAt: new Date().toISOString(),
       data
     };

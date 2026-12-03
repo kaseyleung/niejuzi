@@ -37,6 +37,7 @@
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
       <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 4 4 7l2 4 2-1v10h8V10l2 1 2-4-4-3h-2a3 3 0 0 1-6 0z"/></symbol>
       <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8 13-2 8 6-3 6 3-2-8M12 6v3M10.5 8h3"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 3v18M5 4h13l-3 4 3 4H5"/></symbol>
     </defs>
   </svg>
 
@@ -47,7 +48,7 @@
         <span class="brand-sub">NIE JUZI</span>
       </div>
       <p class="topbar-note">体感反应 · 单局 60 秒 · 16 套服装 · 本机排行榜</p>
-      <p class="topbar-edition">毕业设计试玩版 <span>V1.3</span></p>
+      <p class="topbar-edition">毕业设计试玩版 <span>V1.4</span></p>
     </header>
 
     <main class="layout">
@@ -113,73 +114,96 @@
 
           <!-- 首页 -->
           <section class="screen screen-home is-active" data-screen="home" aria-label="首页">
-            <div class="home-meta">
+            <div class="home-scene" aria-hidden="true">
+              <span class="home-scene-rainbow"></span>
+              <span class="home-scene-sun"></span>
+              <span class="home-scene-field"></span>
+              <span class="home-scene-fence"></span>
+              <img class="home-ghost home-ghost-orange" src="assets/orange.png" alt="">
+              <img class="home-ghost home-ghost-durian" src="assets/durian.png" alt="">
+              <img class="home-ghost home-ghost-king" src="assets/hero/durian-king.webp" alt="">
+            </div>
+
+            <div class="home-top">
               <button class="player-chip" type="button" data-open="settings" aria-label="修改玩家昵称">
                 <span class="player-chip-label">玩家</span>
                 <span class="player-chip-name" id="home-nickname">橘子玩家</span>
                 <svg class="player-chip-edit" aria-hidden="true"><use href="#i-edit"></use></svg>
                 <span class="player-chip-action">改</span>
               </button>
-              <div class="home-meta-right">
-                <button class="wallet-chip" type="button" data-open="costumes" aria-label="查看积分与大王衣橱" title="积分与衣橱">
-                  <img id="home-costume-thumb" src="assets/costumes/orange_cape.webp" alt="">
-                  <span class="wallet-chip-copy"><b id="home-points">0</b><small>积分</small></span>
-                </button>
-                <button class="difficulty-chip" type="button" data-open="difficulty" aria-label="选择难度">
-                  <span>难度</span><b id="home-difficulty">初级</b>
-                </button>
-                <span class="round-chip">60 SEC</span>
-              </div>
+              <button class="wallet-chip" type="button" data-open="costumes" aria-label="查看积分与大王衣橱" title="积分与衣橱">
+                <img id="home-costume-thumb" src="assets/costumes/orange_cape.webp" alt="">
+                <span class="wallet-chip-copy"><b id="home-points">0</b><small>积分</small></span>
+              </button>
             </div>
 
-            <div class="home-brand">
-              <p class="en-line">A QUIET FRUIT ARCADE</p>
-              <h1 class="game-title" aria-label="捏橘子">捏橘子</h1>
-              <p class="tagline">抓住橘子，避开榴莲。</p>
+            <div class="home-title-zone">
+              <p class="home-kicker">NIE JUZI · 60 SEC</p>
+              <div class="home-title-plate">
+                <span class="home-title-en">A QUIET FRUIT ARCADE</span>
+                <h1 class="home-title" aria-label="捏橘子">捏橘子</h1>
+              </div>
+              <p class="home-tagline">抓住橘子，避开榴莲。</p>
             </div>
 
-            <div class="home-still" aria-hidden="true">
-              <span class="still-sun"></span>
-              <span class="still-ring ring-a"></span>
-              <span class="still-ring ring-b"></span>
-              <div class="hero-fruit">
-                <img src="assets/orange.png" alt="" class="hero-orange">
-                <span class="pinch-target"><span></span></span>
-                <span class="plus-one">+1</span>
-              </div>
-              <div class="hero-durian">
-                <span class="danger-tape">别碰</span>
-                <img src="assets/durian.png" alt="">
-              </div>
-              <span class="shadow-oval"></span>
+            <div class="home-side home-side-left" aria-label="系统入口">
+              <button class="home-side-btn" type="button" data-open="settings">
+                <span class="home-side-icon"><svg aria-hidden="true"><use href="#i-settings"></use></svg></span>
+                <b>设置</b><small>SETTINGS</small>
+              </button>
+              <button class="home-side-btn" type="button" data-open="difficulty">
+                <span class="home-side-icon"><svg aria-hidden="true"><use href="#i-flag"></use></svg></span>
+                <b>难度</b><small id="home-difficulty">初级</small>
+              </button>
+              <button class="home-side-btn" type="button" data-open="leaderboard">
+                <span class="home-side-icon"><svg aria-hidden="true"><use href="#i-trophy"></use></svg></span>
+                <b>排行榜</b><small>RANK</small>
+              </button>
             </div>
 
-            <div class="home-controls">
-              <div class="mode-select" role="group" aria-label="选择操作模式">
-                <button class="mode-card" type="button" data-mode="camera" aria-pressed="false">
-                  <span class="mode-icon"><svg><use href="#i-camera"></use></svg></span>
-                  <span class="mode-copy"><b>摄像头模式</b><small>张开手，再握拳抓</small></span>
-                  <span class="mode-check" aria-hidden="true"><svg><use href="#i-check"></use></svg></span>
+            <div class="home-side home-side-right" aria-label="游戏入口">
+              <button class="home-side-btn" type="button" data-open="costumes">
+                <span class="home-side-icon"><svg aria-hidden="true"><use href="#i-shirt"></use></svg></span>
+                <b>衣橱</b><small>LOOKS</small>
+              </button>
+              <button class="home-side-btn" type="button" data-open="achievements">
+                <span class="home-side-icon"><svg aria-hidden="true"><use href="#i-medal"></use></svg></span>
+                <b>成就</b><small>GOALS</small>
+                <span class="nav-badge" id="achievement-badge" hidden>0</span>
+              </button>
+              <button class="home-side-btn" type="button" data-open="tutorial">
+                <span class="home-side-icon"><svg aria-hidden="true"><use href="#i-info"></use></svg></span>
+                <b>玩法</b><small>HOW TO</small>
+              </button>
+            </div>
+
+            <div class="home-hero" aria-hidden="true">
+              <span class="home-hero-rays"></span>
+              <span class="home-hero-halo"></span>
+              <span class="home-hero-ring"></span>
+              <span class="home-hero-shadow"></span>
+              <img class="home-hero-king" src="assets/hero/orange-king.webp" alt="">
+              <span class="home-hero-spark spark-a">✦</span>
+              <span class="home-hero-spark spark-b">✧</span>
+            </div>
+
+            <div class="home-controls home-controls-v2">
+              <div class="home-mode-cluster">
+                <button class="mode-card home-camera-card is-selected" type="button" data-mode="camera" aria-pressed="false">
+                  <span class="home-mode-icon"><svg aria-hidden="true"><use href="#i-camera"></use></svg></span>
+                  <span class="home-mode-copy"><b>摄像头模式</b><small>握拳抓取 · 沉浸体验</small></span>
+                  <span class="home-mode-check" aria-hidden="true"><svg><use href="#i-check"></use></svg></span>
                 </button>
-                <button class="mode-card is-selected" type="button" data-mode="screen" aria-pressed="true">
-                  <span class="mode-icon"><svg><use href="#i-hand"></use></svg></span>
-                  <span class="mode-copy"><b>屏幕模式</b><small>鼠标或触控，点击抓取</small></span>
-                  <span class="mode-check" aria-hidden="true"><svg><use href="#i-check"></use></svg></span>
+                <button class="mode-card home-screen-card" type="button" data-mode="screen" aria-pressed="true">
+                  <span class="home-screen-icon"><svg aria-hidden="true"><use href="#i-hand"></use></svg></span>
+                  <span class="home-screen-copy"><b>屏幕模式</b><small>点击抓取</small></span>
+                  <span class="home-screen-check" aria-hidden="true"><svg><use href="#i-check"></use></svg></span>
                 </button>
               </div>
-
-              <button class="btn btn-primary start-btn" id="btn-start" type="button">
+              <button class="btn btn-primary start-btn home-start-btn" id="btn-start" type="button">
                 <span class="start-copy"><span>开始游戏</span><small>START</small></span>
                 <svg class="btn-arrow"><use href="#i-arrow"></use></svg>
               </button>
-
-              <nav class="home-nav" aria-label="更多">
-                <button type="button" data-open="leaderboard"><svg><use href="#i-trophy"></use></svg>排行榜</button>
-                <button type="button" data-open="costumes"><svg><use href="#i-shirt"></use></svg>衣橱</button>
-                <button type="button" data-open="achievements"><svg><use href="#i-medal"></use></svg>成就<span class="nav-badge" id="achievement-badge" hidden>0</span></button>
-                <button type="button" data-open="tutorial"><svg><use href="#i-info"></use></svg>玩法</button>
-                <button type="button" data-open="settings"><svg><use href="#i-settings"></use></svg>设置</button>
-              </nav>
               <p class="micro-copy" id="home-rules">初级 · 60 秒 · 榴莲结束并 -1 分</p>
             </div>
           </section>
@@ -538,7 +562,7 @@
         </div>
 
         <div class="stage-caption">
-          <span>LOCAL PLAY · V1.3</span>
+          <span>LOCAL PLAY · V1.4</span>
           <span>声音由 Web Audio 实时生成</span>
         </div>
       </section>

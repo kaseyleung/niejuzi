@@ -1382,6 +1382,17 @@
     confirmOk: $('#btn-confirm-ok'),
     confirmCancel: $('#btn-confirm-cancel'),
     overlayCamera: $('#overlay-camera'),
+    overlaySync: $('#overlay-sync'),
+    syncCode: $('#sync-code'),
+    syncStatus: $('#sync-status'),
+    syncGenerate: $('#btn-sync-generate'),
+    syncImport: $('#btn-sync-import'),
+    syncDownload: $('#btn-sync-download'),
+    syncLink: $('#btn-sync-link'),
+    syncFileButton: $('#btn-sync-file'),
+    syncFile: $('#sync-file'),
+    installButton: $('#btn-install'),
+    installStatus: $('#install-status'),
     cameraTitle: $('#camera-title'),
     cameraBody: $('#camera-body'),
     cameraStatus: $('#camera-status'),
@@ -1535,6 +1546,7 @@
     cursors: []
   };
 
+  let deferredInstallPrompt = null;
   const fruitSeq = { value: 0 };
   const input = {
     activePointerId: null,
@@ -2338,10 +2350,18 @@
   preloadSprites();
   bindEvents();
   applySettingsUI();
+  updateInstallUI();
   updateHomeUI();
   renderAllBoards();
   updateHud(true);
   showScreen('home');
+  maybeOpenSaveLink();
+  window.addEventListener('hashchange', maybeOpenSaveLink);
+  if ('serviceWorker' in navigator && (window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch((err) => {
+      console.warn('Service worker registration failed:', err);
+    });
+  }
   requestAnimationFrame(loop);
 
   // A small public hook is useful for exhibition QA and for automated previews.
@@ -2517,6 +2537,270 @@
   function savePlayer() {
     writeJSON(STORAGE.player, player);
   }
+
+
+  // ---------------------------------------------------------------------------
+  // Portable save + PWA install
+  // ---------------------------------------------------------------------------
+  const SAVE_KEYS = Object.values(STORAGE);
+
+  function syncStatus(text, error = false) {
+    if (!els.syncStatus) return;
+    els.syncStatus.textContent = text;
+    els.syncStatus.classList.toggle('is-error', Boolean(error));
+  }
+
+  function openSyncOverlay() {
+    if (!els.overlaySync) return;
+    syncStatus('');
+    openOverlay(els.overlaySync, els.syncCode);
+    window.setTimeout(() => { if (els.syncCode) els.syncCode.focus(); }, 80);
+  }
+
+  function closeSyncOverlay() {
+    if (els.overlaySync) closeOverlay(els.overlaySync);
+  }
+
+  function buildSavePayload() {
+    const data = {};
+    SAVE_KEYS.forEach((key) => {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw !== null) data[key] = raw;
+      } catch (err) { /* ignore */ }
+    });
+    return {
+      app: 'niejuzi',
+      saveVersion: 1,
+      gameVersion: '1.3.0',
+      exportedAt: new Date().toISOString(),
+      data
+    };
+  }
+
+  function bytesToBase64Url(bytes) {
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+
+  function base64UrlToBytes(value) {
+    let base64 = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (base64.length % 4) base64 += '=';
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  function encodeSavePayload(payload) {
+    return 'NJ1.' + bytesToBase64Url(new TextEncoder().encode(JSON.stringify(payload)));
+  }
+
+  function decodeSaveCode(code) {
+    const clean = String(code || '').trim();
+    if (!clean.startsWith('NJ1.')) throw new Error('存档码格式不正确');
+    const json = new TextDecoder().decode(base64UrlToBytes(clean.slice(4)));
+    const payload = JSON.parse(json);
+    if (!payload || payload.app !== 'niejuzi' || !payload.data || typeof payload.data !== 'object') {
+      throw new Error('不是《捏橘子》的存档码');
+    }
+    return payload;
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) { /* fall through */ }
+    try {
+      if (els.syncCode) {
+        els.syncCode.focus();
+        els.syncCode.select();
+        return document.execCommand('copy');
+      }
+    } catch (err) { /* ignore */ }
+    return false;
+  }
+
+  async function generateSaveCode() {
+    try {
+      const code = encodeSavePayload(buildSavePayload());
+      if (els.syncCode) els.syncCode.value = code;
+      const copied = await copyText(code);
+      syncStatus(copied ? '已生成并复制。到另一台设备粘贴即可恢复。' : '已生成；浏览器未允许自动复制，请手动全选复制。', false);
+    } catch (err) {
+      console.warn('Save export failed:', err);
+      syncStatus('生成存档码失败，请检查浏览器存储权限。', true);
+    }
+  }
+
+  async function copyRestoreLink() {
+    try {
+      const code = encodeSavePayload(buildSavePayload());
+      if (els.syncCode) els.syncCode.value = code;
+      const url = new URL(window.location.href);
+      url.hash = 'save=' + code;
+      const copied = await copyText(url.href);
+      syncStatus(copied ? '一键恢复链接已复制，发到另一台设备打开即可。' : '链接已生成，但浏览器未允许自动复制。', false);
+    } catch (err) {
+      syncStatus('生成恢复链接失败。', true);
+    }
+  }
+
+  function clearSaveHash() {
+    try {
+      if (location.hash.startsWith('#save=')) history.replaceState(null, '', location.pathname + location.search);
+    } catch (err) { /* ignore */ }
+  }
+
+  function maybeOpenSaveLink() {
+    const hash = location.hash || '';
+    if (!hash.startsWith('#save=')) return;
+    let code = '';
+    try { code = decodeURIComponent(hash.slice(6)); } catch (err) { return; }
+    if (!code.startsWith('NJ1.')) return;
+    window.setTimeout(() => {
+      openSyncOverlay();
+      if (els.syncCode) els.syncCode.value = code;
+      syncStatus('检测到跨设备存档链接，点击「用上面的存档码恢复」覆盖本机进度。', false);
+    }, 260);
+  }
+
+  function applySavePayload(payload) {
+    if (!payload || payload.app !== 'niejuzi' || !payload.data || typeof payload.data !== 'object') {
+      throw new Error('存档内容无效');
+    }
+    const allowed = new Set(SAVE_KEYS);
+    if (!window.confirm('恢复存档会覆盖本机当前积分、服装、成就和排行榜。确定继续吗？')) return false;
+    try {
+      SAVE_KEYS.forEach((key) => {
+        try { localStorage.removeItem(key); } catch (err) { /* ignore */ }
+      });
+      Object.keys(payload.data).forEach((key) => {
+        if (!allowed.has(key)) return;
+        const value = payload.data[key];
+        if (typeof value === 'string') localStorage.setItem(key, value);
+      });
+      return true;
+    } catch (err) {
+      console.warn('Save import failed:', err);
+      throw new Error('写入本机存储失败，可能是浏览器空间不足');
+    }
+  }
+
+  function importSaveCode() {
+    try {
+      const code = els.syncCode ? els.syncCode.value : '';
+      if (!String(code).trim()) {
+        syncStatus('请先粘贴一段存档码。', true);
+        return;
+      }
+      const payload = decodeSaveCode(code);
+      if (!applySavePayload(payload)) return;
+      clearSaveHash();
+      syncStatus('存档已恢复，正在重新载入…');
+      window.setTimeout(() => window.location.reload(), 140);
+    } catch (err) {
+      syncStatus(err.message || '存档码无法识别。', true);
+      audio.error();
+    }
+  }
+
+  function importSaveFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const payload = JSON.parse(String(reader.result || ''));
+        if (!applySavePayload(payload)) return;
+        clearSaveHash();
+        syncStatus('存档文件已恢复，正在重新载入…');
+        window.setTimeout(() => window.location.reload(), 140);
+      } catch (err) {
+        syncStatus(err.message || '存档文件无法识别。', true);
+        audio.error();
+      }
+    };
+    reader.onerror = () => syncStatus('文件读取失败。', true);
+    reader.readAsText(file);
+  }
+
+  function downloadSaveFile() {
+    try {
+      const payload = buildSavePayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      anchor.href = url;
+      anchor.download = `niejuzi-save-${stamp}.json`;
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      syncStatus('JSON 存档已下载。', false);
+    } catch (err) {
+      syncStatus('下载存档失败。', true);
+    }
+  }
+
+  async function installApp() {
+    if (deferredInstallPrompt) {
+      const prompt = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        await prompt.prompt();
+        const choice = await prompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          toast('正在安装到桌面');
+        } else {
+          toast('已取消安装');
+        }
+      } catch (err) {
+        toast('安装没有完成，可从浏览器菜单手动添加');
+      }
+      return;
+    }
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      toast('已经在独立窗口运行');
+      return;
+    }
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      toast('Safari：点分享，再选「添加到主屏幕」', 5000);
+    } else {
+      toast('浏览器菜单：安装应用 / 添加到主屏幕', 5000);
+    }
+  }
+
+  function updateInstallUI() {
+    if (!els.installButton) return;
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    if (standalone) {
+      els.installButton.textContent = '已安装';
+      els.installButton.disabled = true;
+      if (els.installStatus) els.installStatus.textContent = '正在以独立 App 方式运行；屏幕模式离线可用。';
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (els.installButton) {
+      els.installButton.disabled = false;
+      els.installButton.textContent = '安装';
+    }
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if (els.installStatus) els.installStatus.textContent = '已安装到桌面；可从主屏幕离线打开。';
+    updateInstallUI();
+  });
 
   function applySettingsUI() {
     document.body.classList.toggle('reduce-motion', settings.reduceMotion);
@@ -3033,11 +3317,12 @@
     setHidden(els.overlayPause, true);
     setHidden(els.overlayConfirm, true);
     setHidden(els.overlayCamera, true);
+    setHidden(els.overlaySync, true);
     setOverlayOpenState();
   }
 
   function anyOverlayOpen() {
-    return !els.overlayPause.hidden || !els.overlayConfirm.hidden || !els.overlayCamera.hidden;
+    return !els.overlayPause.hidden || !els.overlayConfirm.hidden || !els.overlayCamera.hidden || !els.overlaySync.hidden;
   }
 
   function setOverlayOpenState() {
@@ -5025,6 +5310,19 @@
     $$('.switch[data-setting]').forEach((button) => {
       button.addEventListener('click', () => toggleSetting(button.dataset.setting));
     });
+    if (els.installButton) els.installButton.addEventListener('click', installApp);
+    if (els.syncGenerate) els.syncGenerate.addEventListener('click', generateSaveCode);
+    if (els.syncImport) els.syncImport.addEventListener('click', importSaveCode);
+    if (els.syncDownload) els.syncDownload.addEventListener('click', downloadSaveFile);
+    if (els.syncLink) els.syncLink.addEventListener('click', copyRestoreLink);
+    if (els.syncFileButton && els.syncFile) {
+      els.syncFileButton.addEventListener('click', () => els.syncFile.click());
+      els.syncFile.addEventListener('change', () => {
+        const file = els.syncFile.files && els.syncFile.files[0];
+        if (file) importSaveFile(file);
+        els.syncFile.value = '';
+      });
+    }
     els.nicknameInput.addEventListener('change', commitNickname);
     els.nicknameInput.addEventListener('blur', commitNickname);
     els.nicknameInput.addEventListener('keydown', (event) => {
@@ -5052,6 +5350,8 @@
           openCostumes();
         } else if (kind === 'achievements') {
           openAchievements();
+        } else if (kind === 'sync') {
+          openSyncOverlay();
         }
         return;
       }
@@ -5065,6 +5365,7 @@
         else if (what === 'difficulty') showScreen('home');
         else if (what === 'costumes') closeCostumes();
         else if (what === 'achievements') closeAchievements();
+        else if (what === 'sync') closeSyncOverlay();
         else if (what === 'camera') closeCameraOverlay();
         return;
       }
@@ -5076,10 +5377,11 @@
     });
 
     // Clicking the dark area around a confirm or camera panel cancels it.
-    [els.overlayConfirm, els.overlayCamera].forEach((overlay) => {
+    [els.overlayConfirm, els.overlayCamera, els.overlaySync].forEach((overlay) => {
       overlay.addEventListener('click', (event) => {
         if (event.target !== overlay) return;
         if (overlay === els.overlayConfirm) confirmNo();
+        else if (overlay === els.overlaySync) closeSyncOverlay();
         else closeCameraOverlay();
       });
     });
@@ -5124,6 +5426,7 @@
     if (key === 'Escape') {
       if (!els.overlayConfirm.hidden) { event.preventDefault(); confirmNo(); return; }
       if (!els.overlayCamera.hidden) { event.preventDefault(); closeCameraOverlay(); return; }
+      if (!els.overlaySync.hidden) { event.preventDefault(); closeSyncOverlay(); return; }
       if (!els.overlayPause.hidden) { event.preventDefault(); resumeGame(); return; }
       if (app.screen === 'leaderboard') { event.preventDefault(); audio.button(); closeLeaderboard(); return; }
       if (app.screen === 'settings') { event.preventDefault(); audio.button(); closeSettings(); return; }
@@ -5152,7 +5455,7 @@
 
 
   function trapOverlayFocus(event) {
-    const overlay = [els.overlayConfirm, els.overlayCamera, els.overlayPause].find((item) => item && !item.hidden);
+    const overlay = [els.overlayConfirm, els.overlayCamera, els.overlayPause, els.overlaySync].find((item) => item && !item.hidden);
     if (!overlay) return false;
     const focusables = Array.from(overlay.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'))
       .filter((element) => element.offsetParent !== null);

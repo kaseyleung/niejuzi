@@ -59,7 +59,7 @@
         <span class="brand-sub">NIE JUZI</span>
       </div>
       <p class="topbar-note">体感反应 · 单局 60 秒 · 16 套服装 · 本机排行榜</p>
-      <p class="topbar-edition">毕业设计试玩版 <span>V1.4.1</span></p>
+      <p class="topbar-edition">毕业设计试玩版 <span>V1.5.0</span></p>
     </header>
 
     <main class="layout">
@@ -124,7 +124,7 @@
           <div class="disco-glow" id="disco-glow" hidden aria-hidden="true"></div>
 
           <!-- 首页 -->
-          <section class="screen screen-home is-active" data-screen="home" aria-label="首页">
+          <section class="screen screen-home is-active" data-screen="home" id="screen-home" aria-label="首页">
             <div class="home-scene" aria-hidden="true">
               <span class="home-scene-rainbow"></span>
               <span class="home-scene-sun"></span>
@@ -149,12 +149,13 @@
             </div>
 
             <div class="home-title-zone">
-              <p class="home-kicker">NIE JUZI · 60 SEC</p>
-              <div class="home-title-plate">
-                <span class="home-title-en">A QUIET FRUIT ARCADE</span>
-                <h1 class="home-title" aria-label="捏橘子">捏橘子</h1>
-              </div>
-              <p class="home-tagline">抓住橘子，避开榴莲。</p>
+              <p class="home-kicker" id="home-kicker">NIE JUZI · 60 SEC</p>
+              <button class="home-title-plate home-title-button" id="btn-home-kingdom" type="button" aria-label="切换为躲榴莲主题">
+                <span class="home-title-en" id="home-title-en">A QUIET FRUIT ARCADE</span>
+                <span class="home-title" id="home-title-text" role="heading" aria-level="1">捏橘子</span>
+                <span class="home-title-swap" id="home-title-swap" aria-hidden="true">⇄</span>
+              </button>
+              <p class="home-tagline" id="home-tagline">抓住橘子，避开榴莲。</p>
             </div>
 
             <div class="home-side home-side-left" aria-label="系统入口">
@@ -188,14 +189,30 @@
               </button>
             </div>
 
-            <div class="home-hero" aria-hidden="true">
+            <button class="home-hero" id="home-hero" type="button" aria-label="戳一下橘子大王">
               <span class="home-hero-rays"></span>
               <span class="home-hero-halo"></span>
               <span class="home-hero-ring"></span>
               <span class="home-hero-shadow"></span>
-              <img class="home-hero-king" src="assets/hero/orange-king.webp" alt="">
+              <img class="home-hero-king" id="home-hero-king" src="assets/hero/orange_cape.webp" alt="">
               <span class="home-hero-spark spark-a">✦</span>
               <span class="home-hero-spark spark-b">✧</span>
+              <span class="home-hero-duang" aria-hidden="true">DUANG!</span>
+            </button>
+
+            <div class="home-outfits" id="home-outfits">
+              <div class="home-outfits-head">
+                <div class="home-outfits-label">
+                  <b id="home-outfit-count">已拥有 1 / 9 套</b>
+                  <small id="home-outfit-kingdom">橘子大王 · 点击试穿</small>
+                </div>
+                <div class="home-outfit-actions">
+                  <button class="home-outfit-arrow" id="home-outfit-prev" type="button" aria-label="查看上一套服装">‹</button>
+                  <button class="home-outfit-arrow" id="home-outfit-next" type="button" aria-label="查看下一套服装">›</button>
+                  <button class="home-outfit-apply" id="btn-home-outfit-apply" type="button" disabled>已穿上</button>
+                </div>
+              </div>
+              <div class="home-outfit-track" id="home-outfit-track" role="list" aria-label="已拥有的服装"></div>
             </div>
 
             <div class="home-controls home-controls-v2">
@@ -573,7 +590,7 @@
         </div>
 
         <div class="stage-caption">
-          <span>LOCAL PLAY · V1.4.1</span>
+          <span>LOCAL PLAY · V1.5.0</span>
           <span>声音由 Web Audio 实时生成</span>
         </div>
       </section>

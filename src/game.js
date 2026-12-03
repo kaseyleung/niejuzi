@@ -86,126 +86,162 @@
       name: '红披风', skillId: 'classic', skillName: '经典披风',
       desc: '免费初始装。没有额外技能，成绩计入经典榜。',
       short: '无技能 · 经典榜', price: 0, classic: true,
-      image: 'assets/costumes/orange_cape.webp'
+      image: 'assets/costumes/orange_cape.webp',
+
+      heroImage: 'assets/hero/orange_cape.webp',
     },
     {
       id: 'orange_01', kingdom: 'orange', kingName: '橘子大王',
       name: '果园小农夫', skillId: 'farmer', skillName: '丰收奖',
       desc: '结算得分增加 5%，四舍五入至整数。',
       short: '结算 +5%', price: 40,
-      image: 'assets/costumes/orange_01.webp'
+      image: 'assets/costumes/orange_01.webp',
+
+      heroImage: 'assets/hero/orange_01.webp',
     },
     {
       id: 'orange_02', kingdom: 'orange', kingName: '橘子大王',
       name: '海滩救生员', skillId: 'rescue', skillName: '打捞落橘',
       desc: '在橘子越过最高点、开始下落后抓住它。累计救回 4 颗额外加 1 分，每局最多加 4 分。',
       short: '下落救橘 · 每 4 颗 +1', price: 75,
-      image: 'assets/costumes/orange_02.webp'
+      image: 'assets/costumes/orange_02.webp',
+
+      heroImage: 'assets/hero/orange_02.webp',
     },
     {
       id: 'orange_03', kingdom: 'orange', kingName: '橘子大王',
       name: '王牌棒球手', skillId: 'multi', skillName: '二垒安打',
       desc: '一次握拳或点击同时抓中至少 2 颗橘子，这次抓取额外加 1 分。每局最多加 5 分。',
       short: '一次多抓 +1 · 最多 +5', price: 120,
-      image: 'assets/costumes/orange_03.webp'
+      image: 'assets/costumes/orange_03.webp',
+
+      heroImage: 'assets/hero/orange_03.webp',
     },
     {
       id: 'orange_04', kingdom: 'orange', kingName: '橘子大王',
       name: '鲜榨橘汁店长', skillId: 'juice', skillName: '满瓶出单',
       desc: '累计抓满 6 颗橘子就榨好一瓶橘汁，每瓶额外加 1 分。每局最多出 6 瓶。',
       short: '每 6 颗 +1 · 最多 6 瓶', price: 180,
-      image: 'assets/costumes/orange_04.webp'
+      image: 'assets/costumes/orange_04.webp',
+
+      heroImage: 'assets/hero/orange_04.webp',
     },
     {
       id: 'orange_05', kingdom: 'orange', kingName: '橘子大王',
       name: '皇家船长', skillId: 'captain', skillName: '领航首捞',
       desc: '热身结束后，每波第一次成功抓到橘子时额外加 1 分。每局最多加 8 分。',
       short: '每波首抓 +1 · 最多 +8', price: 260,
-      image: 'assets/costumes/orange_05.webp'
+      image: 'assets/costumes/orange_05.webp',
+
+      heroImage: 'assets/hero/orange_05.webp',
     },
     {
       id: 'orange_06', kingdom: 'orange', kingName: '橘子大王',
       name: '发条技师', skillId: 'combo', skillName: '连击上弦',
       desc: '当前难度的连击允许间隔延长 0.8 秒。同一段连击每达到 6 的倍数（6、12、18 次等）额外加 2 分，每局最多加 10 分。',
       short: '连击窗口 +0.8s · 每 6 连 +2', price: 360,
-      image: 'assets/costumes/orange_06.webp'
+      image: 'assets/costumes/orange_06.webp',
+
+      heroImage: 'assets/hero/orange_06.webp',
     },
     {
       id: 'orange_07', kingdom: 'orange', kingName: '橘子大王',
       name: '月光邮差', skillId: 'mail', skillName: '月夜派件',
       desc: '累计抓到第 8、16、24 颗橘子时，三封信分别奖励 2、3、4 分。此后每再抓满 8 颗，送达一封加急件，加 3 分。',
       short: '8/16/24 颗送信 · 之后每 8 颗 +3', price: 480,
-      image: 'assets/costumes/orange_07.webp'
+      image: 'assets/costumes/orange_07.webp',
+
+      heroImage: 'assets/hero/orange_07.webp',
     },
     {
       id: 'orange_08', kingdom: 'orange', kingName: '橘子大王',
       name: '闪耀迪斯科舞王', skillId: 'disco', skillName: '全场聚光',
       desc: '累计抓满 5 颗橘子，灯球亮起，接下来 4 颗橘子每颗得 2 分。第 4 颗抓完灯灭，重新攒 5 颗开灯。',
       short: '每 5 颗开灯 · 4 颗双倍', price: 600,
-      image: 'assets/costumes/orange_08.webp'
+      image: 'assets/costumes/orange_08.webp',
+
+      heroImage: 'assets/hero/orange_08.webp',
     },
     {
       id: 'durian_cape', kingdom: 'durian', kingName: '榴莲大王',
       name: '紫披风', skillId: 'classic', skillName: '经典披风',
       desc: '免费初始装。没有额外技能，成绩计入经典榜。',
       short: '无技能 · 经典榜', price: 0, classic: true,
-      image: 'assets/costumes/durian_cape.webp'
+      image: 'assets/costumes/durian_cape.webp',
+
+      heroImage: 'assets/hero/durian_cape.webp',
     },
     {
       id: 'durian_01', kingdom: 'durian', kingName: '榴莲大王',
       name: '港口指挥员', skillId: 'warning', skillName: '前方有刺',
       desc: '热身结束后，前 3 波含榴莲的水果出现前，指挥员提前 0.8 秒亮起警示灯。',
       short: '前 3 波榴莲预警 0.8s', price: 40,
-      image: 'assets/costumes/durian_01.webp'
+      image: 'assets/costumes/durian_01.webp',
+
+      heroImage: 'assets/hero/durian_01.webp',
     },
     {
       id: 'durian_02', kingdom: 'durian', kingName: '榴莲大王',
       name: '黄牌裁判', skillId: 'lenient', skillName: '从轻判罚',
       desc: '误抓榴莲时少扣 2 分，最低扣 0 分，本局随即结束。例如中级扣 1 分，地狱级扣 6 分。',
       short: '榴莲惩罚 -2 · 最低 0', price: 75,
-      image: 'assets/costumes/durian_02.webp'
+      image: 'assets/costumes/durian_02.webp',
+
+      heroImage: 'assets/hero/durian_02.webp',
     },
     {
       id: 'durian_03', kingdom: 'durian', kingName: '榴莲大王',
       name: '寻宝海盗', skillId: 'treasure', skillName: '险中夺宝',
       desc: '在橘子与榴莲同现的一波中，抓到至少 1 颗橘子，并让该波全部榴莲安全落下，获得 1 枚金币，加 1 分。每局最多 5 枚。',
       short: '混合波全躲榴莲 +1 · 最多 5', price: 120,
-      image: 'assets/costumes/durian_03.webp'
+      image: 'assets/costumes/durian_03.webp',
+
+      heroImage: 'assets/hero/durian_03.webp',
     },
     {
       id: 'durian_04', kingdom: 'durian', kingName: '榴莲大王',
       name: '夜巡警长', skillId: 'scan', skillName: '手电探雷',
       desc: '手掌或光标的抓取范围内出现榴莲时，抓取圈立即显示黄黑警戒纹。移开后恢复，全局生效。',
       short: '抓取圈内榴莲警戒', price: 180,
-      image: 'assets/costumes/durian_04.webp'
+      image: 'assets/costumes/durian_04.webp',
+
+      heroImage: 'assets/hero/durian_04.webp',
     },
     {
       id: 'durian_05', kingdom: 'durian', kingName: '榴莲大王',
       name: '爆米花摊主', skillId: 'popcorn', skillName: '嘭！变爆米花',
       desc: '每累计抓满 8 颗橘子，下一波含榴莲的水果中就有 1 颗榴莲变为爆米花桶。抓到一桶得 3 分，每局最多变 3 桶。',
       short: '每 8 颗预备爆米花 · 抓桶 +3', price: 260,
-      image: 'assets/costumes/durian_05.webp'
+      image: 'assets/costumes/durian_05.webp',
+
+      heroImage: 'assets/hero/durian_05.webp',
     },
     {
       id: 'durian_06', kingdom: 'durian', kingName: '榴莲大王',
       name: '铁壁守门员', skillId: 'save', skillName: '关键扑救',
       desc: '抓满 10 颗橘子后获得一次扑救。下一次误抓榴莲时按难度扣分，玩家可以继续游戏。每局限 1 次。',
       short: '10 颗后扑救 1 次', price: 360,
-      image: 'assets/costumes/durian_06.webp'
+      image: 'assets/costumes/durian_06.webp',
+
+      heroImage: 'assets/hero/durian_06.webp',
     },
     {
       id: 'durian_07', kingdom: 'durian', kingName: '榴莲大王',
       name: '闪电法师', skillId: 'lightning', skillName: '点刺成橘',
       desc: '开局自带一道闪电。首次误抓榴莲时，该次抓中的所有榴莲变为橘子，每颗得 1 分，玩家继续游戏。每局限 1 次。',
       short: '首次榴莲变橘 · 1 次', price: 480,
-      image: 'assets/costumes/durian_07.webp'
+      image: 'assets/costumes/durian_07.webp',
+
+      heroImage: 'assets/hero/durian_07.webp',
     },
     {
       id: 'durian_08', kingdom: 'durian', kingName: '榴莲大王',
       name: '摇滚鼓王', skillId: 'shield', skillName: '重鼓护场',
       desc: '开局自带 1 面鼓盾，累计抓满 20 颗橘子再得 1 面。每面抵消一次误抓，免扣分、免出局。两面可同时保留，每局最多救场 2 次。',
       short: '2 面鼓盾免罚 · 每局最多 2 次', price: 600,
-      image: 'assets/costumes/durian_08.webp'
+      image: 'assets/costumes/durian_08.webp',
+
+      heroImage: 'assets/hero/durian_08.webp',
     }
   ];
   const COSTUMES = Object.fromEntries(COSTUME_LIST.map((costume) => [costume.id, costume]));
@@ -214,6 +250,7 @@
     durian: { name: '榴莲大王', en: 'DURIAN KING', accent: '#7c895d', soft: '#e8eddf' }
   };
   const DEFAULT_COSTUME = 'orange_cape';
+  const BASE_COSTUME_BY_KINGDOM = { orange: 'orange_cape', durian: 'durian_cape' };
 
 
   // ---------------------------------------------------------------------------
@@ -455,10 +492,23 @@
     const candidate = input && COSTUMES[input.selected] && owned.has(input.selected)
       ? input.selected
       : DEFAULT_COSTUME;
+    const storedByKingdom = input && input.selectedByKingdom && typeof input.selectedByKingdom === 'object'
+      ? input.selectedByKingdom
+      : {};
+    const selectedByKingdom = {};
+    Object.entries(BASE_COSTUME_BY_KINGDOM).forEach(([kingdom, baseId]) => {
+      const stored = storedByKingdom[kingdom];
+      selectedByKingdom[kingdom] = COSTUMES[stored] && COSTUMES[stored].kingdom === kingdom && owned.has(stored)
+        ? stored
+        : baseId;
+    });
+    // The current outfit is always the source of truth for its kingdom.
+    selectedByKingdom[COSTUMES[candidate].kingdom] = candidate;
     return {
       points: Math.max(0, Math.min(999999999, Math.floor(safeNumber(input && input.points, 0)))),
       owned: Array.from(owned),
       selected: candidate,
+      selectedByKingdom,
       lastRunId: input && typeof input.lastRunId === 'string' ? input.lastRunId : null,
       stats: normalizeAchievementStats(input && input.stats),
       achievements: normalizeAchievementState(input && input.achievements)
@@ -476,6 +526,15 @@
   }
   function isCostumeOwned(id) {
     return mascots.owned.includes(id);
+  }
+  function lastCostumeForKingdom(kingdom) {
+    const stored = mascots.selectedByKingdom && mascots.selectedByKingdom[kingdom];
+    if (COSTUMES[stored] && COSTUMES[stored].kingdom === kingdom && isCostumeOwned(stored)) return stored;
+    const base = BASE_COSTUME_BY_KINGDOM[kingdom];
+    return isCostumeOwned(base) ? base : DEFAULT_COSTUME;
+  }
+  function costumeHeroImage(costume) {
+    return (costume && costume.heroImage) || 'assets/hero/orange_cape.webp';
   }
 
 
@@ -1346,11 +1405,25 @@
     discoGlow: $('#disco-glow'),
     modeLabel: $('#mode-label'),
     inputState: $('#input-state'),
+    homeScreen: $('#screen-home'),
+    homeKicker: $('#home-kicker'),
+    homeTitleButton: $('#btn-home-kingdom'),
+    homeTitleText: $('#home-title-text'),
+    homeTitleEn: $('#home-title-en'),
+    homeTagline: $('#home-tagline'),
+    homeHero: $('#home-hero'),
+    homeHeroKing: $('#home-hero-king'),
     homeNickname: $('#home-nickname'),
     homeDifficulty: $('#home-difficulty'),
     homeRules: $('#home-rules'),
     homePoints: $('#home-points'),
     homeCostumeThumb: $('#home-costume-thumb'),
+    homeOutfitCount: $('#home-outfit-count'),
+    homeOutfitKingdom: $('#home-outfit-kingdom'),
+    homeOutfitTrack: $('#home-outfit-track'),
+    homeOutfitApply: $('#btn-home-outfit-apply'),
+    homeOutfitPrev: $('#home-outfit-prev'),
+    homeOutfitNext: $('#home-outfit-next'),
     difficultyList: $('#difficulty-list'),
     comboBadge: $('#combo-badge'),
     comboCount: $('#combo-count'),
@@ -1461,6 +1534,8 @@
     boardTab: 'classic',
     costumeTab: 'orange',
     costumeSelected: null,
+    homePreviewCostume: null,
+    duangTimer: 0,
     achievementTab: 'all',
     e5ClickAt: 0,
     e5ClickCount: 0
@@ -1650,28 +1725,149 @@
     updateBrowserTitle('捏橘子 · NIE JUZI');
   }
 
+  function homeDisplayCostume() {
+    const selected = currentCostume();
+    const preview = app.homePreviewCostume ? COSTUMES[app.homePreviewCostume] : null;
+    if (preview && isCostumeOwned(preview.id) && preview.kingdom === selected.kingdom) return preview;
+    return selected;
+  }
+
+  function previewHomeCostume(id) {
+    const costume = COSTUMES[id];
+    if (!costume || !isCostumeOwned(id) || costume.kingdom !== currentCostume().kingdom) return;
+    app.homePreviewCostume = id;
+    audio.button();
+    updateHomeUI();
+  }
+
+  function applyHomePreview() {
+    const display = homeDisplayCostume();
+    if (display.id === mascots.selected) return false;
+    app.homePreviewCostume = null;
+    equipCostume(display.id);
+    return true;
+  }
+
+  function toggleHomeKingdom() {
+    const current = currentCostume();
+    const target = current.kingdom === 'orange' ? 'durian' : 'orange';
+    const targetId = lastCostumeForKingdom(target);
+    app.homePreviewCostume = null;
+    equipCostume(targetId, { countChange: false, quiet: true });
+    toast(target === 'durian' ? '已切换到榴莲大王主题' : '已切换到橘子大王主题');
+    audio.button();
+  }
+
+  function renderHomeOutfits() {
+    if (!els.homeOutfitTrack) return;
+    const selected = currentCostume();
+    const display = homeDisplayCostume();
+    const kingdom = selected.kingdom;
+    const owned = COSTUME_LIST.filter((costume) => costume.kingdom === kingdom && isCostumeOwned(costume.id));
+    if (els.homeOutfitCount) els.homeOutfitCount.textContent = `已拥有 ${owned.length} / 9 套`;
+    if (els.homeOutfitKingdom) {
+      els.homeOutfitKingdom.textContent = `${kingdom === 'orange' ? '橘子大王' : '榴莲大王'} · 点击试穿${owned.length > 4 ? ' · 左右滑动' : ''}`;
+    }
+    els.homeOutfitTrack.replaceChildren();
+    owned.forEach((costume) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'home-outfit-item';
+      item.dataset.costumeId = costume.id;
+      item.setAttribute('role', 'listitem');
+      item.setAttribute('aria-label', `试穿${costume.name}${costume.price ? `，${costume.price}积分` : '，初始服装'}`);
+      item.title = `${costume.name} · ${costume.skillName}`;
+      if (costume.id === selected.id) item.classList.add('is-worn');
+      if (costume.id === display.id && costume.id !== selected.id) item.classList.add('is-preview');
+      const img = document.createElement('img');
+      img.src = costume.image;
+      img.alt = '';
+      img.loading = 'lazy';
+      const name = document.createElement('span');
+      name.className = 'home-outfit-name';
+      name.textContent = costume.name;
+      item.append(img, name);
+      if (costume.id === display.id) {
+        const check = document.createElement('span');
+        check.className = 'home-outfit-check';
+        check.setAttribute('aria-hidden', 'true');
+        check.textContent = '✓';
+        item.append(check);
+      }
+      item.addEventListener('click', () => previewHomeCostume(costume.id));
+      els.homeOutfitTrack.append(item);
+    });
+    if (els.homeOutfitApply) {
+      const pending = display.id !== selected.id;
+      els.homeOutfitApply.disabled = !pending;
+      els.homeOutfitApply.textContent = pending ? '穿上这套' : '已穿上';
+      els.homeOutfitApply.setAttribute('aria-label', pending ? `穿上${display.name}` : `当前穿着${display.name}`);
+    }
+  }
+
+  function triggerHeroDuang() {
+    if (!els.homeHero) return;
+    window.clearTimeout(app.duangTimer);
+    els.homeHero.classList.remove('is-duang');
+    // Force reflow so repeated taps replay the squash-and-stretch.
+    void els.homeHero.offsetWidth;
+    els.homeHero.classList.add('is-duang');
+    audio.button();
+    app.duangTimer = window.setTimeout(() => {
+      if (els.homeHero) els.homeHero.classList.remove('is-duang');
+    }, 760);
+  }
+
+  function scrollHomeOutfits(direction) {
+    if (!els.homeOutfitTrack) return;
+    const first = els.homeOutfitTrack.querySelector('.home-outfit-item');
+    const step = first ? first.getBoundingClientRect().width + 8 : els.homeOutfitTrack.clientWidth * .45;
+    els.homeOutfitTrack.scrollBy({ left: direction * step * 2, behavior: 'smooth' });
+    audio.button();
+  }
+
   function updateHomeUI() {
     els.homeNickname.textContent = player.nickname;
     const chip = els.homeNickname.closest('.player-chip');
     if (chip) chip.setAttribute('aria-label', `修改玩家昵称，当前是 ${player.nickname}`);
     const cfg = difficultyConfig(app.difficulty);
     if (els.homeDifficulty) els.homeDifficulty.textContent = cfg.name;
+    const display = homeDisplayCostume();
+    const kingdom = display.kingdom;
+    const durian = kingdom === 'durian';
+    if (els.homeScreen) els.homeScreen.classList.toggle('is-durian-theme', durian);
+    document.body.classList.toggle('is-durian-home', durian && (app.screen === 'home' || app.screen === null));
+    if (els.homeKicker) els.homeKicker.textContent = durian ? 'DODGE DURIAN · 60 SEC' : 'NIE JUZI · 60 SEC';
+    if (els.homeTitleText) els.homeTitleText.textContent = durian ? '躲榴莲' : '捏橘子';
+    if (els.homeTitleEn) els.homeTitleEn.textContent = durian ? 'DURIAN KING · DODGE CLUB' : 'ORANGE KING · SWEET ARCADE';
+    if (els.homeTagline) els.homeTagline.textContent = durian ? '榴莲大王主题 · 接住橘子，躲开刺球。' : '抓住橘子，避开榴莲。';
+    if (els.homeTitleButton) {
+      els.homeTitleButton.setAttribute('aria-label', durian ? '当前躲榴莲主题，点击切回捏橘子' : '当前捏橘子主题，点击切换躲榴莲');
+      els.homeTitleButton.setAttribute('aria-pressed', durian ? 'true' : 'false');
+    }
+    if (app.screen === 'home') updateBrowserTitle(durian ? '躲榴莲 · NIE JUZI' : '捏橘子 · NIE JUZI');
+    if (els.homeHeroKing) {
+      const hero = costumeHeroImage(display);
+      if (els.homeHeroKing.getAttribute('src') !== hero) els.homeHeroKing.setAttribute('src', hero);
+      els.homeHeroKing.alt = `${display.kingName} ${display.name}`;
+    }
+    if (els.homeHero) els.homeHero.setAttribute('aria-label', `戳一下${display.kingName}，当前穿着${display.name}`);
     if (els.homeRules) {
-      const costume = currentCostume();
-      els.homeRules.textContent = `${costume.name} · ${costume.skillName} · ${cfg.name} · 榴莲 -${cfg.penalty} 分`;
+      els.homeRules.textContent = `${display.name} · ${display.skillName} · ${cfg.name} · 榴莲 -${cfg.penalty} 分`;
     }
     $$('.mode-card').forEach((card) => {
       const active = card.dataset.mode === app.mode;
       card.classList.toggle('is-selected', active);
       card.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    renderHomeOutfits();
     updateWalletUI();
     updateAchievementBadges();
     renderAllBoards();
   }
 
   function updateWalletUI() {
-    const costume = currentCostume();
+    const costume = app.screen === 'home' ? homeDisplayCostume() : currentCostume();
     if (els.homePoints) els.homePoints.textContent = String(mascots.points);
     if (els.costumePoints) els.costumePoints.textContent = String(mascots.points);
     if (els.homeCostumeThumb) {
@@ -2095,7 +2291,7 @@
     updateSkillChip();
   }
 
-  function equipCostume(id) {
+  function equipCostume(id, options = {}) {
     const costume = COSTUMES[id];
     if (!costume) return;
     if (!isCostumeOwned(id)) {
@@ -2104,10 +2300,11 @@
       return;
     }
     const changed = mascots.selected !== id;
+    const countChange = options.countChange !== false;
     const next = {
       ...mascots,
       selected: id,
-      stats: changed
+      stats: changed && countChange
         ? { ...mascots.stats, dressChangeCount: mascots.stats.dressChangeCount + 1 }
         : mascots.stats
     };
@@ -2118,8 +2315,8 @@
     }
     app.costumeSelected = id;
     app.costumeTab = costume.kingdom;
-    if (changed) refreshProfileAchievements({ announce: true });
-    toast(changed ? `已穿上「${costume.name}」` : `当前已穿「${costume.name}」`);
+    if (changed && countChange && !options.quiet) refreshProfileAchievements({ announce: true });
+    if (!options.quiet) toast(changed ? `已穿上「${costume.name}」` : `当前已穿「${costume.name}」`);
     audio.button();
     renderCostumeScreen();
     updateHomeUI();
@@ -2574,7 +2771,7 @@
     return {
       app: 'niejuzi',
       saveVersion: 1,
-      gameVersion: '1.4.1',
+      gameVersion: '1.5.0',
       exportedAt: new Date().toISOString(),
       data
     };
@@ -3040,6 +3237,13 @@
   function startRequested() {
     audio.ensure();
     audio.button();
+    // A try-on must become the real outfit before a run starts, so the hero,
+    // the skill and the saved profile can never disagree.
+    if (app.screen === 'home' && app.homePreviewCostume && app.homePreviewCostume !== mascots.selected) {
+      const pendingCostume = app.homePreviewCostume;
+      app.homePreviewCostume = null;
+      equipCostume(pendingCostume);
+    }
     if (!store.tutorialSeen && app.screen === 'home') {
       showScreen('tutorial', { pendingStart: true });
       return;
@@ -5226,6 +5430,15 @@
     $$('.mode-card').forEach((card) => {
       card.addEventListener('click', () => selectMode(card.dataset.mode));
     });
+    if (els.homeTitleButton) els.homeTitleButton.addEventListener('click', toggleHomeKingdom);
+    if (els.homeHero) els.homeHero.addEventListener('click', triggerHeroDuang);
+    if (els.homeOutfitApply) {
+      els.homeOutfitApply.addEventListener('click', () => {
+        if (!els.homeOutfitApply.disabled) applyHomePreview();
+      });
+    }
+    if (els.homeOutfitPrev) els.homeOutfitPrev.addEventListener('click', () => scrollHomeOutfits(-1));
+    if (els.homeOutfitNext) els.homeOutfitNext.addEventListener('click', () => scrollHomeOutfits(1));
     $('#btn-start').addEventListener('click', startRequested);
     $('#btn-tutorial-start').addEventListener('click', tutorialPrimary);
     $('#btn-tutorial-skip').addEventListener('click', tutorialSkip);

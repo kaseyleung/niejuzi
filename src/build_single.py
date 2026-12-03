@@ -29,7 +29,7 @@ js = (ROOT / 'game.js').read_text(encoding='utf-8')
 
 asset_files = [
     'orange.png', 'durian.png', 'orange-burst.png', 'orange-burst-vivid.png', 'splat-orange.png', 'durian-darts.png', 'splat-red.png',
-    'audio/bgm.mp3', 'audio/failure.mp3', 'audio/victory-cheer.mp3',
+    'audio/bgm.mp3', 'audio/failure.mp3', 'audio/victory-cheer.mp3', 'audio/orange-burst.mp3',
     'fonts/fusion-pixel-12px-proportional-zh_hans.woff2'
 ]
 for rel in asset_files:

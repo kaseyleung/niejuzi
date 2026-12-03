@@ -55,6 +55,7 @@ src/
     audio/
       bgm.mp3                 项目提供的游戏背景乐（裁到 60 秒，160kbps）
       failure.mp3             项目提供的榴莲失败音效（160kbps）
+      orange-burst.mp3        项目提供的橘子爆汁采样（裁剪至约 0.8s，128kbps）
       victory-cheer.mp3       胜利欢呼采样（Mixkit，128kbps）
     fonts/            Fusion Pixel 12px 像素字体与 OFL 授权
 ```
@@ -89,13 +90,13 @@ python3 src/build_single.py
 - **背景乐**：项目提供的背景乐（已转为 `bgm.mp3`），裁到 60 秒并转成 160kbps MP3。游戏开始时从头播放，暂停时暂停，胜利/失败时淡出。
 - **失败音效**：项目提供的失败音效（已转为 `failure.mp3`），裁到约 3.4 秒并转成 160kbps MP3。抓到榴莲时触发，声音会延续到结算画面。
 - **按压/揉捏**：Web Audio 实时合成，短促的弹性上滑音 + 空气挤压声，鼠标、触控和握拳都会触发。
-- **爆汁**：Web Audio 实时合成，湿爆音 + 高频汁水飞溅 + 小水滴 + 柑橘音阶，连击多个橘子时会叠加水滴与更高音。
+- **爆汁**：使用项目提供的爆汁采样，裁剪到约 0.8 秒。每次成功抓取只播放 1 次主采样（同时捏爆多颗橘子时按数量微调音量，不叠放多份采样），在视觉飞溅后约 12ms 触发；多颗橘子仍叠加合成的柑橘音阶作为奖励反馈。若采样加载失败，回退到原来的合成湿爆音；进入结算或重开本局时会停止余音，避免与失败/欢呼音效叠加。
 - **胜利结算**：真实欢呼采样 + 实时合成的马林巴/卡林巴号角与铃声；欢呼采样来自 Mixkit 的 “Male crowd cheering short”，按 Mixkit License 用于本项目。
-- 背景乐与失败音效只使用项目提供文件，未上传到第三方服务；单文件构建会把音频内嵌进 HTML。
+- 背景乐、失败音效和爆汁采样只使用项目提供文件，未上传到第三方服务；单文件构建会把音频内嵌进 HTML。
 
 ### 音频版权与来源
 
-- 背景乐、失败音效：项目方提供。
+- 背景乐、失败音效、爆汁采样：项目方提供。
 - 胜利欢呼采样：[Mixkit — Male crowd cheering short](https://mixkit.co/free-sound-effects/cheering/)（Mixkit License；允许在商业/非商业项目中使用，不转售/再授权原素材）。
 - 其余音效：用 Web Audio API 实时合成。
 - 手部识别按需从 CDN 加载 [MediaPipe Tasks Vision](https://developers.google.com/mediapipe) 的 Hand Landmarker 模型；断网时会退回屏幕模式。

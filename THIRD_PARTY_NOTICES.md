@@ -24,14 +24,15 @@
 - 许可：Apache License 2.0
 - 运行时按需从 `cdn.jsdelivr.net` 与 `storage.googleapis.com` 加载，不随本仓库分发。
 
-## 背景乐与失败音效
+## 背景乐、失败音效与爆汁采样
 
-- 来源：项目方提供的 `背景.m4a`、`失败.m4a`；
+- 来源：项目方提供的 `背景.m4a`、`失败.m4a`、`IMG_4292(1).mp3`；
 - 已转码为：
   - `src/assets/audio/bgm.mp3`
   - `src/assets/audio/failure.mp3`
-- 使用方式：游戏内背景乐 / 抓到榴莲的失败反馈。
-- 原始 `.m4a` 文件未提交到仓库。
+  - `src/assets/audio/orange-burst.mp3`（爆汁采样，裁剪并淡出）
+- 使用方式：游戏内背景乐 / 抓到榴莲的失败反馈 / 抓住橘子时的汁水爆开反馈。
+- 原始音频文件未提交到仓库。
 
 ## 图片与字体素材
 

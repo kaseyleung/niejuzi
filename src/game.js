@@ -77,7 +77,8 @@
   const AUDIO_URLS = {
     bgm: 'assets/audio/bgm.mp3',
     failure: 'assets/audio/failure.mp3',
-    cheer: 'assets/audio/victory-cheer.mp3'
+    cheer: 'assets/audio/victory-cheer.mp3',
+    orangeBurst: 'assets/audio/orange-burst.mp3'
   };
 
   const FONT = '"Fusion Pixel", "PingFang SC", monospace';
@@ -222,7 +223,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Sound: small, warm, synthesized. No network or audio files required.
+  // Sound: embedded background/failure/cheer/burst samples plus synthesized feedback.
   // ---------------------------------------------------------------------------
   class SoundEngine {
     constructor() {
@@ -239,10 +240,14 @@
       this.nextNoteTime = 0;
       this.noiseBuffer = null;
       this.musicLevel = 0.48;
-      this.buffers = { bgm: null, failure: null, cheer: null };
+      this.buffers = { bgm: null, failure: null, cheer: null, orangeBurst: null };
       this.bgmBuffer = null;
       this.failureBuffer = null;
       this.cheerBuffer = null;
+      this.orangeBurstBuffer = null;
+      this.orangeBurstSource = null;
+      this.lastOrangeBurstAt = -1;
+      this.orangeBurstPlays = 0;
       this.assetPromise = null;
       this.assetsFailed = false;
       this.musicWanted = false;
@@ -317,12 +322,14 @@
       this.assetPromise = Promise.all([
         load(AUDIO_URLS.bgm, 'background'),
         load(AUDIO_URLS.failure, 'failure'),
-        load(AUDIO_URLS.cheer, 'cheer')
-      ]).then(([bgm, failure, cheer]) => {
-        this.buffers = { bgm, failure, cheer };
+        load(AUDIO_URLS.cheer, 'cheer'),
+        load(AUDIO_URLS.orangeBurst, 'orange burst')
+      ]).then(([bgm, failure, cheer, orangeBurst]) => {
+        this.buffers = { bgm, failure, cheer, orangeBurst };
         this.bgmBuffer = bgm;
         this.failureBuffer = failure;
         this.cheerBuffer = cheer;
+        this.orangeBurstBuffer = orangeBurst;
         this.assetsFailed = !bgm;
         if (this.musicWanted && this.musicEnabled) this.startMusic();
       });
@@ -450,22 +457,49 @@
 
     hit(count = 1) {
       if (!this._sfxGuard()) return;
-      // Leave the press sound a tiny head start, then let the orange pop.
-      const t = this.ctx.currentTime + 0.034;
+      // 12ms after the squeeze: close enough to feel simultaneous with the
+      // particles, while still leaving the press sound a tiny head start.
+      const t = this.ctx.currentTime + 0.012;
       const amount = clamp(count, 1, 4);
       const notes = [523.25, 659.25, 783.99, 1046.5];
-      // Burst: wet low pop, airy spray, then juice droplets.
-      this._noiseSweep(t, 0.16, 0.095, 3800, 360, 0.8);
-      this._noiseSweep(t + 0.006, 0.095, 0.045, 1500, 520, 1.1);
-      this._tone(172, t, 0.16, 0.056, 'sine', this.sfxGain, 54);
-      this._noise(t + 0.012, 0.05, 0.028, 2500, 1.2);
-      const drops = [740, 988, 1244, 1568, 1976];
-      for (let i = 0; i < 4 + amount; i += 1) {
-        const when = t + 0.042 + i * 0.018;
-        const freq = drops[(i + amount) % drops.length];
-        this._tone(freq, when, 0.045, 0.009, 'triangle', this.sfxGain, freq * 0.72);
-        if (i % 2 === 0) this._noise(when, 0.018, 0.005, 3200, 1.8);
+      // One provided juice sample per successful grab, even when several
+      // oranges pop together. Stacking many copies would phase and clip.
+      const canPlaySample = this.orangeBurstBuffer && t - this.lastOrangeBurstAt >= 0.06;
+      if (canPlaySample) {
+        this.stopOrangeBurst();
+        const source = this.ctx.createBufferSource();
+        const gain = this.ctx.createGain();
+        const buffer = this.orangeBurstBuffer;
+        const volume = 0.56 + Math.min(amount - 1, 3) * 0.025;
+        source.buffer = buffer;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(volume, t + 0.006);
+        gain.gain.setValueAtTime(volume, t + Math.max(0.18, buffer.duration - 0.18));
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + buffer.duration);
+        source.connect(gain);
+        gain.connect(this.sfxGain);
+        source.start(t);
+        this.orangeBurstSource = source;
+        this.lastOrangeBurstAt = t;
+        this.orangeBurstPlays += 1;
+        source.onended = () => {
+          if (this.orangeBurstSource === source) this.orangeBurstSource = null;
+        };
+      } else if (!this.orangeBurstBuffer) {
+        // Fallback if the provided sample cannot be loaded.
+        this._noiseSweep(t, 0.16, 0.095, 3800, 360, 0.8);
+        this._noiseSweep(t + 0.006, 0.095, 0.045, 1500, 520, 1.1);
+        this._tone(172, t, 0.16, 0.056, 'sine', this.sfxGain, 54);
+        this._noise(t + 0.012, 0.05, 0.028, 2500, 1.2);
+        const drops = [740, 988, 1244, 1568, 1976];
+        for (let i = 0; i < 4 + amount; i += 1) {
+          const when = t + 0.042 + i * 0.018;
+          const freq = drops[(i + amount) % drops.length];
+          this._tone(freq, when, 0.045, 0.009, 'triangle', this.sfxGain, freq * 0.72);
+          if (i % 2 === 0) this._noise(when, 0.018, 0.005, 3200, 1.8);
+        }
       }
+      // Musical score feedback is intentionally separate from the wet burst.
       for (let i = 0; i < amount; i += 1) {
         this._pluck(notes[Math.min(i, notes.length - 1)], t + 0.022 + i * 0.04, 0.42, 0.064 - i * 0.006);
       }
@@ -473,6 +507,14 @@
         this._pluck(1046.5, t + 0.16, 0.32, 0.03);
         this._pluck(1318.5, t + 0.22, 0.35, 0.024);
       }
+    }
+
+    stopOrangeBurst(resetGate = false) {
+      if (this.orangeBurstSource) {
+        try { this.orangeBurstSource.stop(); } catch (err) { /* already stopped */ }
+        this.orangeBurstSource = null;
+      }
+      if (resetGate) this.lastOrangeBurstAt = -1;
     }
 
     failure() {
@@ -748,6 +790,7 @@
     prepareRound() {
       this.stopFailure();
       this.stopCelebration();
+      this.stopOrangeBurst(true);
       this.stopMusic();
     }
 
@@ -996,6 +1039,7 @@
     hideAllOverlays();
     audio.stopFailure();
     audio.stopCelebration();
+    audio.stopOrangeBurst(true);
     audio.stopMusic();
     clearArena();
     run.phase = 'idle';
@@ -1323,9 +1367,16 @@
           bgmPlaying: Boolean(audio.bgmSource),
           bgmOffset: Math.round(audio.bgmOffset * 1000) / 1000,
           musicGain: audio.musicGain ? Math.round(audio.musicGain.gain.value * 1000) / 1000 : null,
-          buffers: { bgm: bufferInfo(audio.bgmBuffer), failure: bufferInfo(audio.failureBuffer), cheer: bufferInfo(audio.cheerBuffer) },
+          buffers: {
+            bgm: bufferInfo(audio.bgmBuffer),
+            failure: bufferInfo(audio.failureBuffer),
+            cheer: bufferInfo(audio.cheerBuffer),
+            orangeBurst: bufferInfo(audio.orangeBurstBuffer)
+          },
           failurePlaying: Boolean(audio.failSource),
           cheerPlaying: Boolean(audio.cheerSource),
+          orangeBurstPlaying: Boolean(audio.orangeBurstSource),
+          orangeBurstPlays: audio.orangeBurstPlays,
           muted: audio.muted
         };
       }
@@ -2491,7 +2542,7 @@
       updateComboUi(true);
       bumpScoreHud();
       addFloater(x, y - 38, `+${gained}`, gained > 1 ? 132 : 104);
-      audio.hit(gained);
+      if (!failure) audio.hit(gained);
     }
     if (scored.length) {
       const ids = new Set(scored.map((fruit) => fruit.id));
@@ -2724,6 +2775,7 @@
     setHidden(els.playStatus, true);
     updateHud(true);
     audio.stopMusic();
+    audio.stopOrangeBurst();
     if (reason === 'durian') {
       audio.failure();
       if (!settings.reduceMotion) stage.classList.add('is-shaking');

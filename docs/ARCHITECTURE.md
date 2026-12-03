@@ -88,9 +88,9 @@ WAVE_COUNT_MIN/MAX = 3/5;
 ## 音频
 
 - `SoundEngine` 是原生 Web Audio 实现。
-- 背景乐、失败音效、胜利欢呼来自 `src/assets/audio/*.mp3`，构建后以 data URI 内嵌。
+- 背景乐、失败音效、胜利欢呼、爆汁主采样来自 `src/assets/audio/*.mp3`，构建后以 data URI 内嵌。
 - `decodeAudioData` 解码到 `AudioBuffer`，背景乐有暂停/继续/淡出/重播复位；失败和欢呼采样是 one-shot。
-- 按压、爆汁、号角等是实时合成。
+- 按压、号角等是实时合成；橘子爆汁主采样是项目提供，每次成功抓取播放一次。
 - 三个开关：全局静音、音乐、音效。
 
 ## 排行榜与本地数据

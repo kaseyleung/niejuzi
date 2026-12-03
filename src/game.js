@@ -71,8 +71,298 @@
     best: 'niejuzi.best.v1',
     settings: 'niejuzi.settings.v1',
     player: 'niejuzi.player.v1',
-    tutorial: 'niejuzi.tutorial.v1'
+    tutorial: 'niejuzi.tutorial.v1',
+    mascots: 'niejuzi.mascots.v1'
   };
+
+  // ---------------------------------------------------------------------------
+  // Mascot costumes and their in-round skills
+  // ---------------------------------------------------------------------------
+  // Prices and skills follow the client's mascot costume/scoring document.
+  // The two capes are free and count toward the classic leaderboard.
+  const COSTUME_LIST = [
+    {
+      id: 'orange_cape', kingdom: 'orange', kingName: '橘子大王',
+      name: '红披风', skillId: 'classic', skillName: '经典披风',
+      desc: '免费初始装。没有额外技能，成绩计入经典榜。',
+      short: '无技能 · 经典榜', price: 0, classic: true,
+      image: 'assets/costumes/orange_cape.webp'
+    },
+    {
+      id: 'orange_01', kingdom: 'orange', kingName: '橘子大王',
+      name: '果园小农夫', skillId: 'farmer', skillName: '丰收奖',
+      desc: '结算得分增加 5%，四舍五入至整数。',
+      short: '结算 +5%', price: 40,
+      image: 'assets/costumes/orange_01.webp'
+    },
+    {
+      id: 'orange_02', kingdom: 'orange', kingName: '橘子大王',
+      name: '海滩救生员', skillId: 'rescue', skillName: '打捞落橘',
+      desc: '在橘子越过最高点、开始下落后抓住它。累计救回 4 颗额外加 1 分，每局最多加 4 分。',
+      short: '下落救橘 · 每 4 颗 +1', price: 75,
+      image: 'assets/costumes/orange_02.webp'
+    },
+    {
+      id: 'orange_03', kingdom: 'orange', kingName: '橘子大王',
+      name: '王牌棒球手', skillId: 'multi', skillName: '二垒安打',
+      desc: '一次握拳或点击同时抓中至少 2 颗橘子，这次抓取额外加 1 分。每局最多加 5 分。',
+      short: '一次多抓 +1 · 最多 +5', price: 120,
+      image: 'assets/costumes/orange_03.webp'
+    },
+    {
+      id: 'orange_04', kingdom: 'orange', kingName: '橘子大王',
+      name: '鲜榨橘汁店长', skillId: 'juice', skillName: '满瓶出单',
+      desc: '累计抓满 6 颗橘子就榨好一瓶橘汁，每瓶额外加 1 分。每局最多出 6 瓶。',
+      short: '每 6 颗 +1 · 最多 6 瓶', price: 180,
+      image: 'assets/costumes/orange_04.webp'
+    },
+    {
+      id: 'orange_05', kingdom: 'orange', kingName: '橘子大王',
+      name: '皇家船长', skillId: 'captain', skillName: '领航首捞',
+      desc: '热身结束后，每波第一次成功抓到橘子时额外加 1 分。每局最多加 8 分。',
+      short: '每波首抓 +1 · 最多 +8', price: 260,
+      image: 'assets/costumes/orange_05.webp'
+    },
+    {
+      id: 'orange_06', kingdom: 'orange', kingName: '橘子大王',
+      name: '发条技师', skillId: 'combo', skillName: '连击上弦',
+      desc: '当前难度的连击允许间隔延长 0.8 秒。同一段连击每达到 6 的倍数（6、12、18 次等）额外加 2 分，每局最多加 10 分。',
+      short: '连击窗口 +0.8s · 每 6 连 +2', price: 360,
+      image: 'assets/costumes/orange_06.webp'
+    },
+    {
+      id: 'orange_07', kingdom: 'orange', kingName: '橘子大王',
+      name: '月光邮差', skillId: 'mail', skillName: '月夜派件',
+      desc: '累计抓到第 8、16、24 颗橘子时，三封信分别奖励 2、3、4 分。此后每再抓满 8 颗，送达一封加急件，加 3 分。',
+      short: '8/16/24 颗送信 · 之后每 8 颗 +3', price: 480,
+      image: 'assets/costumes/orange_07.webp'
+    },
+    {
+      id: 'orange_08', kingdom: 'orange', kingName: '橘子大王',
+      name: '闪耀迪斯科舞王', skillId: 'disco', skillName: '全场聚光',
+      desc: '累计抓满 5 颗橘子，灯球亮起，接下来 4 颗橘子每颗得 2 分。第 4 颗抓完灯灭，重新攒 5 颗开灯。',
+      short: '每 5 颗开灯 · 4 颗双倍', price: 600,
+      image: 'assets/costumes/orange_08.webp'
+    },
+    {
+      id: 'durian_cape', kingdom: 'durian', kingName: '榴莲大王',
+      name: '紫披风', skillId: 'classic', skillName: '经典披风',
+      desc: '免费初始装。没有额外技能，成绩计入经典榜。',
+      short: '无技能 · 经典榜', price: 0, classic: true,
+      image: 'assets/costumes/durian_cape.webp'
+    },
+    {
+      id: 'durian_01', kingdom: 'durian', kingName: '榴莲大王',
+      name: '港口指挥员', skillId: 'warning', skillName: '前方有刺',
+      desc: '热身结束后，前 3 波含榴莲的水果出现前，指挥员提前 0.8 秒亮起警示灯。',
+      short: '前 3 波榴莲预警 0.8s', price: 40,
+      image: 'assets/costumes/durian_01.webp'
+    },
+    {
+      id: 'durian_02', kingdom: 'durian', kingName: '榴莲大王',
+      name: '黄牌裁判', skillId: 'lenient', skillName: '从轻判罚',
+      desc: '误抓榴莲时少扣 2 分，最低扣 0 分，本局随即结束。例如中级扣 1 分，地狱级扣 6 分。',
+      short: '榴莲惩罚 -2 · 最低 0', price: 75,
+      image: 'assets/costumes/durian_02.webp'
+    },
+    {
+      id: 'durian_03', kingdom: 'durian', kingName: '榴莲大王',
+      name: '寻宝海盗', skillId: 'treasure', skillName: '险中夺宝',
+      desc: '在橘子与榴莲同现的一波中，抓到至少 1 颗橘子，并让该波全部榴莲安全落下，获得 1 枚金币，加 1 分。每局最多 5 枚。',
+      short: '混合波全躲榴莲 +1 · 最多 5', price: 120,
+      image: 'assets/costumes/durian_03.webp'
+    },
+    {
+      id: 'durian_04', kingdom: 'durian', kingName: '榴莲大王',
+      name: '夜巡警长', skillId: 'scan', skillName: '手电探雷',
+      desc: '手掌或光标的抓取范围内出现榴莲时，抓取圈立即显示黄黑警戒纹。移开后恢复，全局生效。',
+      short: '抓取圈内榴莲警戒', price: 180,
+      image: 'assets/costumes/durian_04.webp'
+    },
+    {
+      id: 'durian_05', kingdom: 'durian', kingName: '榴莲大王',
+      name: '爆米花摊主', skillId: 'popcorn', skillName: '嘭！变爆米花',
+      desc: '每累计抓满 8 颗橘子，下一波含榴莲的水果中就有 1 颗榴莲变为爆米花桶。抓到一桶得 3 分，每局最多变 3 桶。',
+      short: '每 8 颗预备爆米花 · 抓桶 +3', price: 260,
+      image: 'assets/costumes/durian_05.webp'
+    },
+    {
+      id: 'durian_06', kingdom: 'durian', kingName: '榴莲大王',
+      name: '铁壁守门员', skillId: 'save', skillName: '关键扑救',
+      desc: '抓满 10 颗橘子后获得一次扑救。下一次误抓榴莲时按难度扣分，玩家可以继续游戏。每局限 1 次。',
+      short: '10 颗后扑救 1 次', price: 360,
+      image: 'assets/costumes/durian_06.webp'
+    },
+    {
+      id: 'durian_07', kingdom: 'durian', kingName: '榴莲大王',
+      name: '闪电法师', skillId: 'lightning', skillName: '点刺成橘',
+      desc: '开局自带一道闪电。首次误抓榴莲时，该次抓中的所有榴莲变为橘子，每颗得 1 分，玩家继续游戏。每局限 1 次。',
+      short: '首次榴莲变橘 · 1 次', price: 480,
+      image: 'assets/costumes/durian_07.webp'
+    },
+    {
+      id: 'durian_08', kingdom: 'durian', kingName: '榴莲大王',
+      name: '摇滚鼓王', skillId: 'shield', skillName: '重鼓护场',
+      desc: '开局自带 1 面鼓盾，累计抓满 20 颗橘子再得 1 面。每面抵消一次误抓，免扣分、免出局。两面可同时保留，每局最多救场 2 次。',
+      short: '2 面鼓盾免罚 · 每局最多 2 次', price: 600,
+      image: 'assets/costumes/durian_08.webp'
+    }
+  ];
+  const COSTUMES = Object.fromEntries(COSTUME_LIST.map((costume) => [costume.id, costume]));
+  const COSTUME_KINGDOMS = {
+    orange: { name: '橘子大王', en: 'ORANGE KING', accent: '#e2873d', soft: '#f7d8b6' },
+    durian: { name: '榴莲大王', en: 'DURIAN KING', accent: '#7c895d', soft: '#e8eddf' }
+  };
+  const DEFAULT_COSTUME = 'orange_cape';
+
+
+  // ---------------------------------------------------------------------------
+  // Achievement layer: 27 goals evaluated from run/profile data only.
+  // The achievement rewards are paid into the same points wallet used by the
+  // wardrobe, so the two systems share one economy and one profile file.
+  // ---------------------------------------------------------------------------
+  const ACHIEVEMENT_CATEGORIES = {
+    performance: '通关表现',
+    collection: '收集解锁',
+    dress: '装扮搭配',
+    repeat: '重复挑战',
+    hidden: '隐藏彩蛋'
+  };
+  const ACHIEVEMENTS = [
+    { id: 'ach_a1_first_pick', code: 'A1', name: '初摘', category: 'performance', reward: 50,
+      desc: '单局最终得分达到 20 分。', check: (c) => Boolean(c.record && c.record.score >= 20) },
+    { id: 'ach_a2_fast_hand', code: 'A2', name: '手快有', category: 'performance', reward: 80,
+      desc: '单局最终得分达到 40 分。', check: (c) => Boolean(c.record && c.record.score >= 40) },
+    { id: 'ach_a3_orchard_owner', code: 'A3', name: '果园主', category: 'performance', reward: 150,
+      desc: '单局最终得分达到 65 分。', check: (c) => Boolean(c.record && c.record.score >= 65) },
+    { id: 'ach_a4_orange_god', code: 'A4', name: '快手橘神', category: 'performance', reward: 300,
+      desc: '单局最终得分达到 90 分。', check: (c) => Boolean(c.record && c.record.score >= 90) },
+    { id: 'ach_a5_steady_orange', code: 'A5', name: '稳如老橘', category: 'performance', reward: 80,
+      desc: '以时间结束完成一局，且本局没有抓过榴莲。',
+      check: (c) => Boolean(c.record && c.record.reason === 'time' && (c.run ? c.run.durianHits : 0) === 0) },
+    { id: 'ach_a6_speed_pick', code: 'A6', name: '极速摘果', category: 'performance', reward: 120,
+      desc: '单局在速度倍率达到 1.5 的时段内累计抓到至少 12 颗橘子。',
+      check: (c) => Boolean(c.run && c.run.lateSpeedPicks >= 12) },
+    { id: 'ach_b1_thousand_oranges', code: 'B1', name: '千橘斩', category: 'collection', reward: 200,
+      desc: '累计捏橘数达到 1000。', progressKey: 'oranges',
+      check: (c) => c.stats.orangeTotal >= 1000 },
+    { id: 'ach_b2_grand_harvest', code: 'B2', name: '万果丰年', category: 'collection', reward: 400,
+      desc: '累计最终得分达到 10000。', progressKey: 'score',
+      check: (c) => c.stats.scoreTotal >= 10000 },
+    { id: 'ach_b3_common_collection', code: 'B3', name: '布衣加身', category: 'collection', reward: 100,
+      desc: '拥有至少 4 套技能服装。', progressKey: 'owned4',
+      check: (c) => ownedKingdomCount(c.profile, null) >= 4 },
+    { id: 'ach_b4_orange_crown', code: 'B4', name: '橘子大王·加冕', category: 'collection', reward: 300,
+      desc: '集齐橘子大王 8 套技能服装。', progressKey: 'orangeSkins',
+      check: (c) => ownedKingdomCount(c.profile, 'orange') >= 8 },
+    { id: 'ach_b5_durian_crown', code: 'B5', name: '榴莲大王·加冕', category: 'collection', reward: 300,
+      desc: '集齐榴莲大王 8 套技能服装。', progressKey: 'durianSkins',
+      check: (c) => ownedKingdomCount(c.profile, 'durian') >= 8 },
+    { id: 'ach_b6_united_orchard', code: 'B6', name: '一统果林', category: 'collection', reward: 500,
+      desc: '同时集齐橘子大王与榴莲大王各 8 套技能服装。', progressKey: 'bothSkins',
+      check: (c) => ownedKingdomCount(c.profile, 'orange') >= 8 && ownedKingdomCount(c.profile, 'durian') >= 8 },
+    { id: 'ach_c1_first_outfit', code: 'C1', name: '初试新装', category: 'dress', reward: 50,
+      desc: '第一次穿非初始披风完成一局。',
+      check: (c) => Boolean(c.run && c.run.costume && !c.run.costume.classic) },
+    { id: 'ach_c2_full_outfit', code: 'C2', name: '全身行头', category: 'dress', reward: 100,
+      desc: '穿一套售价 260 积分或以上的服装完成一局。',
+      check: (c) => Boolean(c.run && c.run.costume && !c.run.costume.classic && c.run.costume.price >= 260) },
+    { id: 'ach_c3_two_kingdoms', code: 'C3', name: '两国邦交', category: 'dress', reward: 150,
+      desc: '分别用橘子大王和榴莲大王完成至少一局。', progressKey: 'kingdoms',
+      check: (c) => c.stats.orangeRuns > 0 && c.stats.durianRuns > 0 },
+    { id: 'ach_c4_dress_change', code: 'C4', name: '换装常客', category: 'dress', reward: 80,
+      desc: '累计更换服装 20 次。', progressKey: 'dressChanges',
+      check: (c) => c.stats.dressChangeCount >= 20 },
+    { id: 'ach_c5_signature_look', code: 'C5', name: '本命装', category: 'dress', reward: 150,
+      desc: '同一套服装连续完成 10 个有效局。', progressKey: 'lookStreak',
+      check: (c) => c.stats.sameLookStreak >= 10 },
+    { id: 'ach_d1_play_again', code: 'D1', name: '再来一局', category: 'repeat', reward: 80,
+      desc: '累计完成 10 个有效局。', progressKey: 'rounds10',
+      check: (c) => c.stats.roundsTotal >= 10 },
+    { id: 'ach_d2_hundred_rounds', code: 'D2', name: '百局老橘', category: 'repeat', reward: 300,
+      desc: '累计完成 100 个有效局。', progressKey: 'rounds100',
+      check: (c) => c.stats.roundsTotal >= 100 },
+    { id: 'ach_d3_record', code: 'D3', name: '超越昨天', category: 'repeat', reward: 100,
+      desc: '已有个人最佳后，用一局严格更高的最终得分刷新它。',
+      check: (c) => Boolean(c.run && c.run.realNewRecord) },
+    { id: 'ach_d4_steady_three', code: 'D4', name: '三连稳手', category: 'repeat', reward: 100,
+      desc: '连续 3 个有效局以时间结束，且都没有抓到榴莲。', progressKey: 'timeStreak',
+      check: (c) => c.stats.timeEndStreak >= 3 },
+    { id: 'ach_d5_daily_week', code: 'D5', name: '每日果园打卡', category: 'repeat', reward: 200,
+      desc: '连续 7 个自然日每天至少完成 1 个有效局。', progressKey: 'dayStreak',
+      check: (c) => c.stats.dayStreak >= 7 },
+    { id: 'ach_e1_durian_brave', code: 'E1', name: '以身试榴', category: 'hidden', hidden: true, reward: 60,
+      desc: '跨有效局累计抓到 3 次榴莲。', progressKey: 'durianHits',
+      check: (c) => c.stats.durianHits >= 3 },
+    { id: 'ach_e2_two_hands', code: 'E2', name: '双手齐飞', category: 'hidden', hidden: true, reward: 100,
+      desc: '单局两只手各自完成至少 1 次有效抓取，且双手合计抓中至少 4 颗橘子。',
+      check: (c) => Boolean(c.run && c.run.handGrabCount && c.run.handGrabCount[0] > 0 && c.run.handGrabCount[1] > 0 && (c.run.handGrabCount[0] + c.run.handGrabCount[1]) >= 4) },
+    { id: 'ach_e3_intro_idle', code: 'E3', name: '开局禅意', category: 'hidden', hidden: true, reward: 60,
+      desc: '10 秒热身期内不抓任何橘子，并完成本局。',
+      check: (c) => Boolean(c.run && c.run.introOrangeCount === 0) },
+    { id: 'ach_e4_touch_master', code: 'E4', name: '触屏达人', category: 'hidden', hidden: true, reward: 100,
+      desc: '屏幕模式单局最终得分达到 30。',
+      check: (c) => Boolean(c.run && c.record && c.record.mode === 'screen' && c.record.score >= 30) },
+    { id: 'ach_e5_king_gift', code: 'E5', name: '大王的馈赠', category: 'hidden', hidden: true, reward: 300,
+      desc: '在双王加冕后，进入衣橱，5 秒内连续点击榴莲大王的基础披风 3 次。',
+      check: () => false }
+  ];
+  const ACHIEVEMENT_IDS = new Set(ACHIEVEMENTS.map((a) => a.id));
+  const ACHIEVEMENT_BY_ID = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.id, a]));
+
+  function ownedKingdomCount(profile, kingdom) {
+    if (!profile || !Array.isArray(profile.owned)) return 0;
+    return COSTUME_LIST.filter((costume) => {
+      if (costume.classic) return false;
+      if (kingdom && costume.kingdom !== kingdom) return false;
+      return profile.owned.includes(costume.id);
+    }).length;
+  }
+
+  function defaultAchievementStats() {
+    return {
+      roundsTotal: 0, orangeTotal: 0, scoreTotal: 0, durianHits: 0,
+      timeEndStreak: 0, sameLookStreak: 0, lastLook: null,
+      orangeRuns: 0, durianRuns: 0, dayStreak: 0, lastPlayDay: null,
+      dressChangeCount: 0
+    };
+  }
+
+  function normalizeAchievementStats(input) {
+    const base = defaultAchievementStats();
+    if (!input || typeof input !== 'object') return base;
+    const num = (key) => Math.max(0, Math.floor(safeNumber(input[key], 0)));
+    return {
+      roundsTotal: num('roundsTotal'),
+      orangeTotal: num('orangeTotal'),
+      scoreTotal: num('scoreTotal'),
+      durianHits: num('durianHits'),
+      timeEndStreak: num('timeEndStreak'),
+      sameLookStreak: num('sameLookStreak'),
+      lastLook: COSTUMES[input.lastLook] ? input.lastLook : null,
+      orangeRuns: num('orangeRuns'),
+      durianRuns: num('durianRuns'),
+      dayStreak: num('dayStreak'),
+      lastPlayDay: /^\d{4}-\d{2}-\d{2}$/.test(String(input.lastPlayDay || '')) ? input.lastPlayDay : null,
+      dressChangeCount: num('dressChangeCount')
+    };
+  }
+
+  function normalizeAchievementState(input) {
+    const unlocked = {};
+    const claimed = {};
+    if (input && input.unlocked && typeof input.unlocked === 'object') {
+      Object.keys(input.unlocked).forEach((id) => {
+        if (ACHIEVEMENT_IDS.has(id)) unlocked[id] = typeof input.unlocked[id] === 'string' ? input.unlocked[id] : new Date().toISOString();
+      });
+    }
+    if (input && input.claimed && typeof input.claimed === 'object') {
+      Object.keys(input.claimed).forEach((id) => {
+        if (unlocked[id]) claimed[id] = typeof input.claimed[id] === 'string' ? input.claimed[id] : new Date().toISOString();
+      });
+    }
+    return { unlocked, claimed };
+  }
 
   const AUDIO_URLS = {
     bgm: 'assets/audio/bgm.mp3',
@@ -157,6 +447,199 @@
   };
   if (!savedPlayer.playerId) writeJSON(STORAGE.player, player);
 
+  function normalizeMascots(input) {
+    const owned = new Set(['orange_cape', 'durian_cape']);
+    if (input && Array.isArray(input.owned)) {
+      input.owned.forEach((id) => { if (COSTUMES[id]) owned.add(id); });
+    }
+    const candidate = input && COSTUMES[input.selected] && owned.has(input.selected)
+      ? input.selected
+      : DEFAULT_COSTUME;
+    return {
+      points: Math.max(0, Math.min(999999999, Math.floor(safeNumber(input && input.points, 0)))),
+      owned: Array.from(owned),
+      selected: candidate,
+      lastRunId: input && typeof input.lastRunId === 'string' ? input.lastRunId : null,
+      stats: normalizeAchievementStats(input && input.stats),
+      achievements: normalizeAchievementState(input && input.achievements)
+    };
+  }
+  let mascots = normalizeMascots(readJSON(STORAGE.mascots, null));
+  const persistMascots = (next) => {
+    const normalized = normalizeMascots(next);
+    if (!writeJSON(STORAGE.mascots, normalized)) return false;
+    mascots = normalized;
+    return true;
+  };
+  function currentCostume() {
+    return COSTUMES[mascots.selected] || COSTUMES[DEFAULT_COSTUME];
+  }
+  function isCostumeOwned(id) {
+    return mascots.owned.includes(id);
+  }
+
+
+  function isAchievementUnlocked(id) {
+    return Boolean(mascots.achievements && mascots.achievements.unlocked[id]);
+  }
+  function isAchievementClaimed(id) {
+    return Boolean(mascots.achievements && mascots.achievements.claimed[id]);
+  }
+  function achievementById(id) {
+    return ACHIEVEMENT_BY_ID[id] || null;
+  }
+  function claimableAchievementIds() {
+    return ACHIEVEMENTS
+      .filter((a) => isAchievementUnlocked(a.id) && !isAchievementClaimed(a.id))
+      .map((a) => a.id);
+  }
+  function unlockedAchievementCount() {
+    return ACHIEVEMENTS.filter((a) => isAchievementUnlocked(a.id)).length;
+  }
+  function achievementPointsUnclaimed() {
+    return claimableAchievementIds().reduce((sum, id) => sum + (ACHIEVEMENT_BY_ID[id] ? ACHIEVEMENT_BY_ID[id].reward : 0), 0);
+  }
+
+  function achievementDayKey(date = new Date()) {
+    const d = new Date(date);
+    if (Number.isNaN(d.getTime())) return '';
+    // The daily streak follows the local 04:00 day boundary used by the
+    // achievement spec, so a late-night session belongs to the previous day.
+    if (d.getHours() < 4) d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function dayKeyNumber(key) {
+    const [y, m, d] = String(key || '').split('-').map(Number);
+    if (!y || !m || !d) return null;
+    return Date.UTC(y, m - 1, d) / 86400000;
+  }
+
+  function updateAchievementStats(statsInput, runArg, record) {
+    const stats = normalizeAchievementStats(statsInput);
+    stats.roundsTotal += 1;
+    stats.orangeTotal += Math.max(0, Math.floor(runArg.orangeTotal || 0));
+    stats.scoreTotal += Math.max(0, Math.floor(record.score || 0));
+    stats.durianHits += Math.max(0, Math.floor(runArg.durianHits || 0));
+    stats.timeEndStreak = record.reason === 'time' && (runArg.durianHits || 0) === 0
+      ? stats.timeEndStreak + 1
+      : 0;
+    if (runArg.costume) {
+      if (runArg.costume.kingdom === 'orange') stats.orangeRuns += 1;
+      else if (runArg.costume.kingdom === 'durian') stats.durianRuns += 1;
+    }
+    stats.sameLookStreak = stats.lastLook && stats.lastLook === runArg.costumeId
+      ? stats.sameLookStreak + 1
+      : 1;
+    stats.lastLook = runArg.costumeId || null;
+    const day = achievementDayKey(record.endedAt || new Date());
+    if (day && stats.lastPlayDay !== day) {
+      const previous = dayKeyNumber(stats.lastPlayDay);
+      const current = dayKeyNumber(day);
+      stats.dayStreak = previous !== null && current !== null && current - previous === 1
+        ? stats.dayStreak + 1
+        : 1;
+      stats.lastPlayDay = day;
+    }
+    return stats;
+  }
+
+  function evaluateUnlockedAchievements(baseProfile, context) {
+    const achievements = {
+      unlocked: { ...(baseProfile.achievements ? baseProfile.achievements.unlocked : {}) },
+      claimed: { ...(baseProfile.achievements ? baseProfile.achievements.claimed : {}) }
+    };
+    const newly = [];
+    ACHIEVEMENTS.forEach((achievement) => {
+      if (achievements.unlocked[achievement.id]) return;
+      if (achievement.id === 'ach_e5_king_gift') return;
+      let passed = false;
+      try {
+        passed = Boolean(achievement.check({ ...context, profile: baseProfile }));
+      } catch (err) {
+        console.warn('Achievement check failed:', achievement.id, err);
+      }
+      if (passed) {
+        achievements.unlocked[achievement.id] = new Date().toISOString();
+        newly.push(achievement.id);
+      }
+    });
+    return {
+      profile: { ...baseProfile, achievements },
+      newly
+    };
+  }
+
+  function refreshProfileAchievements(options = {}) {
+    const context = {
+      run: null,
+      record: null,
+      stats: mascots.stats,
+      profile: mascots
+    };
+    const result = evaluateUnlockedAchievements(mascots, context);
+    if (!result.newly.length) return [];
+    if (!persistMascots(result.profile)) return [];
+    updateAchievementBadges();
+    if (app.screen === 'achievements') renderAchievementsScreen();
+    if (options.announce && result.newly.length) {
+      const first = ACHIEVEMENT_BY_ID[result.newly[0]];
+      toast(`成就解锁：${first ? first.name : '新成就'}`);
+      audio.button();
+    }
+    return result.newly;
+  }
+
+  function unlockAchievementById(id, options = {}) {
+    if (!ACHIEVEMENT_IDS.has(id) || isAchievementUnlocked(id)) return false;
+    const achievements = {
+      unlocked: { ...mascots.achievements.unlocked, [id]: new Date().toISOString() },
+      claimed: { ...mascots.achievements.claimed }
+    };
+    if (!persistMascots({ ...mascots, achievements })) return false;
+    updateAchievementBadges();
+    if (app.screen === 'achievements') renderAchievementsScreen();
+    if (app.screen === 'result') renderResultAchievements();
+    if (options.announce !== false) {
+      const a = ACHIEVEMENT_BY_ID[id];
+      toast(`隐藏成就解锁：${a ? a.name : '新成就'}`);
+      audio.button();
+    }
+    return true;
+  }
+
+  function claimAchievementIds(ids) {
+    const unique = Array.from(new Set(Array.isArray(ids) ? ids : [ids]));
+    const valid = unique.filter((id) => ACHIEVEMENT_IDS.has(id) && isAchievementUnlocked(id) && !isAchievementClaimed(id));
+    if (!valid.length) return 0;
+    const amount = valid.reduce((sum, id) => sum + (ACHIEVEMENT_BY_ID[id].reward || 0), 0);
+    const claimed = { ...mascots.achievements.claimed };
+    const stamp = new Date().toISOString();
+    valid.forEach((id) => { claimed[id] = stamp; });
+    const next = {
+      ...mascots,
+      points: mascots.points + amount,
+      achievements: { ...mascots.achievements, claimed }
+    };
+    if (!persistMascots(next)) {
+      toast('成就积分没有保存成功，请检查浏览器存储权限');
+      audio.error();
+      return 0;
+    }
+    updateWalletUI();
+    updateHomeUI();
+    updateAchievementBadges();
+    if (els.resultWallet) els.resultWallet.textContent = String(mascots.points);
+    if (app.screen === 'achievements') renderAchievementsScreen();
+    if (app.screen === 'result') renderResultAchievements();
+    audio.button();
+    toast(`领取成就积分 +${amount}`);
+    return amount;
+  }
+
+  function claimAllAchievements() {
+    return claimAchievementIds(claimableAchievementIds());
+  }
+
   const bestRecord = normalizeBest(readJSON(STORAGE.best, null));
   const store = {
     records: normalizeRecords(readJSON(STORAGE.leaderboard, [])),
@@ -176,17 +659,26 @@
     if (!Array.isArray(input)) return [];
     return input
       .filter((r) => r && typeof r === 'object' && typeof r.runId === 'string')
-      .map((r) => ({
-        runId: r.runId,
-        nickname: normalizeNickname(r.nickname || '橘子玩家'),
-        score: Math.max(0, Math.floor(safeNumber(r.score, 0))),
-        reason: r.reason === 'durian' ? 'durian' : 'time',
-        mode: r.mode === 'camera' ? 'camera' : 'screen',
-        difficulty: DIFFICULTIES[r.difficulty] ? r.difficulty : DEFAULT_DIFFICULTY,
-        endedAt: Number.isFinite(new Date(r.endedAt).getTime()) ? r.endedAt : new Date().toISOString()
-      }))
-      .sort(sortRecords)
-      .slice(0, 20);
+      .map((r) => {
+        const legacyCostume = COSTUMES[r.costumeId] || COSTUMES[DEFAULT_COSTUME];
+        const board = r.board === 'mascot' || (!r.board && !legacyCostume.classic) ? 'mascot' : 'classic';
+        return {
+          runId: r.runId,
+          nickname: normalizeNickname(r.nickname || '橘子玩家'),
+          score: Math.max(0, Math.floor(safeNumber(r.score, 0))),
+          reason: r.reason === 'durian' ? 'durian' : 'time',
+          mode: r.mode === 'camera' ? 'camera' : 'screen',
+          difficulty: DIFFICULTIES[r.difficulty] ? r.difficulty : DEFAULT_DIFFICULTY,
+          board,
+          costumeId: legacyCostume.id,
+          costumeName: legacyCostume.name,
+          kingdom: legacyCostume.kingdom,
+          pointsEarned: Math.max(0, Math.floor(safeNumber(r.pointsEarned, r.score))),
+          skillBonus: Math.max(0, Math.floor(safeNumber(r.skillBonus, 0))),
+          endedAt: Number.isFinite(new Date(r.endedAt).getTime()) ? r.endedAt : new Date().toISOString()
+        };
+      })
+      .sort(sortRecords);
   }
   function normalizeBest(input) {
     if (!input || typeof input !== 'object') return null;
@@ -846,17 +1338,29 @@
     hudTime: $('#hud-time'),
     timePanel: $('#time-panel'),
     playStatus: $('#play-status'),
+    skillChip: $('#skill-chip'),
+    skillChipArt: $('#skill-chip-art'),
+    skillChipText: $('#skill-chip-text'),
+    skillAlert: $('#skill-alert'),
+    skillAlertText: $('#skill-alert-text'),
+    discoGlow: $('#disco-glow'),
     modeLabel: $('#mode-label'),
     inputState: $('#input-state'),
     homeNickname: $('#home-nickname'),
     homeDifficulty: $('#home-difficulty'),
     homeRules: $('#home-rules'),
+    homePoints: $('#home-points'),
+    homeCostumeThumb: $('#home-costume-thumb'),
     difficultyList: $('#difficulty-list'),
     comboBadge: $('#combo-badge'),
     comboCount: $('#combo-count'),
     camBgLayer: $('#cam-bg-layer'),
     camBackground: $('#cam-background'),
     resultCombo: $('#result-combo'),
+    resultPoints: $('#result-points'),
+    resultWallet: $('#result-wallet'),
+    resultCostume: $('#result-costume'),
+    resultSkill: $('#result-skill'),
     pointer: $('#pointer-cursor'),
     handsLayer: $('#hands-layer'),
     countdown: $('#countdown'),
@@ -887,10 +1391,32 @@
     camVideo: $('#cam-video'),
     boardList: $('#board-list'),
     boardEmpty: $('#board-empty'),
+    boardEmptyTitle: $('#board-empty-title'),
+    boardEmptyCopy: $('#board-empty-copy'),
+    boardTabs: $$('.board-tab'),
     sideList: $('#side-list'),
     sideEmpty: $('#side-empty'),
     sideBest: $('#side-best'),
     mobileBest: $('#mobile-best'),
+    costumePoints: $('#costume-points'),
+    costumeTabs: $$('.costume-tab'),
+    costumeGrid: $('#costume-grid'),
+    costumeDetailImg: $('#costume-detail-img'),
+    costumeDetailKing: $('#costume-detail-king'),
+    costumeDetailName: $('#costume-detail-name'),
+    costumeDetailSkill: $('#costume-detail-skill'),
+    costumeDetailPrice: $('#costume-detail-price'),
+    costumeDetailDesc: $('#costume-detail-desc'),
+    costumeAction: $('#btn-costume-action'),
+    achievementBadge: $('#achievement-badge'),
+    achievementList: $('#achievement-list'),
+    achievementPending: $('#achievement-pending'),
+    achievementProgress: $('#achievement-progress'),
+    achievementTabs: $$('.achievement-tab'),
+    achievementsClaimAll: $('#achievements-claim-all'),
+    resultAchievements: $('#result-achievements'),
+    resultAchList: $('#result-ach-list'),
+    resultClaimAll: $('#result-claim-all'),
     nicknameInput: $('#nickname-input'),
     tutorialLede: $('#tutorial-lede'),
     tutorialStep1Title: $('#tutorial-step1-title'),
@@ -918,7 +1444,13 @@
     lastResultRecord: null,
     resultSaved: false,
     pointerVisible: false,
-    lastFocused: null
+    lastFocused: null,
+    boardTab: 'classic',
+    costumeTab: 'orange',
+    costumeSelected: null,
+    achievementTab: 'all',
+    e5ClickAt: 0,
+    e5ClickCount: 0
   };
 
   const run = {
@@ -955,7 +1487,30 @@
     shakeTimeout: null,
     flashTimeout: null,
     joltTimeout: null,
-    pointerDown: false
+    pointerDown: false,
+    costume: null,
+    costumeId: null,
+    board: 'classic',
+    skillState: null,
+    waveSeq: 0,
+    waveMap: null,
+    pendingWave: null,
+    skillBonus: 0,
+    farmerBonus: 0,
+    penaltyTotal: 0,
+    finalScore: 0,
+    pointsEarned: 0,
+    scoreFinalized: false,
+    warningWaves: 0,
+    popcornReady: 0,
+    popcornUsed: 0,
+    alertTimer: 0,
+    handGrabCount: { 0: 0, 1: 0 },
+    introOrangeCount: 0,
+    lateSpeedPicks: 0,
+    durianHits: 0,
+    realNewRecord: false,
+    newAchievements: []
   };
 
   const camera = {
@@ -983,7 +1538,8 @@
   const fruitSeq = { value: 0 };
   const input = {
     activePointerId: null,
-    pointerHideTimer: 0
+    pointerHideTimer: 0,
+    lastPoint: null
   };
 
   // ---------------------------------------------------------------------------
@@ -1025,8 +1581,19 @@
     }
     if (name === 'settings') syncSettingsUI();
     if (name === 'difficulty') renderDifficultyList();
+    if (name === 'costumes') {
+      if (!app.costumeSelected) app.costumeSelected = currentCostume().id;
+      app.costumeTab = currentCostume().kingdom;
+      renderCostumeScreen();
+      updateWalletUI();
+    }
+    if (name === 'achievements') {
+      renderAchievementsScreen();
+      updateAchievementBadges();
+    }
     if (name === 'leaderboard') {
       app.returnFromLeaderboard = options.from || (app.screen === 'result' ? 'result' : app.returnFromLeaderboard || 'home');
+      if (options.board === 'classic' || options.board === 'mascot') app.boardTab = options.board;
       renderLeaderboard(options.currentRunId || (app.lastResultRecord && app.lastResultRecord.runId));
     }
     if (name === 'tutorial') configureTutorial(options.pendingStart === true);
@@ -1054,6 +1621,10 @@
     run.splats = [];
     run.splashes = [];
     hideStageSplatter();
+    hideSkillAlert();
+    hideSkillChip();
+    if (els.discoGlow) els.discoGlow.hidden = true;
+    stage.classList.remove('is-disco');
     app.lastResultRecord = null;
     app.resultSaved = false;
     resetCursors();
@@ -1071,13 +1642,473 @@
     if (chip) chip.setAttribute('aria-label', `修改玩家昵称，当前是 ${player.nickname}`);
     const cfg = difficultyConfig(app.difficulty);
     if (els.homeDifficulty) els.homeDifficulty.textContent = cfg.name;
-    if (els.homeRules) els.homeRules.textContent = `${cfg.name} · 60 秒 · 榴莲结束并 -${cfg.penalty} 分`;
+    if (els.homeRules) {
+      const costume = currentCostume();
+      els.homeRules.textContent = `${costume.name} · ${costume.skillName} · ${cfg.name} · 榴莲 -${cfg.penalty} 分`;
+    }
     $$('.mode-card').forEach((card) => {
       const active = card.dataset.mode === app.mode;
       card.classList.toggle('is-selected', active);
       card.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    updateWalletUI();
+    updateAchievementBadges();
     renderAllBoards();
+  }
+
+  function updateWalletUI() {
+    const costume = currentCostume();
+    if (els.homePoints) els.homePoints.textContent = String(mascots.points);
+    if (els.costumePoints) els.costumePoints.textContent = String(mascots.points);
+    if (els.homeCostumeThumb) {
+      els.homeCostumeThumb.src = costume.image;
+      els.homeCostumeThumb.alt = `${costume.kingName} ${costume.name}`;
+    }
+    const wallet = els.homeCostumeThumb && els.homeCostumeThumb.closest('.wallet-chip');
+    if (wallet) {
+      wallet.title = `积分 ${mascots.points} · 当前 ${costume.kingName} · ${costume.name}`;
+      wallet.setAttribute('aria-label', `积分 ${mascots.points}，当前服装 ${costume.kingName}${costume.name}，打开衣橱`);
+    }
+  }
+
+
+  function achievementProgressInfo(a) {
+    const stats = mascots.stats;
+    switch (a.progressKey) {
+      case 'oranges': return { current: stats.orangeTotal, target: 1000, label: `${stats.orangeTotal} / 1000 颗` };
+      case 'score': return { current: stats.scoreTotal, target: 10000, label: `${stats.scoreTotal} / 10000 分` };
+      case 'owned4': { const n = ownedKingdomCount(mascots, null); return { current: n, target: 4, label: `${n} / 4 套` }; }
+      case 'orangeSkins': { const n = ownedKingdomCount(mascots, 'orange'); return { current: n, target: 8, label: `${n} / 8 套` }; }
+      case 'durianSkins': { const n = ownedKingdomCount(mascots, 'durian'); return { current: n, target: 8, label: `${n} / 8 套` }; }
+      case 'bothSkins': { const n = ownedKingdomCount(mascots, null); return { current: n, target: 16, label: `${n} / 16 套` }; }
+      case 'kingdoms': {
+        const n = (stats.orangeRuns > 0 ? 1 : 0) + (stats.durianRuns > 0 ? 1 : 0);
+        return { current: n, target: 2, label: `${n} / 2 个王国` };
+      }
+      case 'dressChanges': return { current: stats.dressChangeCount, target: 20, label: `${stats.dressChangeCount} / 20 次` };
+      case 'lookStreak': return { current: stats.sameLookStreak, target: 10, label: `${stats.sameLookStreak} / 10 局` };
+      case 'rounds10': return { current: stats.roundsTotal, target: 10, label: `${stats.roundsTotal} / 10 局` };
+      case 'rounds100': return { current: stats.roundsTotal, target: 100, label: `${stats.roundsTotal} / 100 局` };
+      case 'timeStreak': return { current: stats.timeEndStreak, target: 3, label: `${stats.timeEndStreak} / 3 局` };
+      case 'dayStreak': return { current: stats.dayStreak, target: 7, label: `${stats.dayStreak} / 7 天` };
+      case 'durianHits': return { current: stats.durianHits, target: 3, label: `${stats.durianHits} / 3 次` };
+      default: return null;
+    }
+  }
+
+  function achievementStatus(a) {
+    if (isAchievementClaimed(a.id)) return 'claimed';
+    if (isAchievementUnlocked(a.id)) return 'claimable';
+    return 'locked';
+  }
+
+  function achievementStatusText(a) {
+    const status = achievementStatus(a);
+    if (status === 'claimed') return '已领取';
+    if (status === 'claimable') return `可领取 +${a.reward} 积分`;
+    return '未达成';
+  }
+
+  function updateAchievementBadges() {
+    const count = claimableAchievementIds().length;
+    if (els.achievementBadge) {
+      els.achievementBadge.hidden = count === 0;
+      els.achievementBadge.textContent = String(Math.min(99, count));
+    }
+    if (els.achievementPending) els.achievementPending.textContent = String(achievementPointsUnclaimed());
+    if (els.achievementProgress) els.achievementProgress.textContent = `已解锁 ${unlockedAchievementCount()} / 27`;
+    if (els.achievementsClaimAll) {
+      els.achievementsClaimAll.disabled = count === 0;
+      els.achievementsClaimAll.classList.toggle('is-dim', count === 0);
+    }
+  }
+
+  function renderAchievementsScreen() {
+    if (!els.achievementList) return;
+    updateAchievementBadges();
+    if (els.achievementTabs) {
+      els.achievementTabs.forEach((tab) => {
+        const active = tab.dataset.achCat === app.achievementTab;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+    els.achievementList.replaceChildren();
+    const entries = ACHIEVEMENTS.filter((a) => app.achievementTab === 'all' || a.category === app.achievementTab);
+    if (!entries.length) {
+      const empty = document.createElement('p');
+      empty.className = 'achievement-empty';
+      empty.textContent = '这一页还没有成就。';
+      els.achievementList.append(empty);
+      return;
+    }
+    entries.forEach((a) => {
+      const status = achievementStatus(a);
+      const hiddenLocked = a.hidden && !isAchievementUnlocked(a.id);
+      const card = document.createElement('article');
+      card.className = `achievement-card is-${status}${hiddenLocked ? ' is-hidden-locked' : ''}`;
+      card.dataset.achId = a.id;
+      const top = document.createElement('div');
+      top.className = 'achievement-card-top';
+      const code = document.createElement('span');
+      code.className = 'achievement-code';
+      code.textContent = a.code;
+      const cat = document.createElement('span');
+      cat.className = 'achievement-cat';
+      cat.textContent = ACHIEVEMENT_CATEGORIES[a.category] || '';
+      const points = document.createElement('span');
+      points.className = 'achievement-reward';
+      points.textContent = hiddenLocked ? '隐藏奖励' : `+${a.reward} 积分`;
+      top.append(code, cat, points);
+      const name = document.createElement('h3');
+      name.className = 'achievement-name';
+      name.textContent = hiddenLocked ? '??? · 隐藏成就' : a.name;
+      const desc = document.createElement('p');
+      desc.className = 'achievement-desc';
+      desc.textContent = hiddenLocked ? '解锁后才会显示名称、条件与奖励。' : a.desc;
+      const bottom = document.createElement('div');
+      bottom.className = 'achievement-card-bottom';
+      const progress = hiddenLocked ? null : achievementProgressInfo(a);
+      if (progress) {
+        const bar = document.createElement('span');
+        bar.className = 'achievement-progress-text';
+        bar.textContent = progress.label;
+        bottom.append(bar);
+      } else {
+        const tag = document.createElement('span');
+        tag.className = 'achievement-progress-text';
+        tag.textContent = hiddenLocked ? '隐藏' : '单局 / 事件条件';
+        bottom.append(tag);
+      }
+      const right = document.createElement('div');
+      right.className = 'achievement-actions';
+      const stateText = document.createElement('span');
+      stateText.className = 'achievement-state';
+      stateText.textContent = hiddenLocked ? '未达成' : achievementStatusText(a);
+      right.append(stateText);
+      if (status === 'claimable' && !hiddenLocked) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'achievement-claim-btn';
+        button.dataset.claimAch = a.id;
+        button.textContent = '领取';
+        right.append(button);
+      }
+      bottom.append(right);
+      card.append(top, name, desc, bottom);
+      els.achievementList.append(card);
+    });
+  }
+
+  function renderResultAchievements() {
+    if (!els.resultAchievements || !els.resultAchList) return;
+    const ids = Array.from(new Set(run.newAchievements || []))
+      .filter((id) => ACHIEVEMENT_IDS.has(id) && isAchievementUnlocked(id));
+    if (!app.resultSaved || !ids.length) {
+      els.resultAchievements.hidden = true;
+      els.resultAchList.replaceChildren();
+      return;
+    }
+    els.resultAchievements.hidden = false;
+    els.resultAchList.replaceChildren();
+    const visible = ids.slice(0, 3);
+    visible.forEach((id) => {
+      const a = ACHIEVEMENT_BY_ID[id];
+      const claimed = isAchievementClaimed(id);
+      const card = document.createElement('div');
+      card.className = `result-ach-card${claimed ? ' is-claimed' : ''}`;
+      const name = document.createElement('span');
+      name.className = 'result-ach-name';
+      name.textContent = a.name;
+      const reward = document.createElement('span');
+      reward.className = 'result-ach-reward';
+      reward.textContent = claimed ? '已领取' : `+${a.reward} 积分`;
+      card.append(name, reward);
+      if (!claimed) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.claimAch = id;
+        button.textContent = '领取';
+        card.append(button);
+      }
+      els.resultAchList.append(card);
+    });
+    if (ids.length > visible.length) {
+      const more = document.createElement('span');
+      more.className = 'result-ach-more';
+      more.textContent = `+${ids.length - visible.length}`;
+      els.resultAchList.append(more);
+    }
+    const anyUnclaimed = ids.some((id) => !isAchievementClaimed(id));
+    if (els.resultClaimAll) els.resultClaimAll.hidden = !anyUnclaimed;
+  }
+
+  function openAchievements() {
+    showScreen('achievements');
+  }
+
+  function closeAchievements() {
+    showScreen('home');
+  }
+
+  function openCostumes() {
+    app.costumeSelected = currentCostume().id;
+    app.costumeTab = currentCostume().kingdom;
+    showScreen('costumes');
+  }
+
+  function closeCostumes() {
+    showScreen('home');
+  }
+
+  function setCostumeTab(kingdom) {
+    if (!COSTUME_KINGDOMS[kingdom]) return;
+    app.costumeTab = kingdom;
+    const first = COSTUME_LIST.find((costume) => costume.kingdom === kingdom);
+    if (!app.costumeSelected || COSTUMES[app.costumeSelected].kingdom !== kingdom) {
+      app.costumeSelected = first ? first.id : currentCostume().id;
+    }
+    renderCostumeScreen();
+  }
+
+  function handleCostumeCardSecret(id) {
+    if (id !== 'durian_cape') {
+      app.e5ClickCount = 0;
+      app.e5ClickAt = 0;
+      return;
+    }
+    if (!isAchievementUnlocked('ach_b6_united_orchard') || isAchievementUnlocked('ach_e5_king_gift')) return;
+    const stamp = Date.now();
+    if (app.e5ClickAt && stamp - app.e5ClickAt <= 5000) app.e5ClickCount += 1;
+    else app.e5ClickCount = 1;
+    app.e5ClickAt = stamp;
+    if (app.e5ClickCount >= 3) {
+      app.e5ClickCount = 0;
+      app.e5ClickAt = 0;
+      unlockAchievementById('ach_e5_king_gift');
+    }
+  }
+
+  function renderCostumeScreen() {
+    if (!els.costumeGrid) return;
+    updateWalletUI();
+    const selected = COSTUMES[app.costumeSelected] || currentCostume();
+    if (!selected) return;
+    if (els.costumeTabs) {
+      els.costumeTabs.forEach((tab) => {
+        const active = tab.dataset.kingdom === app.costumeTab;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+    if (els.costumeDetailImg) {
+      els.costumeDetailImg.src = selected.image;
+      els.costumeDetailImg.alt = `${selected.kingName} ${selected.name}`;
+    }
+    const owned = isCostumeOwned(selected.id);
+    const current = mascots.selected === selected.id;
+    if (els.costumeDetailKing) els.costumeDetailKing.textContent = `${selected.kingName} · ${owned ? (current ? '出战中' : '已拥有') : '未拥有'}`;
+    if (els.costumeDetailName) els.costumeDetailName.textContent = selected.name;
+    if (els.costumeDetailSkill) els.costumeDetailSkill.textContent = selected.skillName;
+    if (els.costumeDetailPrice) els.costumeDetailPrice.textContent = owned ? (current ? '当前出战' : '已拥有') : `${selected.price} 积分`;
+    if (els.costumeDetailDesc) els.costumeDetailDesc.textContent = selected.desc;
+    if (els.costumeAction) {
+      const affordable = mascots.points >= selected.price;
+      els.costumeAction.classList.toggle('is-current', current);
+      els.costumeAction.classList.toggle('is-owned', owned && !current);
+      els.costumeAction.classList.toggle('is-locked', !owned && !affordable);
+      els.costumeAction.disabled = current;
+      els.costumeAction.textContent = current ? '出战中' : (owned ? '穿上这套' : (affordable ? `购买 · ${selected.price} 积分` : `还差 ${selected.price - mascots.points} 积分`));
+    }
+    els.costumeGrid.replaceChildren();
+    COSTUME_LIST.filter((costume) => costume.kingdom === app.costumeTab).forEach((costume) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'costume-card';
+      card.dataset.costumeId = costume.id;
+      card.setAttribute('role', 'listitem');
+      if (costume.id === selected.id) card.classList.add('is-selected');
+      if (isCostumeOwned(costume.id)) card.classList.add('is-owned');
+      if (mascots.selected === costume.id) card.classList.add('is-current');
+      card.title = `${costume.name} · ${costume.skillName}：${costume.desc}`;
+      const img = document.createElement('img');
+      img.src = costume.image;
+      img.alt = `${costume.kingName} ${costume.name}`;
+      img.loading = 'lazy';
+      const name = document.createElement('span');
+      name.className = 'costume-card-name';
+      name.textContent = costume.name;
+      const meta = document.createElement('span');
+      meta.className = 'costume-card-meta';
+      const left = document.createElement('span');
+      left.textContent = isCostumeOwned(costume.id) ? (mascots.selected === costume.id ? '出战中' : '已拥有') : '未拥有';
+      const right = document.createElement('b');
+      right.textContent = isCostumeOwned(costume.id) ? costume.skillName : `${costume.price} P`;
+      meta.append(left, right);
+      card.append(img, name, meta);
+      els.costumeGrid.append(card);
+    });
+  }
+
+  function buyOrEquipSelectedCostume() {
+    const selected = COSTUMES[app.costumeSelected];
+    if (!selected) return;
+    if (isCostumeOwned(selected.id)) {
+      equipCostume(selected.id);
+      return;
+    }
+    if (mascots.points < selected.price) {
+      toast(`还差 ${selected.price - mascots.points} 积分`);
+      audio.error();
+      return;
+    }
+    const next = {
+      ...mascots,
+      points: mascots.points - selected.price,
+      owned: Array.from(new Set(mascots.owned.concat(selected.id))),
+      selected: selected.id,
+      stats: { ...mascots.stats, dressChangeCount: mascots.stats.dressChangeCount + 1 }
+    };
+    if (!persistMascots(next)) {
+      toast('购买没有保存成功，请检查浏览器存储权限');
+      audio.error();
+      return;
+    }
+    app.costumeTab = selected.kingdom;
+    app.costumeSelected = selected.id;
+    refreshProfileAchievements({ announce: true });
+    audio.button();
+    toast(`已解锁「${selected.name}」并穿上`);
+    renderCostumeScreen();
+    updateHomeUI();
+  }
+
+
+  function createSkillState(skillId) {
+    return {
+      rescued: 0,
+      rescueBonus: 0,
+      multiBonus: 0,
+      juiceBottles: 0,
+      captainBonus: 0,
+      comboBonus: 0,
+      mailDelivered: 0,
+      discoProgress: 0,
+      discoRemaining: 0,
+      treasureBonus: 0,
+      popcornReady: 0,
+      popcornUsed: 0,
+      warningWaves: 0,
+      saveAvailable: false,
+      saveUsed: 0,
+      lightningAvailable: skillId === 'lightning',
+      shields: skillId === 'shield' ? 1 : 0,
+      shield20Added: false,
+      scanActive: false
+    };
+  }
+
+  function hideSkillChip() {
+    if (els.skillChip) els.skillChip.hidden = true;
+  }
+
+  function updateSkillChip() {
+    const costume = run.costume;
+    if (!els.skillChip || !costume || costume.skillId === 'classic' || !['countdown', 'playing', 'paused', 'roundOver'].includes(run.phase)) {
+      hideSkillChip();
+      return;
+    }
+    const state = run.skillState || createSkillState(costume.skillId);
+    let status = '';
+    switch (costume.skillId) {
+      case 'rescue': status = `救回 ${state.rescued} 颗`; break;
+      case 'multi': status = `多抓 +${state.multiBonus}/5`; break;
+      case 'juice': status = `橘汁 ${state.juiceBottles}/6`; break;
+      case 'captain': status = `首捞 +${state.captainBonus}/8`; break;
+      case 'combo': status = `连击 +${state.comboBonus}/10`; break;
+      case 'mail': status = `已送 ${state.mailDelivered} 封`; break;
+      case 'disco': status = state.discoRemaining > 0 ? `聚光 ${state.discoRemaining}/4` : `开灯 ${state.discoProgress}/5`; break;
+      case 'warning': status = `预警 ${state.warningWaves}/3`; break;
+      case 'treasure': status = `金币 ${state.treasureBonus}/5`; break;
+      case 'popcorn': status = `爆米花 ${state.popcornReady} 待用`; break;
+      case 'save': status = state.saveAvailable ? '扑救就绪' : (state.saveUsed ? '扑救已用' : '10 橘解锁'); break;
+      case 'lightning': status = state.lightningAvailable ? '闪电就绪' : '闪电已用'; break;
+      case 'shield': status = `鼓盾 ${state.shields}`; break;
+      case 'scan': status = '警戒圈'; break;
+      default: status = '';
+    }
+    if (els.skillChipArt) {
+      els.skillChipArt.src = costume.image;
+      els.skillChipArt.alt = costume.name;
+    }
+    if (els.skillChipText) {
+      els.skillChipText.textContent = status ? `${costume.skillName} · ${status}` : costume.skillName;
+    }
+    els.skillChip.hidden = false;
+  }
+
+  function showSkillAlert(text, tone = 'warning', duration = 900) {
+    if (!els.skillAlert || !els.skillAlertText) return;
+    window.clearTimeout(run.alertTimer);
+    els.skillAlertText.textContent = text;
+    els.skillAlert.classList.toggle('is-good', tone === 'good');
+    els.skillAlert.classList.toggle('is-save', tone === 'save');
+    els.skillAlert.hidden = false;
+    els.skillAlert.style.animation = 'none';
+    void els.skillAlert.offsetWidth;
+    els.skillAlert.style.animation = '';
+    run.alertTimer = window.setTimeout(() => hideSkillAlert(), duration);
+  }
+
+  function hideSkillAlert() {
+    window.clearTimeout(run.alertTimer);
+    if (els.skillAlert) els.skillAlert.hidden = true;
+  }
+
+  function setDiscoGlow(active) {
+    if (els.discoGlow) els.discoGlow.hidden = !active;
+    stage.classList.toggle('is-disco', Boolean(active));
+  }
+
+  function addSkillScore(points, x, y, label, color = '#b95b25') {
+    if (!points) return;
+    run.score += points;
+    run.skillBonus += points;
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      addFloater(x, y, label || `+${points}`, 74, color);
+    }
+    updateHud();
+    updateSkillChip();
+  }
+
+  function equipCostume(id) {
+    const costume = COSTUMES[id];
+    if (!costume) return;
+    if (!isCostumeOwned(id)) {
+      app.costumeSelected = id;
+      renderCostumeScreen();
+      return;
+    }
+    const changed = mascots.selected !== id;
+    const next = {
+      ...mascots,
+      selected: id,
+      stats: changed
+        ? { ...mascots.stats, dressChangeCount: mascots.stats.dressChangeCount + 1 }
+        : mascots.stats
+    };
+    if (!persistMascots(next)) {
+      toast('换装没有保存成功');
+      audio.error();
+      return;
+    }
+    app.costumeSelected = id;
+    app.costumeTab = costume.kingdom;
+    if (changed) refreshProfileAchievements({ announce: true });
+    toast(changed ? `已穿上「${costume.name}」` : `当前已穿「${costume.name}」`);
+    audio.button();
+    renderCostumeScreen();
+    updateHomeUI();
   }
 
   function setDifficulty(id) {
@@ -1220,10 +2251,15 @@
   // ---------------------------------------------------------------------------
   // Screen transitions
   // ---------------------------------------------------------------------------
-  function openLeaderboard(from = null) {
+  function openLeaderboard(from = null, board = null) {
     const source = from || (app.screen === 'result' ? 'result' : 'home');
     app.returnFromLeaderboard = source;
-    showScreen('leaderboard', { from: source, currentRunId: app.lastResultRecord ? app.lastResultRecord.runId : null });
+    const chosenBoard = board || (source === 'result' && app.lastResultRecord ? app.lastResultRecord.board : app.boardTab);
+    showScreen('leaderboard', {
+      from: source,
+      board: chosenBoard,
+      currentRunId: app.lastResultRecord ? app.lastResultRecord.runId : null
+    });
   }
 
   function closeLeaderboard() {
@@ -1315,7 +2351,7 @@
     get score() { return run.score; },
     get mode() { return app.mode; },
     preview(screen) {
-      if (['home', 'tutorial', 'leaderboard', 'settings'].includes(screen)) {
+      if (['home', 'tutorial', 'leaderboard', 'settings', 'costumes'].includes(screen)) {
         goHome();
         showScreen(screen);
       }
@@ -1358,6 +2394,94 @@
       },
       finish(reason = 'time') { if (run.phase === 'playing') endRound(reason === 'durian' ? 'durian' : 'time'); },
       hideCountdown() { hideCountdown(); beginPlaying(); },
+      givePoints(n) {
+        const next = { ...mascots, points: Math.max(0, mascots.points + Math.floor(Number(n) || 0)) };
+        const saved = persistMascots(next);
+        updateHomeUI();
+        return saved ? mascots.points : null;
+      },
+      selectCostume(id) {
+        if (!COSTUMES[id] || !isCostumeOwned(id)) return false;
+        const saved = persistMascots({ ...mascots, selected: id });
+        app.costumeSelected = id;
+        app.costumeTab = COSTUMES[id].kingdom;
+        updateHomeUI();
+        return saved;
+      },
+      refreshAchievements() {
+        return refreshProfileAchievements({ announce: true });
+      },
+      buyCostume(id) {
+        const costume = COSTUMES[id];
+        if (!costume) return false;
+        if (!isCostumeOwned(id)) {
+          if (mascots.points < costume.price) return false;
+          const next = {
+            ...mascots,
+            points: mascots.points - costume.price,
+            owned: Array.from(new Set(mascots.owned.concat(id))),
+            selected: id
+          };
+          if (!persistMascots(next)) return false;
+        } else {
+          if (!persistMascots({ ...mascots, selected: id })) return false;
+        }
+        app.costumeSelected = id;
+        app.costumeTab = costume.kingdom;
+        updateHomeUI();
+        return true;
+      },
+      startRound() {
+        store.tutorialSeen = true;
+        beginRound();
+        hideCountdown();
+        beginPlaying();
+        return run.phase;
+      },
+      lastRecord() { return app.lastResultRecord ? { ...app.lastResultRecord } : null; },
+      setDifficulty(id) {
+        if (!DIFFICULTIES[id]) return false;
+        settings.difficulty = id;
+        app.difficulty = id;
+        saveSettings();
+        updateHomeUI();
+        return true;
+      },
+      ageFruits(seconds) {
+        const amount = Math.max(0, Number(seconds) || 0);
+        run.fruits.forEach((fruit) => { fruit.age += amount; });
+        return run.fruits.length;
+      },
+      clearFruits() { run.fruits = []; },
+      spawnWaveTypes(types) {
+        return spawnWaveNow(Array.isArray(types) ? types.slice() : ['orange'], false);
+      },
+      stateExtra() {
+        return {
+          costume: run.costume ? run.costume.id : null,
+          costumeName: run.costume ? run.costume.name : null,
+          skill: run.costume ? run.costume.skillId : null,
+          board: run.board,
+          pointsWallet: mascots.points,
+          skillBonus: run.skillBonus,
+          orangeTotal: run.orangeTotal,
+          skillState: run.skillState ? { ...run.skillState } : null,
+          pendingWave: run.pendingWave ? { left: run.pendingWave.left, types: run.pendingWave.types.slice() } : null,
+          runScore: run.score,
+          finalScore: run.finalScore,
+          pointsEarned: run.pointsEarned,
+          penaltyTotal: run.penaltyTotal,
+          introOrangeCount: run.introOrangeCount,
+          lateSpeedPicks: run.lateSpeedPicks,
+          durianHits: run.durianHits,
+          handGrabCount: { ...run.handGrabCount },
+          realNewRecord: run.realNewRecord,
+          newAchievements: run.newAchievements.slice(),
+          achievementsUnlocked: unlockedAchievementCount(),
+          achievementsClaimable: claimableAchievementIds().length,
+          achievementPoints: achievementPointsUnclaimed()
+        };
+      },
       audioState() {
         const bufferInfo = (buffer) => buffer ? { duration: Math.round(buffer.duration * 1000) / 1000, channels: buffer.numberOfChannels } : null;
         return {
@@ -1509,12 +2633,25 @@
 
   function renderLeaderboard(currentRunId = null) {
     if (!els.boardList) return;
+    if (els.boardTabs) {
+      els.boardTabs.forEach((tab) => {
+        const active = tab.dataset.board === app.boardTab;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
     els.boardList.replaceChildren();
-    const records = store.records.slice(0, 20);
+    const records = store.records.filter((record) => record.board === app.boardTab).slice(0, 20);
     const highlightId = currentRunId || (app.lastResultRecord ? app.lastResultRecord.runId : null);
     if (records.length === 0) {
       els.boardEmpty.hidden = false;
       els.boardList.hidden = true;
+      if (els.boardEmptyTitle) els.boardEmptyTitle.textContent = app.boardTab === 'mascot' ? '吉祥物榜还没有记录' : '经典榜还没有记录';
+      if (els.boardEmptyCopy) {
+        els.boardEmptyCopy.textContent = app.boardTab === 'mascot'
+          ? '买一套技能服装，打出第一局吉祥物成绩。'
+          : '用初始披风完成第一局，进入经典榜。';
+      }
       return;
     }
     els.boardEmpty.hidden = true;
@@ -1548,9 +2685,10 @@
       const reason = document.createElement('span');
       reason.className = record.reason === 'durian' ? 'is-durian' : '';
       reason.textContent = record.reason === 'durian' ? '榴莲结束' : '时间到';
-      const date = document.createElement('span');
-      date.textContent = fmtDate(record.endedAt);
-      meta.append(difficulty, mode, dot, reason, date);
+      const costume = document.createElement('span');
+      costume.className = `board-costume${record.board === 'classic' ? ' is-classic' : ''}`;
+      costume.textContent = record.costumeName || (record.board === 'classic' ? '红/紫披风' : '技能服装');
+      meta.append(difficulty, mode, dot, reason, costume);
       if (record.runId === highlightId) {
         const tag = document.createElement('span');
         tag.className = 'board-current-tag';
@@ -1572,7 +2710,10 @@
       const alreadyStored = existing.some((item) => item.runId === record.runId);
       let merged;
       if (!alreadyStored) {
-        merged = existing.concat(record).sort(sortRecords).slice(0, 20);
+        merged = existing.concat(record);
+        const classic = merged.filter((item) => item.board === 'classic').sort(sortRecords).slice(0, 20);
+        const mascot = merged.filter((item) => item.board === 'mascot').sort(sortRecords).slice(0, 20);
+        merged = classic.concat(mascot).sort(sortRecords);
         const wroteBoard = writeJSON(STORAGE.leaderboard, merged);
         if (!wroteBoard) return false;
         store.records = merged;
@@ -1657,11 +2798,31 @@
     run.recordSaved = false;
     run.newRecord = false;
     run.previousBest = store.best ? store.best.score : null;
+    run.costume = currentCostume();
+    run.costumeId = run.costume.id;
+    run.board = run.costume.classic ? 'classic' : 'mascot';
+    run.skillState = createSkillState(run.costume.skillId);
+    run.waveSeq = 0;
+    run.waveMap = new Map();
+    run.pendingWave = null;
+    run.skillBonus = 0;
+    run.farmerBonus = 0;
+    run.penaltyTotal = 0;
+    run.finalScore = 0;
+    run.pointsEarned = 0;
+    run.scoreFinalized = false;
+    run.handGrabCount = { 0: 0, 1: 0 };
+    run.introOrangeCount = 0;
+    run.lateSpeedPicks = 0;
+    run.durianHits = 0;
+    run.realNewRecord = false;
+    run.newAchievements = [];
     run.introDone = false;
     run.waveTimer = rand(INTRO_FIRST_WAVE_MIN, INTRO_FIRST_WAVE_MAX);
     run.combo = 0;
     run.comboLeft = 0;
     run.maxCombo = 0;
+    run.orangeTotal = 0;
     run.penaltyTaken = 0;
     run.fruits = [];
     run.particles = [];
@@ -1681,6 +2842,9 @@
     updateHud(true);
     updateComboUi();
     setCountdownVisible('start', 3);
+    hideSkillAlert();
+    setDiscoGlow(false);
+    updateSkillChip();
     updateCameraBackground();
     updateBrowserTitle('捏橘子 · 进行中');
     audio.ensure();
@@ -2219,7 +3383,7 @@
           hand.openFrames = 0;
           if (hand.closeFrames >= 2 && hand.state !== 'closed' && nowMs >= hand.cooldownUntil) {
             hand.state = 'closed';
-            triggerCameraGrab(hand.x, hand.y);
+            triggerCameraGrab(hand.x, hand.y, index);
           }
         } else if (openness >= HAND_OPEN_EXIT) {
           hand.openFrames += 1;
@@ -2279,22 +3443,27 @@
   }
 
   function hideHandCursors() {
-    camera.cursors.forEach((cursor) => cursor.classList.remove('is-visible'));
+    camera.cursors.forEach((cursor) => cursor.classList.remove('is-visible', 'is-scan-warning'));
   }
 
   function clearHandCursors() {
     camera.cursors.forEach((cursor) => {
-      cursor.classList.remove('is-visible', 'is-pinching', 'is-grabbing');
+      cursor.classList.remove('is-visible', 'is-pinching', 'is-grabbing', 'is-scan-warning');
     });
   }
 
-  function triggerCameraGrab(x, y) {
-    resolveGrab(x, y, 'camera');
+  function triggerCameraGrab(x, y, handIndex = null) {
+    resolveGrab(x, y, 'camera', handIndex);
   }
 
   // ---------------------------------------------------------------------------
   // Round flow
   // ---------------------------------------------------------------------------
+  function currentComboWindow() {
+    const cfg = currentConfig();
+    return cfg.comboWindow + (run.costume && run.costume.skillId === 'combo' ? 0.8 : 0);
+  }
+
   function updateGame(dt) {
     run.elapsed += dt;
     run._lastDt = dt;
@@ -2308,7 +3477,7 @@
       run.comboLeft -= dt;
       if (els.comboBadge && !els.comboBadge.hidden) {
         const cfg = currentConfig();
-        const ratio = clamp(run.comboLeft / cfg.comboWindow, 0, 1);
+        const ratio = clamp(run.comboLeft / currentComboWindow(), 0, 1);
         els.comboBadge.style.setProperty('--combo-left', String(ratio));
         els.comboBadge.classList.toggle('is-cooling', run.comboLeft <= 1.1);
       }
@@ -2321,6 +3490,7 @@
     updateSpawns(dt);
     updateFruits(dt);
     updateEffects(dt);
+    updateDangerScan();
     updateCameraAutoPause();
   }
 
@@ -2345,8 +3515,80 @@
     }
   }
 
+  function durianNearPoint(point, scale = 1.7) {
+    if (!point) return false;
+    return run.fruits.some((fruit) => {
+      if (fruit.type !== 'durian' || !fruit.hittable) return false;
+      return Math.hypot(fruit.x - point.x, fruit.y - point.y) <= fruit.r * scale;
+    });
+  }
+
+  function updateDangerScan() {
+    const active = run.phase === 'playing' && run.costume && run.costume.skillId === 'scan';
+    if (!active) {
+      if (els.pointer) els.pointer.classList.remove('is-scan-warning');
+      camera.cursors.forEach((cursor) => cursor.classList.remove('is-scan-warning'));
+      return;
+    }
+    if (app.mode === 'camera') {
+      camera.cursors.forEach((cursor, index) => {
+        const hand = camera.hands.get(index);
+        const visible = cursor.classList.contains('is-visible') && hand;
+        const danger = visible && durianNearPoint({ x: hand.x, y: hand.y });
+        cursor.classList.toggle('is-scan-warning', Boolean(danger));
+      });
+      if (els.pointer) els.pointer.classList.remove('is-scan-warning');
+    } else {
+      const danger = run.pointerDown || input.lastPoint ? durianNearPoint(input.lastPoint) : false;
+      if (els.pointer) els.pointer.classList.toggle('is-scan-warning', Boolean(danger));
+      camera.cursors.forEach((cursor) => cursor.classList.remove('is-scan-warning'));
+    }
+  }
+
   function currentConfig() {
     return difficultyConfig(app.difficulty);
+  }
+
+  function rollWaveTypes(count, durianChance, intro) {
+    const types = [];
+    for (let i = 0; i < count; i += 1) {
+      types.push(Math.random() < durianChance ? 'durian' : 'orange');
+    }
+    return types;
+  }
+
+  function applyCostumeWaveTypes(types, intro) {
+    if (intro || !run.costume) return types;
+    const state = run.skillState;
+    if (run.costume.skillId === 'popcorn' && state && state.popcornReady > 0 && types.includes('durian')) {
+      const index = types.indexOf('durian');
+      types[index] = 'popcorn';
+      state.popcornReady -= 1;
+      state.popcornUsed += 1;
+      showSkillAlert('爆米花桶出现 · 抓中 +3', 'good', 1000);
+      updateSkillChip();
+    }
+    return types;
+  }
+
+  function spawnWaveNow(types, intro) {
+    const wave = {
+      id: ++run.waveSeq,
+      types: types.slice(),
+      intro: Boolean(intro),
+      hasDurian: types.includes('durian'),
+      hasOrange: types.includes('orange'),
+      duriansSpawned: types.filter((type) => type === 'durian').length,
+      duriansSafe: 0,
+      duriansCaught: 0,
+      orangesCaught: 0,
+      firstOrangeCaught: false,
+      treasureAwarded: false
+    };
+    if (!run.waveMap) run.waveMap = new Map();
+    run.waveMap.set(wave.id, wave);
+    for (const type of types) spawnFruit(type, { intro, waveId: wave.id });
+    return wave;
   }
 
   function spawnWave(options = {}) {
@@ -2355,19 +3597,24 @@
     const wanted = Number.isFinite(options.count) ? options.count : randInt(WAVE_COUNT_MIN, WAVE_COUNT_MAX);
     const count = clamp(Math.round(wanted), WAVE_COUNT_MIN, WAVE_COUNT_MAX);
     const durianChance = intro ? 0 : clamp(Number.isFinite(options.durianChance) ? options.durianChance : cfg.durianRatio / 100, 0, 1);
-    // Every wave is independent: 3-5 fruits, each fruit's type rolled separately.
-    for (let i = 0; i < count; i += 1) {
-      const type = Math.random() < durianChance ? 'durian' : 'orange';
-      spawnFruit(type, { intro });
+    const types = applyCostumeWaveTypes(rollWaveTypes(count, durianChance, intro), intro);
+    // The harbour commander gets a 0.8 s pre-wave warning for the first three
+    // post-warm-up waves that actually contain a durian. The wave is queued
+    // and spawned by updateSpawns when the warning finishes.
+    if (!intro && run.costume && run.costume.skillId === 'warning' && types.includes('durian') && run.skillState.warningWaves < 3) {
+      run.skillState.warningWaves += 1;
+      run.pendingWave = { types, left: 0.8 };
+      showSkillAlert('前方有刺 · 榴莲波 0.8 秒后出现', 'warning', 800);
+      updateSkillChip();
+      return 'pending';
     }
-    return count;
+    spawnWaveNow(types, intro);
+    return 'spawned';
   }
 
   function updateSpawns(dt) {
     const cfg = currentConfig();
     if (run.elapsed < INTRO_SECONDS) {
-      // The first ten seconds remain the safe, slow orange-only warm-up, but
-      // its waves, counts and positions are now random instead of scheduled.
       run.waveTimer -= dt;
       if (run.waveTimer <= 0) {
         spawnWave({ intro: true, count: randInt(WAVE_COUNT_MIN, WAVE_COUNT_MAX) });
@@ -2381,10 +3628,22 @@
       toast('热身结束 · 水果随机成波出现', 1700);
       audio.warn(10);
     }
+    if (run.pendingWave) {
+      run.pendingWave.left -= dt;
+      if (run.pendingWave.left <= 0) {
+        const pending = run.pendingWave;
+        run.pendingWave = null;
+        hideSkillAlert();
+        spawnWaveNow(pending.types, false);
+        run.waveTimer = rand(cfg.waveMin, cfg.waveMax);
+        updateSkillChip();
+      }
+      return;
+    }
     run.waveTimer -= dt;
     if (run.waveTimer <= 0) {
-      spawnWave({ intro: false, count: randInt(WAVE_COUNT_MIN, WAVE_COUNT_MAX), durianChance: cfg.durianRatio / 100 });
-      run.waveTimer = rand(cfg.waveMin, cfg.waveMax);
+      const result = spawnWave({ intro: false, count: randInt(WAVE_COUNT_MIN, WAVE_COUNT_MAX), durianChance: cfg.durianRatio / 100 });
+      if (result !== 'pending') run.waveTimer = rand(cfg.waveMin, cfg.waveMax);
     }
   }
 
@@ -2403,11 +3662,13 @@
 
   function spawnFruit(type, options = {}) {
     const intro = Boolean(options.intro);
+    const isDurian = type === 'durian';
+    const isPopcorn = type === 'popcorn';
     const S = currentSpeedMultiplier();
     const { min, max } = spanSafeX();
     const startX = rand(min, max);
-    let dir = Math.random() < 0.5 ? -1 : 1;
-    const driftAmount = intro ? rand(90, 240) : rand(130, type === 'durian' ? 300 : 380);
+    const dir = Math.random() < 0.5 ? -1 : 1;
+    const driftAmount = intro ? rand(90, 240) : rand(130, isDurian ? 300 : 380);
     let drift = driftAmount * dir;
     let endX = clamp(startX + drift, min, max);
     if (Math.abs(endX - startX) < (intro ? 80 : 130)) {
@@ -2416,13 +3677,13 @@
         endX = startX < 540 ? startX + (intro ? 110 : 170) : startX - (intro ? 110 : 170);
       }
     }
-    const isDurian = type === 'durian';
     const T0 = intro ? rand(1.85, 2.05) : (isDurian ? rand(1.75, 2.0) : rand(1.6, 1.85));
     const T = clamp(T0 / S, 1.08, intro ? 2.6 : (isDurian ? 2.5 : 2.2));
     const h = intro ? rand(780, 980) : (isDurian ? rand(930, 1150) : rand(860, 1100));
     const fruit = {
       id: ++fruitSeq.value,
-      type: isDurian ? 'durian' : 'orange',
+      type: isDurian ? 'durian' : (isPopcorn ? 'popcorn' : 'orange'),
+      waveId: Number.isFinite(options.waveId) ? options.waveId : null,
       startX,
       endX,
       startY: 1720,
@@ -2431,12 +3692,13 @@
       h,
       T,
       age: 0,
-      r: isDurian ? 108 : 96,
-      hitScale: isDurian ? 0.92 : 1.12,
+      r: isDurian ? 108 : 100,
+      hitScale: isDurian ? 0.92 : 1.14,
       wobble: rand(0, Math.PI * 2),
       active: true,
       hittable: false,
       opacity: 1,
+      safe: false,
       intro
     };
     run.fruits.push(fruit);
@@ -2457,10 +3719,34 @@
       } else {
         fruit.hittable = false;
         fruit.opacity = Math.max(0, 1 - (fruit.age - fruit.T) / 0.15);
+        if (!fruit.safe) {
+          fruit.safe = true;
+          onFruitSafelyFell(fruit);
+        }
       }
       if (fruit.age <= fruit.T + 0.16) alive.push(fruit);
     }
     run.fruits = alive;
+  }
+
+  function maybeAwardTreasure(wave) {
+    if (!wave || !run.costume || run.costume.skillId !== 'treasure' || !run.skillState) return;
+    if (wave.treasureAwarded || !wave.hasDurian || !wave.hasOrange) return;
+    if (wave.orangesCaught < 1 || wave.duriansSpawned < 1 || wave.duriansSafe < wave.duriansSpawned) return;
+    if (run.skillState.treasureBonus >= 5) return;
+    wave.treasureAwarded = true;
+    run.skillState.treasureBonus += 1;
+    addSkillScore(1, W / 2, 820, '金币 +1');
+    showSkillAlert('险中夺宝 · 金币 +1', 'good', 900);
+    updateSkillChip();
+  }
+
+  function onFruitSafelyFell(fruit) {
+    if (!run.costume || !fruit.waveId || !run.waveMap) return;
+    const wave = run.waveMap.get(fruit.waveId);
+    if (!wave) return;
+    if (fruit.type === 'durian') wave.duriansSafe += 1;
+    maybeAwardTreasure(wave);
   }
 
   function updateEffects(dt) {
@@ -2488,7 +3774,99 @@
     run.floaters = run.floaters.filter((f) => f.age < f.life);
   }
 
-  function resolveGrab(x, y, source = 'screen') {
+  function effectiveDurianPenalty() {
+    const cfg = currentConfig();
+    const reduction = run.costume && run.costume.skillId === 'lenient' ? 2 : 0;
+    return Math.max(0, cfg.penalty - reduction);
+  }
+
+  function activeMitigation(hasDurian) {
+    if (!hasDurian || !run.costume || !run.skillState) return null;
+    const state = run.skillState;
+    if (run.costume.skillId === 'lightning' && state.lightningAvailable) return 'lightning';
+    if (run.costume.skillId === 'save' && state.saveAvailable) return 'save';
+    if (run.costume.skillId === 'shield' && state.shields > 0) return 'shield';
+    return null;
+  }
+
+  function applyOrangeSkill(fruit) {
+    if (!run.costume || !run.skillState) return;
+    const skill = run.costume.skillId;
+    const state = run.skillState;
+    const count = run.orangeTotal;
+    const wave = fruit.waveId && run.waveMap ? run.waveMap.get(fruit.waveId) : null;
+    let bonus = 0;
+    let label = '';
+    if (skill === 'rescue' && fruit.T > 0 && fruit.age / fruit.T > 0.5) {
+      state.rescued += 1;
+      if (state.rescued % 4 === 0 && state.rescueBonus < 4) {
+        bonus = 1;
+        state.rescueBonus += 1;
+        label = '救回 +1';
+      }
+    } else if (skill === 'juice' && count % 6 === 0 && state.juiceBottles < 6) {
+      bonus = 1;
+      state.juiceBottles += 1;
+      label = '橘汁 +1';
+    } else if (skill === 'captain' && run.elapsed >= INTRO_SECONDS && wave && !wave.firstOrangeCaught) {
+      wave.firstOrangeCaught = true;
+      if (state.captainBonus < 8) {
+        bonus = 1;
+        state.captainBonus += 1;
+        label = '首捞 +1';
+      }
+    } else if (skill === 'mail') {
+      const rewards = { 8: 2, 16: 3, 24: 4 };
+      if (rewards[count]) {
+        bonus = rewards[count];
+        state.mailDelivered += 1;
+        label = `信件 +${bonus}`;
+      } else if (count > 24 && count % 8 === 0) {
+        bonus = 3;
+        state.mailDelivered += 1;
+        label = '急件 +3';
+      }
+    } else if (skill === 'disco') {
+      if (state.discoRemaining > 0) {
+        bonus = 2;
+        state.discoRemaining -= 1;
+        label = '聚光 +2';
+        if (state.discoRemaining <= 0) {
+          state.discoProgress = 0;
+          setDiscoGlow(false);
+          updateSkillChip();
+        }
+      } else {
+        state.discoProgress += 1;
+        if (state.discoProgress >= 5) {
+          state.discoProgress = 0;
+          state.discoRemaining = 4;
+          setDiscoGlow(true);
+          showSkillAlert('全场聚光 · 接下来 4 颗双倍', 'good', 900);
+        }
+      }
+    }
+    if (skill === 'popcorn' && count > 0 && count % 8 === 0 && state.popcornUsed + state.popcornReady < 3) {
+      state.popcornReady += 1;
+      showSkillAlert('爆米花已备好 · 下一波榴莲变爆米花', 'good', 1000);
+      updateSkillChip();
+    }
+    if (skill === 'save' && count >= 10 && !state.saveAvailable && state.saveUsed === 0) {
+      state.saveAvailable = true;
+      showSkillAlert('关键扑救就绪 · 可挡一次榴莲', 'good', 1000);
+    }
+    if (skill === 'shield' && count >= 20 && !state.shield20Added && state.shields < 2) {
+      state.shield20Added = true;
+      state.shields += 1;
+      showSkillAlert('第二面鼓盾已获得', 'good', 1000);
+    }
+    if (bonus > 0) {
+      addSkillScore(bonus, fruit.x, fruit.y - 56, label);
+    }
+    updateSkillChip();
+  }
+
+  function resolveGrab(x, y, source = 'screen', handIndex = null) {
     if (run.phase !== 'playing' || anyOverlayOpen() || app.screen !== null) return;
     const cfg = currentConfig();
     if (source === 'screen') {
@@ -2516,55 +3894,148 @@
       if (source === 'screen') addPointerShake();
       return;
     }
+    const hasDurian = candidates.some((fruit) => fruit.type === 'durian');
+    const mitigation = activeMitigation(hasDurian);
     const groups = groupCandidates(candidates);
+    const scoredIds = new Set();
     let gained = 0;
-    let failure = false;
-    const scored = [];
-    for (const group of groups) {
-      if (group.some((fruit) => fruit.type === 'durian')) {
-        failure = true;
-        continue;
+    let popcornGained = 0;
+    let comboBefore = run.combo;
+    const scoreOrange = (fruit) => {
+      if (fruit.type !== 'orange' || fruit.hittable === false) return;
+      fruit.hittable = false;
+      gained += 1;
+      run.orangeTotal = (run.orangeTotal || 0) + 1;
+      if (run.elapsed < INTRO_SECONDS) run.introOrangeCount += 1;
+      if (currentSpeedMultiplier() >= 1.5) run.lateSpeedPicks += 1;
+      scoredIds.add(fruit.id);
+      addOrangeSplash(fruit.x, fruit.y);
+      const wave = fruit.waveId && run.waveMap ? run.waveMap.get(fruit.waveId) : null;
+      if (wave) {
+        wave.orangesCaught += 1;
+        maybeAwardTreasure(wave);
       }
-      for (const fruit of group) {
-        if (fruit.type !== 'orange') continue;
-        fruit.hittable = false;
-        gained += 1;
-        scored.push(fruit);
-        addOrangeSplash(fruit.x, fruit.y);
+      applyOrangeSkill(fruit);
+    };
+    const scorePopcorn = (fruit) => {
+      if (fruit.type !== 'popcorn' || fruit.hittable === false) return;
+      fruit.hittable = false;
+      popcornGained += 1;
+      scoredIds.add(fruit.id);
+      addSplat(fruit.x, fruit.y, { count: 8, radius: 82, colors: ['#f4d36b', '#f8e1a3', '#b95b25'] });
+      addSkillScore(3, fruit.x, fruit.y - 48, '爆米花 +3', '#a67c1d');
+      showSkillAlert('爆米花桶 +3 分', 'good', 800);
+    };
+    if (hasDurian && !mitigation) {
+      // Preserve the original rule: if a group contains a durian, that group
+      // is a failure; unrelated safe groups still score their oranges.
+      for (const group of groups) {
+        if (group.some((fruit) => fruit.type === 'durian')) continue;
+        group.forEach((fruit) => {
+          if (fruit.type === 'orange') scoreOrange(fruit);
+          else if (fruit.type === 'popcorn') scorePopcorn(fruit);
+        });
       }
+    } else {
+      candidates.forEach((fruit) => {
+        if (fruit.type === 'orange') scoreOrange(fruit);
+        else if (fruit.type === 'popcorn') scorePopcorn(fruit);
+      });
     }
-    if (gained > 0) {
+    if (gained > 0 || popcornGained > 0) {
       run.score += gained;
-      run.combo += gained;
-      run.comboLeft = cfg.comboWindow;
-      run.maxCombo = Math.max(run.maxCombo, run.combo);
+      if (gained > 0) {
+        run.combo += gained;
+        const comboWindow = currentComboWindow();
+        run.comboLeft = comboWindow;
+        run.maxCombo = Math.max(run.maxCombo, run.combo);
+        if (run.costume && run.costume.skillId === 'multi' && gained >= 2 && run.skillState.multiBonus < 5) {
+          run.skillState.multiBonus += 1;
+          addSkillScore(1, x, y - 70, '二垒安打 +1');
+        }
+        if (run.costume && run.costume.skillId === 'combo') {
+          const beforeMilestone = Math.floor(comboBefore / 6);
+          const afterMilestone = Math.floor(run.combo / 6);
+          const gainedMilestones = Math.max(0, afterMilestone - beforeMilestone);
+          const points = Math.min(gainedMilestones * 2, Math.max(0, 10 - run.skillState.comboBonus));
+          if (points > 0) {
+            run.skillState.comboBonus += points;
+            addSkillScore(points, x, y - 96, `连击 +${points}`);
+          }
+        }
+        updateComboUi(true);
+      }
       updateHud();
-      updateComboUi(true);
       bumpScoreHud();
-      addFloater(x, y - 38, `+${gained}`, gained > 1 ? 132 : 104);
-      if (!failure) audio.hit(gained);
+      if (gained > 0) addFloater(x, y - 38, `+${gained}`, gained > 1 ? 132 : 104);
+      if (!hasDurian || mitigation) audio.hit(gained || popcornGained);
     }
-    if (scored.length) {
-      const ids = new Set(scored.map((fruit) => fruit.id));
-      run.fruits = run.fruits.filter((fruit) => !ids.has(fruit.id));
+    if (source === 'camera' && Number.isInteger(handIndex) && gained > 0) {
+      run.handGrabCount[handIndex] = (run.handGrabCount[handIndex] || 0) + gained;
     }
-    if (failure) {
+    if (hasDurian) {
+      run.durianHits += 1;
+    }
+    if (hasDurian && !mitigation) {
       const durian = candidates.find((fruit) => fruit.type === 'durian');
-      const actualPenalty = Math.min(run.score, cfg.penalty);
+      const actualPenalty = Math.min(run.score, effectiveDurianPenalty());
       if (actualPenalty > 0) {
         run.score -= actualPenalty;
         updateHud();
       }
       run.penaltyTaken = actualPenalty;
+      run.penaltyTotal += actualPenalty;
       run.combo = 0;
       run.comboLeft = 0;
+      run.skillState.saveAvailable = false;
+      setDiscoGlow(false);
       updateComboUi();
       if (durian) {
         addDurianImpact(durian.x, durian.y);
         if (actualPenalty > 0) addFloater(durian.x, durian.y - 80, `-${actualPenalty}`, 116, '#8d2e27');
       }
+      run.fruits = run.fruits.filter((fruit) => !scoredIds.has(fruit.id));
       endRound('durian');
+      return;
     }
+    if (hasDurian && mitigation) {
+      const durian = candidates.find((fruit) => fruit.type === 'durian');
+      run.combo = 0;
+      run.comboLeft = 0;
+      run.skillState.saveAvailable = false;
+      if (mitigation === 'lightning') {
+        run.skillState.lightningAvailable = false;
+        const extra = candidates.filter((fruit) => fruit.type === 'durian').length;
+        if (extra > 0) {
+          addSkillScore(extra, x, y - 118, `点刺成橘 +${extra}`, '#7c895d');
+        }
+        showSkillAlert('闪电救场 · 榴莲变橘子', 'good', 1000);
+      } else if (mitigation === 'save') {
+        run.skillState.saveUsed = 1;
+        const actualPenalty = Math.min(run.score, effectiveDurianPenalty());
+        if (actualPenalty > 0) {
+          run.score -= actualPenalty;
+          run.penaltyTotal += actualPenalty;
+          run.penaltyTaken = actualPenalty;
+          addFloater(durian ? durian.x : x, (durian ? durian.y : y) - 80, `-${actualPenalty}`, 100, '#8d2e27');
+        }
+        showSkillAlert(`关键扑救 · 继续游戏${actualPenalty ? ` · -${actualPenalty}` : ''}`, 'save', 1100);
+      } else if (mitigation === 'shield') {
+        run.skillState.shields -= 1;
+        showSkillAlert('重鼓护场 · 免罚救场', 'good', 1000);
+      }
+      run.fruits = run.fruits.filter((fruit) => !candidates.includes(fruit));
+      updateComboUi();
+      updateHud();
+      updateSkillChip();
+      return;
+    }
+    // No failure: remove all touched fruit.
+    if (scoredIds.size) {
+      run.fruits = run.fruits.filter((fruit) => !scoredIds.has(fruit.id));
+    }
+    setDiscoGlow(run.skillState && run.skillState.discoRemaining > 0);
+    updateSkillChip();
   }
 
   function groupCandidates(candidates) {
@@ -2772,10 +4243,16 @@
     setStagePlayingClass(false);
     hidePointer();
     hideHandCursors();
+    if (els.pointer) els.pointer.classList.remove('is-scan-warning');
+    camera.cursors.forEach((cursor) => cursor.classList.remove('is-scan-warning'));
     setHidden(els.playStatus, true);
     updateHud(true);
     audio.stopMusic();
     audio.stopOrangeBurst();
+    setDiscoGlow(false);
+    hideSkillAlert();
+    if (els.pointer) els.pointer.classList.remove('is-scan-warning');
+    camera.cursors.forEach((cursor) => cursor.classList.remove('is-scan-warning'));
     if (reason === 'durian') {
       audio.failure();
       if (!settings.reduceMotion) stage.classList.add('is-shaking');
@@ -2785,7 +4262,50 @@
     updateBrowserTitle('捏橘子 · 本局结束');
   }
 
+  function finalizeRunScore() {
+    if (run.scoreFinalized) return;
+    run.scoreFinalized = true;
+    if (run.score < 0) run.score = 0;
+    if (run.costume && run.costume.skillId === 'farmer') {
+      const before = run.score;
+      const after = Math.max(0, Math.round(before * 1.05));
+      run.farmerBonus = after - before;
+      run.score = after;
+    }
+    run.finalScore = Math.max(0, Math.round(run.score));
+    run.pointsEarned = run.finalScore;
+  }
+
+  function awardRunPoints(record) {
+    if (!record) return false;
+    if (mascots.lastRunId === record.runId) return true;
+    const earned = Math.max(0, Math.floor(safeNumber(record.pointsEarned, record.score)));
+    const stats = updateAchievementStats(mascots.stats, run, record);
+    const base = {
+      ...mascots,
+      points: mascots.points + earned,
+      stats,
+      lastRunId: record.runId
+    };
+    const evaluated = evaluateUnlockedAchievements(base, {
+      run,
+      record,
+      stats,
+      profile: base
+    });
+    const saved = persistMascots(evaluated.profile);
+    if (saved) {
+      run.newAchievements = evaluated.newly;
+      updateWalletUI();
+      updateHomeUI();
+      updateAchievementBadges();
+      if (app.screen === 'result') renderResultAchievements();
+    }
+    return saved;
+  }
+
   function finishRound() {
+    finalizeRunScore();
     run.phase = 'result';
     app.screen = 'result';
     setHudVisible(false);
@@ -2811,10 +4331,16 @@
     run.record = {
       runId: run.runId,
       nickname: player.nickname,
-      score: run.score,
+      score: run.finalScore,
       reason: run.endReason === 'durian' ? 'durian' : 'time',
       mode: app.mode,
       difficulty: app.difficulty,
+      board: run.board,
+      costumeId: run.costumeId,
+      costumeName: run.costume ? run.costume.name : '红披风',
+      kingdom: run.costume ? run.costume.kingdom : 'orange',
+      pointsEarned: run.pointsEarned,
+      skillBonus: run.skillBonus,
       endedAt: new Date().toISOString()
     };
     return run.record;
@@ -2824,36 +4350,45 @@
     if (app.resultSaved) return true;
     const record = createResultRecord();
     const previousBest = store.best ? store.best.score : null;
-    const saved = saveRecord(record);
-    app.resultSaved = saved;
+    const recordSaved = saveRecord(record);
+    run.recordSaved = recordSaved;
+    run.newRecord = recordSaved && (previousBest === null || record.score > previousBest);
+    run.realNewRecord = recordSaved && previousBest !== null && record.score > previousBest;
+    const pointsSaved = recordSaved ? awardRunPoints(record) : false;
+    app.resultSaved = recordSaved && pointsSaved;
     app.lastResultRecord = record;
-    run.recordSaved = saved;
-    run.newRecord = saved && (previousBest === null || record.score > previousBest);
     renderResultSaveState();
-    return saved;
+    return app.resultSaved;
   }
 
   function renderResultSaveState() {
     const errorBox = $('#result-save-error');
     if (!errorBox) return;
     errorBox.hidden = app.resultSaved;
+    if (!app.resultSaved) {
+      const label = errorBox.querySelector('span');
+      if (label) label.textContent = '成绩或积分暂时没有保存上，本局分数还在。';
+    }
   }
 
   function retrySave() {
     if (!run.record) return;
     const previousBest = store.best ? store.best.score : null;
-    const saved = saveRecord(run.record);
+    const recordSaved = saveRecord(run.record);
+    run.recordSaved = recordSaved;
+    run.newRecord = recordSaved && (previousBest === null || run.record.score > previousBest);
+    run.realNewRecord = recordSaved && previousBest !== null && run.record.score > previousBest;
+    const pointsSaved = recordSaved ? awardRunPoints(run.record) : false;
+    const saved = recordSaved && pointsSaved;
     app.resultSaved = saved;
-    run.recordSaved = saved;
-    run.newRecord = saved && (previousBest === null || run.record.score > previousBest);
     renderResultSaveState();
     if (saved) {
       fillResultScreen({ playSound: true });
       renderAllBoards();
-      toast('成绩已保存');
+      toast('成绩与积分已保存');
       audio.button();
     } else {
-      toast('仍然无法保存，请检查浏览器存储权限');
+      toast('成绩或积分仍然无法保存，请检查浏览器存储权限');
       audio.error();
     }
   }
@@ -2866,18 +4401,34 @@
     stamp.textContent = fail ? 'GAME OVER' : 'TIME UP';
     stamp.classList.toggle('is-fail', fail);
     const cfg = difficultyConfig(record.difficulty || app.difficulty);
+    const boardLabel = record.board === 'mascot' ? '吉祥物榜' : '经典榜';
     $('#result-headline').textContent = fail ? '抓到榴莲了！' : '时间到！';
     if (fail) {
-      $('#result-desc').textContent = run.penaltyTaken > 0
-        ? `榴莲爆炸，本局结束。难度惩罚 −${run.penaltyTaken} 分。`
+      $('#result-desc').textContent = run.penaltyTotal > 0
+        ? `榴莲爆炸，本局结束。本局累计扣分 −${run.penaltyTotal} 分。`
         : '榴莲爆炸，本局结束。';
     } else {
       $('#result-desc').textContent = '你坚持完了 60 秒。';
     }
-    $('#result-mode').textContent = `${cfg.name} · ${record.mode === 'camera' ? '摄像头模式' : '屏幕模式'}`;
+    $('#result-mode').textContent = `${cfg.name} · ${record.mode === 'camera' ? '摄像头模式' : '屏幕模式'} · ${boardLabel}`;
     $('#result-reason-label').textContent = fail
-      ? (run.penaltyTaken > 0 ? `榴莲 · −${run.penaltyTaken}` : '榴莲结束')
+      ? (run.penaltyTotal > 0 ? `榴莲 · −${run.penaltyTotal}` : '榴莲结束')
       : '60 秒完成';
+    if (els.resultPoints) els.resultPoints.textContent = `+${record.pointsEarned}`;
+    if (els.resultWallet) els.resultWallet.textContent = String(mascots.points);
+    if (els.resultCostume) {
+      const costume = COSTUMES[record.costumeId] || currentCostume();
+      els.resultCostume.textContent = `${costume.kingName} · ${costume.name}`;
+    }
+    if (els.resultSkill) {
+      const costume = COSTUMES[record.costumeId] || currentCostume();
+      const bits = [`服装「${costume.name}」· ${costume.skillName}`];
+      if (run.skillBonus > 0) bits.push(`技能加分 +${run.skillBonus}`);
+      if (run.farmerBonus > 0) bits.push(`丰收结算 +${run.farmerBonus}`);
+      if (run.penaltyTotal > 0) bits.push(`榴莲扣分 −${run.penaltyTotal}`);
+      els.resultSkill.textContent = bits.join(' · ');
+      els.resultSkill.hidden = false;
+    }
     if (els.resultCombo) els.resultCombo.textContent = `最高连击 ×${run.maxCombo}`;
     $('#result-art-burst').hidden = fail;
     $('#result-art-durian').hidden = !fail;
@@ -2888,7 +4439,7 @@
     if (els.resultPlayer) els.resultPlayer.textContent = record.nickname;
     if (els.resultRank) {
       if (!app.resultSaved) {
-        els.resultRank.textContent = '成绩待保存';
+        els.resultRank.textContent = '成绩或积分待保存';
       } else {
         const rankIndex = store.records.findIndex((item) => item.runId === record.runId);
         els.resultRank.textContent = rankIndex >= 0 ? `本机第 ${rankIndex + 1} 名` : '未进本机前 20';
@@ -2905,6 +4456,7 @@
     }
     animateResultScore(record.score);
     renderResultSaveState();
+    renderResultAchievements();
     if (options.playSound && !fail && isNew && !settings.reduceMotion) {
       spawnConfetti();
     }
@@ -2978,12 +4530,14 @@
 
   function showPointer(point) {
     if (!els.pointer) return;
+    input.lastPoint = { x: point.x, y: point.y };
     updatePointerPosition(point);
     els.pointer.classList.add('is-visible');
   }
 
   function hidePointer() {
-    if (els.pointer) els.pointer.classList.remove('is-visible', 'is-pinching');
+    input.lastPoint = null;
+    if (els.pointer) els.pointer.classList.remove('is-visible', 'is-pinching', 'is-scan-warning');
   }
 
   function resetCursors() {
@@ -3111,8 +4665,10 @@
     drawShadows();
     const oranges = run.fruits.filter((fruit) => fruit.type === 'orange');
     const durians = run.fruits.filter((fruit) => fruit.type === 'durian');
+    const popcorns = run.fruits.filter((fruit) => fruit.type === 'popcorn');
     for (const fruit of oranges) drawOrange(fruit);
     for (const fruit of durians) drawDurian(fruit);
+    for (const fruit of popcorns) drawPopcorn(fruit);
     drawSplats(true);
     drawSplashes();
     drawBursts();
@@ -3191,6 +4747,71 @@
       ctx.arc(fruit.x, fruit.y, 110, 0, Math.PI * 2);
       ctx.fill();
     }
+    ctx.restore();
+  }
+
+  function drawPopcorn(fruit) {
+    const bob = Math.sin(fruit.age * 7 + fruit.wobble) * 2;
+    const jitterX = Math.sin(fruit.age * 13 + fruit.wobble) * 1.3;
+    const x = fruit.x + jitterX;
+    const y = fruit.y + bob;
+    ctx.save();
+    ctx.globalAlpha = fruit.opacity;
+    // shadow / glow
+    ctx.fillStyle = 'rgba(58, 52, 46, 0.13)';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 84, 66, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // bucket body
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.sin(fruit.age * 3 + fruit.wobble) * 0.06);
+    ctx.fillStyle = '#f8f3e8';
+    ctx.strokeStyle = '#3a342e';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-64, -38);
+    ctx.lineTo(64, -38);
+    ctx.lineTo(48, 76);
+    ctx.lineTo(-48, 76);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // red stripes
+    ctx.fillStyle = '#c94c3b';
+    for (let i = -1; i <= 1; i += 1) {
+      ctx.beginPath();
+      ctx.moveTo(i * 30 - 10, -35);
+      ctx.lineTo(i * 30 + 10, -35);
+      ctx.lineTo(i * 30 + 7, 73);
+      ctx.lineTo(i * 30 - 7, 73);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // rim
+    ctx.fillStyle = '#f4d36b';
+    ctx.beginPath();
+    ctx.ellipse(0, -42, 70, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // popcorn kernels
+    const kernels = [
+      [-38, -56, 14], [-14, -66, 15], [14, -58, 14], [38, -66, 13],
+      [-26, -78, 12], [4, -84, 13], [28, -80, 11]
+    ];
+    for (const [kx, ky, kr] of kernels) {
+      ctx.fillStyle = '#fff4d2';
+      ctx.beginPath();
+      ctx.arc(kx, ky, kr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#b95b25';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+    // shine
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.fillRect(-53, -18, 7, 25);
+    ctx.restore();
     ctx.restore();
   }
 
@@ -3332,6 +4953,60 @@
     $('#btn-confirm-cancel').addEventListener('click', () => { audio.button(); confirmNo(); });
     $('#btn-confirm-ok').addEventListener('click', () => { audio.button(); confirmYes(); });
     $('#btn-clear-board').addEventListener('click', () => { audio.button(); openClearBoardConfirm(); });
+    els.boardTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (!tab.dataset.board) return;
+        app.boardTab = tab.dataset.board;
+        audio.button();
+        renderLeaderboard();
+      });
+    });
+    els.costumeTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        audio.button();
+        setCostumeTab(tab.dataset.kingdom);
+      });
+    });
+    if (els.costumeGrid) {
+      els.costumeGrid.addEventListener('click', (event) => {
+        const card = event.target.closest('[data-costume-id]');
+        if (!card) return;
+        app.costumeSelected = card.dataset.costumeId;
+        handleCostumeCardSecret(card.dataset.costumeId);
+        audio.button();
+        renderCostumeScreen();
+      });
+    }
+    if (els.costumeAction) {
+      els.costumeAction.addEventListener('click', () => {
+        audio.ensure();
+        buyOrEquipSelectedCostume();
+      });
+    }
+    if (els.achievementTabs) {
+      els.achievementTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          app.achievementTab = tab.dataset.achCat || 'all';
+          audio.button();
+          renderAchievementsScreen();
+        });
+      });
+    }
+    document.addEventListener('click', (event) => {
+      const claim = event.target.closest('[data-claim-ach]');
+      if (claim) {
+        event.preventDefault();
+        audio.ensure();
+        claimAchievementIds([claim.dataset.claimAch]);
+        return;
+      }
+      const claimAll = event.target.closest('#result-claim-all, #achievements-claim-all');
+      if (claimAll) {
+        event.preventDefault();
+        audio.ensure();
+        claimAllAchievements();
+      }
+    });
     $('#btn-settings-done').addEventListener('click', () => { audio.button(); closeSettings(); });
     $('#result-save-retry') && $('#result-save-retry').addEventListener('click', retrySave);
 
@@ -3373,6 +5048,10 @@
           showScreen('tutorial', { pendingStart: false });
         } else if (kind === 'difficulty') {
           showScreen('difficulty');
+        } else if (kind === 'costumes') {
+          openCostumes();
+        } else if (kind === 'achievements') {
+          openAchievements();
         }
         return;
       }
@@ -3384,6 +5063,8 @@
         else if (what === 'leaderboard') closeLeaderboard();
         else if (what === 'settings') closeSettings();
         else if (what === 'difficulty') showScreen('home');
+        else if (what === 'costumes') closeCostumes();
+        else if (what === 'achievements') closeAchievements();
         else if (what === 'camera') closeCameraOverlay();
         return;
       }
@@ -3448,6 +5129,8 @@
       if (app.screen === 'settings') { event.preventDefault(); audio.button(); closeSettings(); return; }
       if (app.screen === 'tutorial') { event.preventDefault(); audio.button(); showScreen('home'); return; }
       if (app.screen === 'difficulty') { event.preventDefault(); audio.button(); showScreen('home'); return; }
+      if (app.screen === 'costumes') { event.preventDefault(); audio.button(); closeCostumes(); return; }
+      if (app.screen === 'achievements') { event.preventDefault(); audio.button(); closeAchievements(); return; }
       if (run.phase === 'playing') { event.preventDefault(); pauseGame('manual'); return; }
     }
     if (key === ' ' || key === 'Spacebar') {

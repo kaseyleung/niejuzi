@@ -32,6 +32,7 @@ asset_files = [
     'audio/bgm.mp3', 'audio/failure.mp3', 'audio/victory-cheer.mp3', 'audio/orange-burst.mp3',
     'fonts/fusion-pixel-12px-proportional-zh_hans.woff2'
 ]
+asset_files += [f'costumes/{p.name}' for p in sorted((ROOT / 'assets' / 'costumes').glob('*.webp'))]
 for rel in asset_files:
     path = ROOT / 'assets' / rel
     uri = data_uri(path)

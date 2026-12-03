@@ -30,6 +30,8 @@
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
       <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 6 4 4"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+      <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 4 4 7l2 4 2-1v10h8V10l2 1 2-4-4-3h-2a3 3 0 0 1-6 0z"/></symbol>
+      <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8 13-2 8 6-3 6 3-2-8M12 6v3M10.5 8h3"/></symbol>
     </defs>
   </svg>
 
@@ -39,8 +41,8 @@
         <span class="brand-mark">捏橘子</span>
         <span class="brand-sub">NIE JUZI</span>
       </div>
-      <p class="topbar-note">体感反应 · 单局 60 秒 · 四档难度 · 本机排行榜</p>
-      <p class="topbar-edition">毕业设计试玩版 <span>V1.0</span></p>
+      <p class="topbar-note">体感反应 · 单局 60 秒 · 16 套服装 · 本机排行榜</p>
+      <p class="topbar-edition">毕业设计试玩版 <span>V1.2</span></p>
     </header>
 
     <main class="layout">
@@ -92,8 +94,17 @@
           <div class="play-status" id="play-status" hidden>
             <span class="mode-badge"><span class="status-dot"></span><span id="mode-label">屏幕 · 初级</span></span>
             <span class="combo-badge" id="combo-badge" hidden>连击 <b id="combo-count">0</b></span>
+            <span class="skill-chip" id="skill-chip" hidden>
+              <img id="skill-chip-art" src="assets/costumes/orange_cape.webp" alt="">
+              <span id="skill-chip-text"></span>
+            </span>
             <span class="input-state" id="input-state">指针就绪</span>
           </div>
+          <div class="skill-alert" id="skill-alert" hidden>
+            <svg aria-hidden="true"><use href="#i-warning"></use></svg>
+            <span id="skill-alert-text"></span>
+          </div>
+          <div class="disco-glow" id="disco-glow" hidden aria-hidden="true"></div>
 
           <!-- 首页 -->
           <section class="screen screen-home is-active" data-screen="home" aria-label="首页">
@@ -105,6 +116,10 @@
                 <span class="player-chip-action">改</span>
               </button>
               <div class="home-meta-right">
+                <button class="wallet-chip" type="button" data-open="costumes" aria-label="查看积分与大王衣橱" title="积分与衣橱">
+                  <img id="home-costume-thumb" src="assets/costumes/orange_cape.webp" alt="">
+                  <span class="wallet-chip-copy"><b id="home-points">0</b><small>积分</small></span>
+                </button>
                 <button class="difficulty-chip" type="button" data-open="difficulty" aria-label="选择难度">
                   <span>难度</span><b id="home-difficulty">初级</b>
                 </button>
@@ -155,11 +170,72 @@
 
               <nav class="home-nav" aria-label="更多">
                 <button type="button" data-open="leaderboard"><svg><use href="#i-trophy"></use></svg>排行榜</button>
+                <button type="button" data-open="costumes"><svg><use href="#i-shirt"></use></svg>衣橱</button>
+                <button type="button" data-open="achievements"><svg><use href="#i-medal"></use></svg>成就<span class="nav-badge" id="achievement-badge" hidden>0</span></button>
                 <button type="button" data-open="tutorial"><svg><use href="#i-info"></use></svg>玩法</button>
                 <button type="button" data-open="settings"><svg><use href="#i-settings"></use></svg>设置</button>
               </nav>
               <p class="micro-copy" id="home-rules">初级 · 60 秒 · 榴莲结束并 -1 分</p>
             </div>
+          </section>
+
+          <!-- 大王衣橱 -->
+          <section class="screen screen-costumes" data-screen="costumes" aria-label="大王衣橱" hidden>
+            <header class="screen-header">
+              <div>
+                <p class="kicker">ROYAL WARDROBE</p>
+                <h2 class="screen-title">大王衣橱</h2>
+              </div>
+              <button class="close-btn" type="button" data-close="costumes" aria-label="关闭衣橱"><svg><use href="#i-close"></use></svg></button>
+            </header>
+            <div class="costume-wallet-row">
+              <p class="screen-lede">两位大王共用积分。每局只生效当前服装的技能，换装不会清空成绩。</p>
+              <div class="costume-balance"><span>积分</span><b id="costume-points">0</b></div>
+            </div>
+            <div class="costume-tabs" role="tablist" aria-label="服装阵营">
+              <button class="costume-tab is-active" type="button" data-kingdom="orange" role="tab" aria-selected="true">橘子大王</button>
+              <button class="costume-tab" type="button" data-kingdom="durian" role="tab" aria-selected="false">榴莲大王</button>
+            </div>
+            <div class="costume-detail" id="costume-detail">
+              <div class="costume-detail-art"><img id="costume-detail-img" src="assets/costumes/orange_cape.webp" alt=""></div>
+              <div class="costume-detail-copy">
+                <p class="costume-detail-kicker" id="costume-detail-king">橘子大王 · 经典</p>
+                <h3 id="costume-detail-name">红披风</h3>
+                <p class="costume-detail-skill"><b id="costume-detail-skill">经典披风</b><span id="costume-detail-price">免费</span></p>
+                <p class="costume-detail-desc" id="costume-detail-desc">免费初始装。没有额外技能，成绩计入经典榜。</p>
+                <button class="btn btn-primary costume-action" id="btn-costume-action" type="button">出战中</button>
+              </div>
+            </div>
+            <div class="costume-grid" id="costume-grid" role="list"></div>
+            <p class="costume-hint">点击服装查看技能；购买即永久拥有并自动穿上。成绩按服装归属经典榜 / 吉祥物榜。</p>
+          </section>
+
+          <!-- 成就 -->
+          <section class="screen screen-achievements" data-screen="achievements" aria-label="成就" hidden>
+            <header class="screen-header">
+              <div>
+                <p class="kicker">27 ACHIEVEMENTS</p>
+                <h2 class="screen-title">成就</h2>
+              </div>
+              <button class="close-btn" type="button" data-close="achievements" aria-label="关闭成就"><svg><use href="#i-close"></use></svg></button>
+            </header>
+            <div class="achievement-summary">
+              <p class="screen-lede">27 项成就读取本机有效局与衣橱数据。解锁后手动领取，积分直接进入两位大王共用的钱包。</p>
+              <div class="achievement-pending"><span>待领取</span><b id="achievement-pending">0</b><small>积分</small></div>
+            </div>
+            <div class="achievement-tabs" role="tablist" aria-label="成就分类">
+              <button class="achievement-tab is-active" type="button" data-ach-cat="all" role="tab" aria-selected="true">全部</button>
+              <button class="achievement-tab" type="button" data-ach-cat="performance" role="tab" aria-selected="false">通关表现</button>
+              <button class="achievement-tab" type="button" data-ach-cat="collection" role="tab" aria-selected="false">收集解锁</button>
+              <button class="achievement-tab" type="button" data-ach-cat="dress" role="tab" aria-selected="false">装扮搭配</button>
+              <button class="achievement-tab" type="button" data-ach-cat="repeat" role="tab" aria-selected="false">重复挑战</button>
+              <button class="achievement-tab" type="button" data-ach-cat="hidden" role="tab" aria-selected="false">隐藏</button>
+            </div>
+            <div class="achievement-topline">
+              <span id="achievement-progress">已解锁 0 / 27</span>
+              <button class="text-btn" type="button" id="achievements-claim-all">一键领取</button>
+            </div>
+            <div class="achievement-list" id="achievement-list"></div>
           </section>
 
           <!-- 教程 -->
@@ -257,6 +333,19 @@
               <span class="new-record" id="result-new-record" hidden>新纪录</span>
             </div>
             <div class="result-best"><span>个人最佳</span><b id="result-best">0</b><span class="best-rule">严格超过才会刷新</span></div>
+            <div class="result-rewardline">
+              <span>本局积分 <b id="result-points">0</b></span>
+              <span>钱包 <b id="result-wallet">0</b></span>
+              <span class="result-costume" id="result-costume">红披风</span>
+            </div>
+            <p class="result-skill" id="result-skill" hidden></p>
+            <div class="result-achievements" id="result-achievements" hidden>
+              <div class="result-ach-head">
+                <span>本局新成就</span>
+                <button type="button" id="result-claim-all">一键领取</button>
+              </div>
+              <div class="result-ach-list" id="result-ach-list"></div>
+            </div>
             <div class="result-recordline">
               <span>玩家 <b id="result-player">橘子玩家</b><em id="result-combo">最高连击 ×0</em></span>
               <span class="result-rank" id="result-rank">本机第 1 名</span>
@@ -281,13 +370,17 @@
               </div>
               <button class="close-btn" type="button" data-close="leaderboard" aria-label="关闭排行榜"><svg><use href="#i-close"></use></svg></button>
             </header>
-            <p class="screen-lede">本机前 20 名。成绩只存在这台设备，不会上传。同分时，先达成者排前。</p>
+            <p class="screen-lede">本机前 20 名。初始披风成绩进经典榜，技能服装成绩进吉祥物榜；成绩只存在这台设备。</p>
+            <div class="board-tabs" role="tablist" aria-label="排行榜分类">
+              <button class="board-tab is-active" type="button" data-board="classic" role="tab" aria-selected="true">经典榜</button>
+              <button class="board-tab" type="button" data-board="mascot" role="tab" aria-selected="false">吉祥物榜</button>
+            </div>
             <div class="board-head" aria-hidden="true"><span>名次</span><span>玩家</span><span>得分</span></div>
             <ol class="board-list" id="board-list"></ol>
             <div class="board-empty" id="board-empty" hidden>
               <img src="assets/orange.png" alt="" aria-hidden="true">
-              <b>还没有记录</b>
-              <p>第一颗橘子，等你来捏。</p>
+              <b id="board-empty-title">还没有记录</b>
+              <p id="board-empty-copy">第一颗橘子，等你来捏。</p>
             </div>
             <div class="board-foot">
               <span>记录上限 20 条 · 按分数降序</span>
@@ -410,7 +503,7 @@
         </div>
 
         <div class="stage-caption">
-          <span>LOCAL PLAY · V1.0</span>
+          <span>LOCAL PLAY · V1.2</span>
           <span>声音由 Web Audio 实时生成</span>
         </div>
       </section>
@@ -454,7 +547,7 @@
 
     <footer class="page-foot">
       <span>《捏橘子》· 60 秒握拳抓橘子小游戏</span>
-      <span>10 秒热身 · 四档难度 · 摄像头画面不上传</span>
+      <span>10 秒热身 · 16 套服装技能 · 摄像头画面不上传</span>
     </footer>
   </div>
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.6.1 — 2026-12-05
+
+- 修复手机摄像头模式卡在“正在加载手部识别”：MediaPipe Tasks 的 ESM/wasm 从 npmmirror 国内 CDN 加载。
+- 手部模型改从 npmmirror 的模型 tarball 下载，并在浏览器内解压为 modelAssetBuffer；不再依赖 Google Storage。
+- 摄像头加载显示下载/解析/启动状态，实测组件约 3 秒内就绪。
+- 新增 `qa.prepareCameraAssets()` 用于部署后验证识别组件。
+
 ## v1.6.0 — 2026-12-03
 
 - 衣橱改用提供的 1080×1920 形象图，统一 9:16 / contain；卡片与详情图同宽，完整皮肤不裁切。

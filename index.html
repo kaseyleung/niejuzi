@@ -3348,7 +3348,7 @@ body.is-durian-home .stage::before { box-shadow: inset 0 0 0 5px rgba(247, 251, 
         <span class="brand-sub">NIE JUZI</span>
       </div>
       <p class="topbar-note">体感反应 · 单局 60 秒 · 16 套服装 · 本机排行榜</p>
-      <p class="topbar-edition">毕业设计试玩版 <span>V1.6.1</span></p>
+      <p class="topbar-edition">毕业设计试玩版 <span>V1.6.2</span></p>
     </header>
 
     <main class="layout">
@@ -3879,7 +3879,7 @@ body.is-durian-home .stage::before { box-shadow: inset 0 0 0 5px rgba(247, 251, 
         </div>
 
         <div class="stage-caption">
-          <span>LOCAL PLAY · V1.6.1</span>
+          <span>LOCAL PLAY · V1.6.2</span>
           <span>声音由 Web Audio 实时生成</span>
         </div>
       </section>
@@ -6751,7 +6751,7 @@ body.is-durian-home .stage::before { box-shadow: inset 0 0 0 5px rgba(247, 251, 
     return {
       app: 'niejuzi',
       saveVersion: 1,
-      gameVersion: '1.6.1',
+      gameVersion: '1.6.2',
       exportedAt: new Date().toISOString(),
       data
     };
@@ -7642,6 +7642,7 @@ body.is-durian-home .stage::before { box-shadow: inset 0 0 0 5px rgba(247, 251, 
   const HAND_TASKS_PATH = '@mediapipe/tasks-vision/0.10.14/files';
   const HAND_MODEL_TARBALL = `${HAND_CDN}/expo-vision-camera-v4-mediapipe/-/expo-vision-camera-v4-mediapipe-1.4.0.tgz`;
   const HAND_MODEL_PATH = 'package/hand_landmarker.task';
+  const PAKO_CDN = `${HAND_CDN}/pako/2.1.0/files/dist/pako.min.js`;
 
   function setCameraLoadingStatus(text) {
     if (!els.cameraStatus) return;
@@ -7668,11 +7669,35 @@ body.is-durian-home .stage::before { box-shadow: inset 0 0 0 5px rgba(247, 251, 
     return null;
   }
 
+  function loadExternalScript(url) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = url;
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('脚本加载失败'));
+      document.head.append(script);
+    });
+  }
+
+  async function decompressTarResponse(response) {
+    if (typeof DecompressionStream === 'function') {
+      const decompressed = response.body.pipeThrough(new DecompressionStream('gzip'));
+      return new Response(decompressed).arrayBuffer();
+    }
+    // Older iOS/Android browsers: use pako only when the native gzip stream is
+    // unavailable. It comes from the same domestic npmmirror CDN.
+    if (!window.pako) await loadExternalScript(PAKO_CDN);
+    if (!window.pako || typeof window.pako.ungzip !== 'function') {
+      throw new Error('当前浏览器无法解压手部识别模型，请改用屏幕模式。');
+    }
+    const compressed = new Uint8Array(await response.arrayBuffer());
+    const inflated = window.pako.ungzip(compressed);
+    return inflated.buffer.slice(inflated.byteOffset, inflated.byteOffset + inflated.byteLength);
+  }
+
   async function loadHandModelBuffer() {
     if (camera.modelBuffer) return camera.modelBuffer;
-    if (typeof DecompressionStream !== 'function') {
-      throw new Error('当前浏览器版本过旧，无法解压手部识别模型，请改用屏幕模式。');
-    }
     setCameraLoadingStatus('正在下载手部识别组件…');
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 45000);
@@ -7685,8 +7710,7 @@ body.is-durian-home .stage::before { box-shadow: inset 0 0 0 5px rgba(247, 251, 
       });
       if (!response.ok) throw new Error(`识别模型下载失败 (${response.status})`);
       setCameraLoadingStatus('正在解析手部识别模型…');
-      const decompressed = response.body.pipeThrough(new DecompressionStream('gzip'));
-      const tarBuffer = await new Response(decompressed).arrayBuffer();
+      const tarBuffer = await decompressTarResponse(response);
       const model = extractTarEntry(tarBuffer, HAND_MODEL_PATH);
       if (!model || model.byteLength < 1000000) throw new Error('手部识别模型内容不完整');
       camera.modelBuffer = model;

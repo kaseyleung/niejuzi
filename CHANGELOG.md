@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.2 — 2026-12-05
+
+- 摄像头识别组件改由 npmmirror 国内 CDN 加载，手部模型在浏览器内存解压，解决手机端一直卡在加载识别。
+- 增加 pako 解压回退，兼容不支持 DecompressionStream 的旧版手机浏览器。
+- 首次进入摄像头显示下载/解析/启动状态。
+
 ## v1.6.1 — 2026-12-05
 
 - 修复手机摄像头模式卡在“正在加载手部识别”：MediaPipe Tasks 的 ESM/wasm 从 npmmirror 国内 CDN 加载。

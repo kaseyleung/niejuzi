@@ -3,7 +3,6 @@
 一个 **60 秒**的抓橘子反应小游戏：抓住橘子得分，避开从水面弹起的榴莲。
 
 **公开试玩：** https://kaseyleung.github.io/niejuzi/  
-**备用地址：** https://kaseyleung.github.io/cv/niejuzi/
 
 ## 玩法
 

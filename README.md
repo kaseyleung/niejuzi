@@ -3,7 +3,6 @@
 > 一个 60 秒的像素风抓橘子网页游戏。支持屏幕 / 摄像头握拳抓取、四档难度、随机水果波次、半透明摄像头背景和本机排行榜。
 
 **在线试玩：** https://kaseyleung.github.io/niejuzi/  
-**备用地址：** https://kaseyleung.github.io/cv/niejuzi/  
 **GitHub：** https://github.com/kaseyleung/niejuzi
 
 ![游戏首页](docs/screenshots/home.webp)
